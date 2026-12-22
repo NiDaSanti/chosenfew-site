@@ -37,7 +37,7 @@ PAGES = [
     ("home", "/img/gallery/community-event-aerial.webp", "Outreach ministry",
      "Our Mission, Our Outreach, Our Community",
      "Restoring hope through counseling, discipleship, and practical community support.", 0.6),
-    ("about", "/img/IMG_20260512_072106.webp", "About us",
+    ("about", "/img/38-family-food-tent.webp", "About us",
      "Enhancing and restoring individuals and families",
      "Counseling, guidance and support for people in their hardest seasons.", 0.3),
     ("events", "/img/gallery/clothing-tables.webp", "Get involved",

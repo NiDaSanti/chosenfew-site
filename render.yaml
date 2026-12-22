@@ -27,6 +27,8 @@ services:
         value: "22"
       - key: SITE_URL          # e.g. https://www.yourdomain.org
         sync: false
+      - key: GOOGLE_SITE_VERIFICATION  # optional: Search Console HTML-tag code
+        sync: false
       - key: MAIL_API_KEY
         sync: false
       - key: MAIL_FROM         # an address on a domain verified in Resend
