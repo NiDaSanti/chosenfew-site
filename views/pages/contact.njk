@@ -13,7 +13,7 @@
       {% if prayerStatus %}
         <div class="alert alert-success mt-4 mb-0 cf-measure" role="status">Thank you. Your request has been received, and we're praying with you.</div>
       {% elif prayerError %}
-        <div class="alert alert-danger mt-4 mb-0 cf-measure" role="alert">We couldn't send your request right now. Please try again.</div>
+        <div class="alert alert-danger mt-4 mb-0 cf-measure" role="alert">{{ prayerError }}</div>
       {% endif %}
     </div>
   </header>

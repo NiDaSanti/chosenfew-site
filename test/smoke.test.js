@@ -169,3 +169,13 @@ test('Gallery filters by category and paginates', () => {
   assert.equal(paged.page, paged.totalPages);
   assert.ok(paged.items.length <= 2);
 });
+
+test('Contact page explains why a prayer request failed', async () => {
+  const limited = await request(app).get('/contact?error=rate-limit').expect(200);
+  assert.match(limited.text, /wait about 15 minutes/);
+  const invalid = await request(app).get('/contact?error=validation').expect(200);
+  assert.match(invalid.text, /valid email address/);
+  const unknown = await request(app).get('/contact?error=%3Cb%3E').expect(200);
+  assert.match(unknown.text, /can&#39;t be sent right now|can't be sent right now/);
+  assert.doesNotMatch(unknown.text, /<b>/);
+});

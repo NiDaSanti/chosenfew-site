@@ -1,12 +1,12 @@
 {% extends "layout.njk" %}
 
-{% set hero = '/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp' %}
+{% set hero = '/img/gallery/community-event-aerial.webp' %}
 {% block head %}<link rel="preload" as="image" href="{{ sized(hero, 1024) }}" imagesrcset="{{ srcset(hero) }}" imagesizes="(max-width: 767px) 66vw, 100vw" fetchpriority="high" />{% endblock %}
 
 {% block content %}
 <main id="main">
   <section class="cf-hero">
-    <img class="cf-hero-bg" src="{{ sized(hero, 1024) }}" srcset="{{ srcset(hero) }}" sizes="(max-width: 767px) 66vw, 100vw" width="1542" height="2047" fetchpriority="high" alt="Members of the ministry laying hands on a man in prayer" />
+    <img class="cf-hero-bg" src="{{ sized(hero, 1024) }}" srcset="{{ srcset(hero) }}" sizes="(max-width: 767px) 66vw, 100vw" width="2000" height="1500" fetchpriority="high" alt="Aerial view of an outdoor community event: families share a meal under canopies while neighbors browse tables of free clothing" />
     <div class="container">
       <div class="cf-hero-copy">
         <span class="cf-chip cf-chip-dark">501(c)(3) nonprofit · Long Beach, CA</span>
@@ -101,8 +101,8 @@
       <ul class="cf-mosaic">
         <li>
           <a href="/gallery"><figure>
-            <img src="{{ sized('/img/IMG_20260512_072106.webp', 640) }}" srcset="{{ srcset('/img/IMG_20260512_072106.webp') }}" sizes="(min-width: 992px) 640px, 100vw" width="2047" height="1404" alt="Five men standing together in conversation after a gathering" loading="lazy" decoding="async" />
-            <figcaption>Ministry Fellowship</figcaption>
+            <img src="{{ sized('/img/gallery/community-meal.webp', 640) }}" srcset="{{ srcset('/img/gallery/community-meal.webp') }}" sizes="(min-width: 992px) 640px, 100vw" width="2000" height="1500" alt="A smiling volunteer carries plates of food as families share a meal at long tables" loading="lazy" decoding="async" />
+            <figcaption>Community Meal</figcaption>
           </figure></a>
         </li>
         <li>

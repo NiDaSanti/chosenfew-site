@@ -142,7 +142,7 @@ supertest.
 | GET | `/about` | pages | Includes the leadership team (`data/leaders.json`) |
 | GET | `/ministries/:slug` | pages | Any slug in `data/ministries.json`; unknown slugs fall through to 404 |
 | GET | `/events` | pages | `?past=1`, `?type=giveaway\|community\|retreat`; partial for `HX-Request` |
-| GET | `/gallery` | pages | `?category=<slug>`, `?page=n` (24 per page) |
+| GET | `/gallery` | pages | `?category=<slug>`, `?page=n` (36 per page) |
 | GET | `/watch` | pages | `?series`, `?speaker`, `?page` (12 per page); nav link hidden until a published video exists |
 | GET | `/videos/:id/player` | pages | Returns the YouTube iframe partial; the ID is validated and must be in `data/videos.json` |
 | GET | `/give`, `/contact`, `/privacy` | pages | `/contact` reads `?sent=1` / `?error=<code>` to show form results |
@@ -168,8 +168,9 @@ added later without route changes.
 
 1. **Rate limit**: 5 requests per IP per 15 minutes (`express-rate-limit`,
    using the client IP from `trust proxy`).
-2. **Same-origin check**: a request with an `Origin` header from another host
-   is rejected (403).
+2. **Same-origin check**: rejected (403) when the browser's `Sec-Fetch-Site`
+   header is anything but `same-origin`/`none`, or, in browsers without it,
+   when the `Origin` header names another host or is `null`.
 3. **Validation**: name, email and message are required. Lengths are capped
    (name 120, email 254, phone 30, message 2500) and the email format is
    checked. Line breaks are removed from single-line fields, so they can't
@@ -203,7 +204,7 @@ Content Security Policy (helmet, `server.js`):
 | `frame-src` | `https://www.youtube-nocookie.com` |
 | `frame-ancestors` | `'self'` |
 | `object-src` | `'none'` |
-| also | `upgrade-insecure-requests`, `block-all-mixed-content` |
+| also | `upgrade-insecure-requests`, `block-all-mixed-content` (production only, so local http testing works) |
 
 Rules that follow from this:
 
@@ -218,7 +219,8 @@ Rules that follow from this:
   come from outside the repo (for example calendar text).
 
 Other measures: HTTPS redirect, helmet defaults (HSTS, `nosniff`,
-referrer policy and others), `x-powered-by` off, 10 kB body limit,
+and others), referrer policy `strict-origin-when-cross-origin` (helmet's
+`no-referrer` made browsers send `Origin: null` on our own form posts), `x-powered-by` off, 10 kB body limit,
 rate-limited form, and secrets only in environment variables (`.env` is
 git-ignored).
 
@@ -354,10 +356,10 @@ from rendering, with an error naming the file.
 | File | Shape | Used by |
 | --- | --- | --- |
 | `site.json` | `siteName`, `giving.pushpayUrl`, `giving.pushpayEmbedUrl`, `social.{facebook,instagram,youtube}`, `impact[]` | Titles, Give, Contact, footer, home impact strip (hidden while empty) |
-| `ministries.json` | `[{ slug, name, icon, description, image, imageAlt, programs[] }]` | Navigation, home, ministry pages, sitemap, link cards |
+| `ministries.json` | `[{ slug, name, icon, description, image, imageAlt, programs[], photos[] }]` | Navigation, home, ministry pages, sitemap, link cards. `photos` lists gallery `src` values shown in the ministry page's "In pictures" strip |
 | `leaders.json` | `[{ name, title, image, bio, titleConfirmed }]` | About page |
 | `events.json` | Events, when `EVENTS_SOURCE=json` (currently empty) | Events page, Google Calendar fallback |
-| `gallery.json` | `[{ src, alt, caption, category, width, height }]` | Gallery, viewer |
+| `gallery.json` | `[{ src, alt, caption, category, width, height }]` | Gallery, viewer, and photo strips on ministry pages and Give (`getGalleryPhotos`, `partials/photo-strip.njk`; Give's list is `GIVE_PHOTOS` in `routes/pages.js`) |
 | `videos.json` | `[{ id, title, series, speaker, date }]` | Watch. Titles like `[… Placeholder]` are treated as drafts and hidden |
 | `image-variants.json` | Generated, do not edit | `lib/images.js` |
 | `schedule.json`, `partners.json` | Loaded but currently unused | — |

@@ -74,8 +74,17 @@ const {
   getVideoById,
   getWatchResults,
   getVideoFilterOptions,
-  getGallery
+  getGallery,
+  getGalleryPhotos
 } = require('../lib/content');
+
+// Photos shown on the Give page (srcs from data/gallery.json).
+const GIVE_PHOTOS = [
+  '/img/40-food-bags-ready.webp',
+  '/img/28-donated-food-supplies.webp',
+  '/img/34-cookout-crew.webp',
+  '/img/37-clothing-tables-wide.webp'
+];
 const { renderPageOrPartial } = require('../lib/render');
 const { EVENT_TYPES } = require('../lib/events-source');
 
@@ -86,6 +95,15 @@ const EVENT_FILTERS = [
 ];
 
 const DEFAULT_SITE_NAME = 'Chosen Few Outreach Ministries';
+
+// What the contact page says after a prayer request fails (?error=<code>),
+// so visitors know whether to fix the form, wait, or call instead.
+const PRAYER_ERRORS = {
+  validation: 'Please fill in your name, a valid email address and your prayer request, then try again.',
+  'rate-limit': 'You have sent several requests in a short time. Please wait about 15 minutes and try again, or call us at 562-613-7901.',
+  security: "We couldn't verify your request. Please reload this page and try again.",
+  service: "Prayer requests can't be sent right now. Please try again later, or call us at 562-613-7901."
+};
 
 function pageTitle(label) {
   const siteName = getSite().siteName || DEFAULT_SITE_NAME;
@@ -114,7 +132,8 @@ router.get('/about', (req, res) => {
 
 router.get('/give', (req, res) => {
   res.render('pages/give', {
-    title: pageTitle('Give')
+    title: pageTitle('Give'),
+    givePhotos: getGalleryPhotos(GIVE_PHOTOS)
   })
 })
 
@@ -123,7 +142,7 @@ router.get('/contact', (req, res) => {
   res.render('pages/contact', {
     title: pageTitle('Contact'),
     prayerStatus: req.query.sent || null,
-    prayerError: req.query.error || null
+    prayerError: req.query.error ? (PRAYER_ERRORS[req.query.error] || PRAYER_ERRORS.service) : null
   })
 })
 
@@ -218,7 +237,8 @@ router.get('/ministries/:slug', (req, res, next) => {
     ministry,
     ministrySlug: ministry.slug,
     ministryName: ministry.name,
-    ministryIntro: ministry.description
+    ministryIntro: ministry.description,
+    ministryPhotos: getGalleryPhotos(ministry.photos)
   })
 })
 

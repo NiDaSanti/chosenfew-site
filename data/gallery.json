@@ -1,9 +1,129 @@
 [
 	{
+		"src": "/img/gallery/community-event-aerial.webp",
+		"alt": "Aerial view of an outdoor community event: families share a meal under canopies while neighbors browse tables of free clothing",
+		"caption": "Community Event from Above",
+		"category": "Community Outreach",
+		"width": 2000,
+		"height": 1500
+	},
+	{
+		"src": "/img/gallery/community-meal.webp",
+		"alt": "A smiling volunteer carries plates of food as families share a meal at long tables",
+		"caption": "Community Meal",
+		"category": "Community Outreach",
+		"width": 2000,
+		"height": 1500
+	},
+	{
+		"src": "/img/gallery/clothing-giveaway.webp",
+		"alt": "Neighbors browse tables piled with free clothing at an outdoor giveaway",
+		"caption": "Clothing Giveaway",
+		"category": "Community Outreach",
+		"width": 2000,
+		"height": 1500
+	},
+	{
+		"src": "/img/gallery/food-distribution.webp",
+		"alt": "Volunteers under a canopy beside a table lined with bags of groceries ready to hand out",
+		"caption": "Food Distribution",
+		"category": "Community Outreach",
+		"width": 2000,
+		"height": 1500
+	},
+	{
+		"src": "/img/gallery/outreach-team.webp",
+		"alt": "Two smiling team members in Jesus Saves shirts at an outreach tent",
+		"caption": "Our Outreach Team",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 2000
+	},
+	{
+		"src": "/img/gallery/clothing-tables.webp",
+		"alt": "People choosing clothes from long tables of donated items on a sunny day",
+		"caption": "Free Clothing for Families",
+		"category": "Community Outreach",
+		"width": 2000,
+		"height": 1500
+	},
+	{
+		"src": "/img/40-food-bags-ready.webp",
+		"alt": "Rows of filled grocery bags on a table under a canopy, ready to hand out",
+		"caption": "Grocery Bags Ready",
+		"category": "Community Outreach",
+		"width": 1454,
+		"height": 1590
+	},
+	{
+		"src": "/img/34-cookout-crew.webp",
+		"alt": "Volunteers prepare food at a table under a canopy beside coolers and stacks of hamburger buns",
+		"caption": "Cookout Crew",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 1200
+	},
+	{
+		"src": "/img/37-clothing-tables-wide.webp",
+		"alt": "Round tables piled with donated clothing in an outdoor lot as neighbors browse",
+		"caption": "Clothing Tables",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 1067
+	},
+	{
+		"src": "/img/38-family-food-tent.webp",
+		"alt": "A woman and a young girl sit in folding chairs beside a table of grocery bags under a canopy",
+		"caption": "At the Food Tent",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 1200
+	},
+	{
+		"src": "/img/39-young-helpers.webp",
+		"alt": "A boy carries a foil tray of food past a younger child sitting on a curb",
+		"caption": "Young Helpers",
+		"category": "Community Outreach",
+		"width": 1280,
+		"height": 1600
+	},
+	{
+		"src": "/img/28-donated-food-supplies.webp",
+		"alt": "Boxes of macaroni and cheese, cases of drinks and other donated supplies lined up along a wall",
+		"caption": "Donated Food Supplies",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 900
+	},
+	{
+		"src": "/img/27-donated-snacks.webp",
+		"alt": "Cases of drinks and boxes of snacks stacked high in a storage room",
+		"caption": "Donated Snacks and Drinks",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 1200
+	},
+	{
+		"src": "/img/33-home-repair-help.webp",
+		"alt": "Two men work on a yard project outside a home, one holding a wooden board",
+		"caption": "Home Repair Help",
+		"category": "Community Outreach",
+		"width": 1280,
+		"height": 1600
+	},
+	{
+		"src": "/img/35-minibike-lineup.webp",
+		"alt": "Rows of minibikes parked in a sunny lot as a crowd gathers by canopies",
+		"caption": "Minibike Lineup",
+		"category": "Community Outreach",
+		"width": 1600,
+		"height": 745
+	},
+	{
 		"src": "/img/IMG_20260512_072106.webp",
 		"alt": "Five men standing together in conversation after a gathering",
 		"caption": "Ministry Fellowship",
-		"category": "",
+		"category": "Fellowship",
 		"width": 2047,
 		"height": 1404
 	},
@@ -11,7 +131,7 @@
 		"src": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp",
 		"alt": "Members of the ministry laying hands on a man in prayer",
 		"caption": "Praying Together",
-		"category": "",
+		"category": "Fellowship",
 		"width": 1542,
 		"height": 2047
 	},
@@ -19,7 +139,7 @@
 		"src": "/img/IMG_20251223_121754.webp",
 		"alt": "A man bowing his head over an open Bible",
 		"caption": "Time in the Word",
-		"category": "",
+		"category": "Fellowship",
 		"width": 1152,
 		"height": 2047
 	},
@@ -27,7 +147,7 @@
 		"src": "/img/IMG_20260310_223500.webp",
 		"alt": "Men seated in a circle during a group meeting",
 		"caption": "Serving Together",
-		"category": "",
+		"category": "Fellowship",
 		"width": 1152,
 		"height": 2047
 	},
@@ -35,8 +155,80 @@
 		"src": "/img/IMG_20260620_232030.webp",
 		"alt": "Two men smiling side by side, one in a shirt that reads Amen",
 		"caption": "Outreach Impact",
-		"category": "",
+		"category": "Fellowship",
 		"width": 1152,
 		"height": 2047
+	},
+	{
+		"src": "/img/gallery/baptism.webp",
+		"alt": "Two men in a baptism pool lower a person into the water",
+		"caption": "Baptism",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 900
+	},
+	{
+		"src": "/img/41-group-prayer.webp",
+		"alt": "Men stand in a close circle with arms around each other's shoulders, heads bowed in prayer",
+		"caption": "Praying as Brothers",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 1112
+	},
+	{
+		"src": "/img/25-mens-breakfast-group.webp",
+		"alt": "A large group of men gathered around restaurant tables for a group photo",
+		"caption": "Men's Breakfast",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 900
+	},
+	{
+		"src": "/img/26-mens-breakfast-meeting.webp",
+		"alt": "A man speaks from a lectern to men seated at tables in a restaurant dining room",
+		"caption": "Breakfast Meeting",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 753
+	},
+	{
+		"src": "/img/31-mens-group-night.webp",
+		"alt": "About fifteen men pose together around tables in a meeting room at night",
+		"caption": "Men's Group Night",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 805
+	},
+	{
+		"src": "/img/29-marine-riders-worship.webp",
+		"alt": "Men in Marine Riders motorcycle club vests stand with others as a band plays on stage",
+		"caption": "Standing Together",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 900
+	},
+	{
+		"src": "/img/32-worship-service.webp",
+		"alt": "Men stand among rows of chairs, some with hands raised and heads bowed",
+		"caption": "Coming Together",
+		"category": "Fellowship",
+		"width": 1600,
+		"height": 833
+	},
+	{
+		"src": "/img/30-outdoor-speaker.webp",
+		"alt": "A speaker with a microphone addresses an outdoor crowd beside a lectern",
+		"caption": "Sharing a Message",
+		"category": "Fellowship",
+		"width": 1280,
+		"height": 1600
+	},
+	{
+		"src": "/img/gallery/prison-outreach-story.webp",
+		"alt": "Illustrated comic about how the prison outreach began: a man shares the opportunity with a group of men, records a message of hope, and men behind the walls watch it on a tablet",
+		"caption": "How Our Prison Outreach Began",
+		"category": "Prison Ministry",
+		"width": 1601,
+		"height": 2000
 	}
 ]

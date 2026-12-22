@@ -1,6 +1,56 @@
+# --- Dependencies (reinstalled by `npm ci`) ---
 node_modules/
+
+# --- Secrets: never commit real keys ---
 .env
 .env.*
-.DS_Store
-*.log
 !.env.example
+
+# --- Logs ---
+*.log
+npm-debug.log*
+logs/
+
+# --- Test coverage and caches ---
+coverage/
+.nyc_output/
+.cache/
+.npm/
+tmp/
+*.tmp
+
+# --- Python (scripts/*.py) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Operating system files ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- Editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Claude Code: personal settings (shared project settings stay tracked) ---
+.claude/settings.local.json
+
+# --- Raw photo uploads ---
+# Photos dropped straight into public/img/ as JPG/HEIC are originals. The site
+# uses the WebP copies in public/img/gallery/ (see docs/gallery.md), so the
+# large originals stay on your computer. Link cards in public/img/share/ are
+# not affected.
+public/img/*.jpg
+public/img/*.JPG
+public/img/*.jpeg
+public/img/*.JPEG
+public/img/*.heic
+public/img/*.HEIC

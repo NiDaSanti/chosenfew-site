@@ -34,24 +34,24 @@ PAD = 72
 FOOT = "501(c)(3) nonprofit  ·  Long Beach, CA"
 
 PAGES = [
-    ("home", "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp", "Outreach ministry",
+    ("home", "/img/gallery/community-event-aerial.webp", "Outreach ministry",
      "Our Mission, Our Outreach, Our Community",
-     "Restoring hope through counseling, discipleship, and practical community support.", 0.14),
+     "Restoring hope through counseling, discipleship, and practical community support.", 0.6),
     ("about", "/img/IMG_20260512_072106.webp", "About us",
      "Enhancing and restoring individuals and families",
      "Counseling, guidance and support for people in their hardest seasons.", 0.3),
-    ("events", "/img/IMG_20260512_072106.webp", "Get involved",
+    ("events", "/img/gallery/clothing-tables.webp", "Get involved",
      "Events & Outings",
-     "Monthly giveaways, community events and retreats across Long Beach.", 0.33),
+     "Monthly giveaways, community events and retreats across Long Beach.", 0.22),
     ("gallery", "/img/IMG_20260310_223500.webp", "Our work",
      "Gallery",
      "Moments from our outreach, mentorship and community work.", 0.3),
-    ("give", "/img/IMG_20260620_232030.webp", "Support",
+    ("give", "/img/gallery/food-distribution.webp", "Support",
      "Support Our Work",
-     "Your gift helps us serve families and continue outreach in the community.", 0.32),
-    ("contact", "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp", "Contact",
+     "Your gift helps us serve families and continue outreach in the community.", 0.45),
+    ("contact", "/img/gallery/community-meal.webp", "Contact",
      "Connect With Us",
-     "Need help, want prayer, or want to serve alongside us? We'd love to hear from you.", 0.14),
+     "Need help, want prayer, or want to serve alongside us? We'd love to hear from you.", 0.3),
 ]
 
 
