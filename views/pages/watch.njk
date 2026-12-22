@@ -1,0 +1,52 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+          <span class="cf-eyebrow">Media</span>
+          <h1 class="display-4 mb-0">Watch</h1>
+          <p class="lead mt-3 mb-0">Hour of Empowerment &amp; Reach Bible Study messages, posted on Sundays.</p>
+          {% if site and site.social and site.social.youtube %}
+            <a class="btn btn-primary mt-4" href="{{ site.social.youtube }}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+          {% endif %}
+    </div>
+  </header>
+
+  <section class="cf-section cf-section-tight">
+    <div class="container">
+      {% if filterOptions.series.length or filterOptions.speakers.length %}
+      <form method="get" action="/watch" class="mb-5">
+        <div class="row g-3 align-items-end">
+          <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="series">Series</label>
+            <select id="series" name="series" class="form-select">
+              <option value="">All</option>
+              {% for option in filterOptions.series %}
+                <option value="{{ option }}" {% if filters.series == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="speaker">Speaker</label>
+            <select id="speaker" name="speaker" class="form-select">
+              <option value="">All</option>
+              {% for option in filterOptions.speakers %}
+                <option value="{{ option }}" {% if filters.speaker == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-lg-auto d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            {% if filters.series or filters.speaker %}<a class="btn btn-link" href="/watch">Clear</a>{% endif %}
+          </div>
+        </div>
+      </form>
+      {% endif %}
+      <div id="video-list">
+        {% include "partials/video-list.njk" %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

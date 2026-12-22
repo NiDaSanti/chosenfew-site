@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+X-WR-CALNAME:Chosen Few Public Events
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:giveaway@google.com
+DTSTART;TZID=America/Los_Angeles:20270102T190000
+DTEND;TZID=America/Los_Angeles:20270102T210000
+RRULE:FREQ=MONTHLY;BYDAY=1SA;COUNT=4
+EXDATE;TZID=America/Los_Angeles:20270206T190000
+SUMMARY:Monthly Giveaway
+DESCRIPTION:Groceries &amp; clothing for families.<br>Type: Giveaway<br><a href="https://example.org/giveaway">Details</a>
+LOCATION:5200 Atlantic Avenue\, Long Beach\, CA
+END:VEVENT
+BEGIN:VEVENT
+UID:retreat@google.com
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Men's Retreat
+DESCRIPTION:A weekend away for the Kingdom Men Brotherhood.
+END:VEVENT
+BEGIN:VEVENT
+UID:cancelled@google.com
+STATUS:CANCELLED
+DTSTART;TZID=America/Los_Angeles:20270301T100000
+DTEND;TZID=America/Los_Angeles:20270301T110000
+SUMMARY:Cancelled Event
+END:VEVENT
+END:VCALENDAR

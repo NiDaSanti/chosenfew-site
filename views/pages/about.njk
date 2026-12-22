@@ -1,0 +1,135 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+      <span class="cf-eyebrow">About us</span>
+      <h1 class="display-4 mb-0 cf-measure">Enhancing and restoring individuals and families</h1>
+      <p class="lead mt-3 mb-0">Chosen Few Outreach Ministries is a community outreach ministry devoted to enhancing and restoring individuals and families. The ministry was born from a calling to offer counseling, guidance and support to people in their hardest seasons, and to walk with them as they rebuild.</p>
+    </div>
+  </header>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <img class="cf-feature-photo" src="/img/IMG_20260512_072106.webp" width="2047" height="1404" alt="Five men standing together in conversation after a gathering" />
+        </div>
+        <div class="col-lg-6">
+          <div class="ps-lg-4">
+            <div class="cf-feature">
+              <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+              <div>
+                <h2 class="h3">Who we serve</h2>
+                <p class="cf-body-lg mb-0">
+                  We serve current and formerly incarcerated people, women affected by violence, people
+                  experiencing homelessness, and low-income families across Long Beach, San Pedro,
+                  Wilmington and Lomita.
+                </p>
+              </div>
+            </div>
+            <div class="cf-feature">
+              <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+              <div>
+                <h2 class="h3">How we help</h2>
+                <p class="cf-body-lg mb-0">
+                  Our support is practical as well as spiritual: financial guidance, job placement,
+                  one-on-one and group counseling, housing assistance, and food and clothing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section cf-alt">
+    <div class="container">
+      <div class="cf-section-head">
+        <span class="cf-eyebrow">Our ministries</span>
+        <h2 class="display-6 mb-0">How we serve</h2>
+        <p class="lead">Serving with purpose, restoration, and compassion.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 g-3 g-lg-4">
+        {% for m in ministries %}
+          <div class="col">
+            <a class="cf-card cf-card-link" href="/ministries/{{ m.slug }}">
+              <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-{{ m.icon }}"></use></svg></span>
+              <h3 class="h4">{{ m.name }}</h3>
+              <p>{{ m.description }}</p>
+              <span class="cf-arrow-link">Learn more<span class="visually-hidden"> about {{ m.name }}</span> <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <span class="cf-eyebrow">In the community</span>
+          <h2 class="display-6 mb-4">Alongside our neighbors and partners</h2>
+          <p class="cf-body-lg">
+            We feed people experiencing homelessness in San Pedro, Wilmington and Lomita, and our
+            King's Chosen Daughters ministry team serves alongside us.
+          </p>
+          <p class="cf-body-lg mb-0">
+            We partner with LAHSA, Set Free Church, Central Neighborhood Health, and Calvary Light
+            Christian Center's food bank and resource center.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <figure class="cf-panel mb-0">
+            <blockquote class="cf-scripture mb-3">“The harvest truly is plenteous, but the labourers are few.”</blockquote>
+            <figcaption class="text-body-secondary">Luke 10:2, KJV</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section cf-alt" aria-labelledby="leadership-heading">
+    <div class="container">
+      <div class="cf-section-head">
+        <span class="cf-eyebrow">Leadership</span>
+        <h2 id="leadership-heading" class="display-6 mb-0">Meet Our Leadership Team</h2>
+        <p class="lead">Faithful leaders serving with vision, stewardship, and compassion.</p>
+      </div>
+      {% if leaders and leaders.length %}
+        <ul class="cf-team list-unstyled mb-0">
+          {% for leader in leaders %}
+            <li>
+              <span class="cf-portrait">
+                <img src="{{ leader.image or '/img/cr=w_833,h_500.webp' }}" alt="{% if leader.image %}{{ leader.name }}{% endif %}" width="480" height="480" loading="lazy" decoding="async" />
+              </span>
+              <h3 class="cf-team-name">{{ leader.name }}</h3>
+              <p class="cf-team-role">{{ leader.title or 'Title pending confirmation' }}</p>
+              {% if leader.bio and leader.bio != 'Bio coming soon.' %}<p class="mt-2 mb-0">{{ leader.bio }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="mb-0">Leadership profiles will be posted soon.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="cf-cta">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+          <div>
+            <h2 class="h3 mb-2">Support the work</h2>
+            <p class="cf-measure mb-0">Chosen Few Outreach Ministries is a 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law.</p>
+          </div>
+          <a class="btn btn-light btn-lg flex-shrink-0" href="/give">Give to the ministry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

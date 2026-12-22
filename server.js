@@ -1,0 +1,150 @@
+//create a server using express
+require('./lib/load-env');
+const express = require('express');
+const path = require('path');
+const nunjucks = require('nunjucks');
+const app = express();
+const port = process.env.PORT || 3000;
+const helmet = require('helmet');
+const compression = require('compression');
+const pagesRouter = require('./routes/pages');
+const prayerRouter = require('./routes/prayer');
+const redirectsRouter = require('./routes/redirects');
+const { validateRuntimeConfig } = require('./lib/config');
+const { getSite, getMinistries, hasPublishedVideos } = require('./lib/content');
+const publicDir = path.join(__dirname, 'public');
+
+nunjucks.configure('views', {
+  autoescape: true,
+  express: app,
+  noCache: process.env.NODE_ENV !== 'production'
+});
+
+app.set('view engine', 'njk');
+app.set('views', path.join(__dirname, 'views'));
+app.set('etag', 'strong');
+app.disable('x-powered-by');
+
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', Number.parseInt(process.env.TRUST_PROXY_HOPS || '1', 10));
+}
+
+// add healthz route
+app.get('/healthz', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.status(200).send('ok');
+})
+
+if (process.env.NODE_ENV === 'production') {
+  app.use((req, res, next) => {
+    if (req.secure) {
+      return next();
+    }
+
+    return res.redirect(308, `https://${req.get('host')}${req.originalUrl}`);
+  });
+}
+
+//helmet as the first app middleware
+app.use(helmet({
+  // CSP aligned to brief: self scripts, youtube-nocookie frames, i.ytimg images.
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'"],
+      imgSrc: ["'self'", "https://i.ytimg.com"],
+      frameSrc: ["https://www.youtube-nocookie.com"],
+  frameAncestors: ["'self'"],
+      connectSrc: ["'self'"],
+  formAction: ["'self'"],
+  baseUri: ["'self'"],
+      fontSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: [],
+      blockAllMixedContent: []
+    }
+  }
+}))
+
+//add compression middleware
+app.use(compression());
+
+app.use((req, res, next) => {
+  if (req.method === 'GET' && req.accepts('html') && req.path !== '/healthz') {
+    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  }
+
+  return next();
+});
+
+// express.urlencoded extended to false
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+app.use(express.json({ limit: '10kb' }));
+
+app.use((req, res, next) => {
+  res.locals.site = getSite();
+  res.locals.currentPath = req.path;
+  res.locals.ministries = getMinistries();
+  res.locals.hasVideos = hasPublishedVideos();
+  return next();
+});
+
+// express.static(...)
+app.use(express.static(publicDir, {
+  etag: true,
+  lastModified: true,
+  maxAge: '7d',
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+  }
+}));
+
+// mount route modules
+app.use(pagesRouter);
+app.use(prayerRouter);
+app.use(redirectsRouter);
+
+app.use((req, res) => {
+  if (req.get('HX-Request') === 'true') {
+    return res.status(404).send('<p role="status" aria-live="polite">Page not found.</p>');
+  }
+
+  return res.status(404).render('pages/404', {
+    title: 'Page Not Found | Chosen Few Outreach Ministries'
+  });
+});
+
+app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const status = Number.isInteger(err?.status) ? err.status : 500;
+  const code = err?.code || 'UNHANDLED_ERROR';
+  const shouldShowStack = process.env.NODE_ENV !== 'production';
+
+  console.error(`Request error (${code}) ${req.method} ${req.originalUrl}`);
+  if (shouldShowStack && err?.stack) {
+    console.error(err.stack);
+  }
+
+  if (req.get('HX-Request') === 'true') {
+    return res.status(status).send('<p role="status" aria-live="polite">Something went wrong. Please try again.</p>');
+  }
+
+  return res.status(status).render('pages/500', {
+    title: 'Server Error | Chosen Few Outreach Ministries'
+  });
+});
+
+//start the server
+if (require.main === module) {
+  validateRuntimeConfig();
+
+  app.listen(port, () =>  {
+    console.log(`Server is running on port ${port}. May God bless this application!`)
+  });
+}
+
+module.exports = app;

@@ -1,0 +1,66 @@
+{% if videos and videos.length %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+  {% for video in videos %}
+    <div class="col">
+      <article class="card h-100">
+        <div class="ratio ratio-16x9 cf-video">
+          <a href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener noreferrer" data-video-player="/videos/{{ video.id }}/player">
+            <img src="https://i.ytimg.com/vi/{{ video.id }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="cf-play"><svg class="cf-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            <span class="visually-hidden">Load video player: {{ video.title or '[Video title pending]' }}</span>
+          </a>
+        </div>
+        <div class="card-body">
+          <h2 class="h5 mb-1">{{ video.title or '[Video title pending]' }}</h2>
+          {% if video.series or video.speaker %}
+            <p class="text-body-secondary mb-3">{{ video.series }}{% if video.series and video.speaker %}, {% endif %}{{ video.speaker }}</p>
+          {% endif %}
+          <a href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="visually-hidden">: {{ video.title }}</span></a>
+        </div>
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="cf-empty">
+  <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+  {% if filters.series or filters.speaker %}
+    <h2 class="h3">No videos matched your filters.</h2>
+    <p class="mb-0"><a href="/watch">See all messages</a></p>
+  {% else %}
+    <h2 class="h3">Messages are on their way</h2>
+    <p class="mb-0">Recordings will be posted here soon.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if pagination.totalPages > 1 %}
+<p class="text-body-secondary mt-5 mb-2">Page {{ pagination.page }} of {{ pagination.totalPages }} ({{ pagination.total }} total)</p>
+<div class="d-flex gap-2">
+	{% if pagination.page > 1 %}
+		<a
+			class="btn btn-outline-primary"
+			href="/watch?{% if filters.series %}series={{ filters.series | urlencode }}&{% endif %}{% if filters.speaker %}speaker={{ filters.speaker | urlencode }}&{% endif %}page={{ pagination.page - 1 }}"
+			hx-get="/watch?{% if filters.series %}series={{ filters.series | urlencode }}&{% endif %}{% if filters.speaker %}speaker={{ filters.speaker | urlencode }}&{% endif %}page={{ pagination.page - 1 }}"
+			hx-target="#video-list"
+			hx-swap="innerHTML"
+			hx-push-url="true"
+		>
+			<svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Previous
+		</a>
+	{% endif %}
+
+	{% if pagination.page < pagination.totalPages %}
+		<a
+			class="btn btn-outline-primary"
+			href="/watch?{% if filters.series %}series={{ filters.series | urlencode }}&{% endif %}{% if filters.speaker %}speaker={{ filters.speaker | urlencode }}&{% endif %}page={{ pagination.page + 1 }}"
+			hx-get="/watch?{% if filters.series %}series={{ filters.series | urlencode }}&{% endif %}{% if filters.speaker %}speaker={{ filters.speaker | urlencode }}&{% endif %}page={{ pagination.page + 1 }}"
+			hx-target="#video-list"
+			hx-swap="innerHTML"
+			hx-push-url="true"
+		>
+			Next <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+		</a>
+	{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or 'Chosen Few Outreach Ministries' }}</title>
+    <meta name="description" content="{% block description %}Chosen Few Outreach Ministries restores hope in Long Beach and surrounding communities through counseling, discipleship, and practical community support.{% endblock %}" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
+    <script src="/js/theme.js?v=20270202"></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chosen Few Outreach Ministries" />
+    <meta property="og:title" content="{{ title or 'Chosen Few Outreach Ministries' }}" />
+    <link rel="icon" type="image/png" href="/img/ui/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/ui/apple-touch-icon.png" />
+    {% set orgSite = site or {} %}
+    {% set orgSocial = orgSite.social or {} %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{ orgSite.siteName or 'Chosen Few Outreach Ministries' }}",
+        "sameAs": [
+          {% if orgSocial.facebook %}"{{ orgSocial.facebook }}"{% if orgSocial.instagram or orgSocial.youtube %},{% endif %}{% endif %}
+          {% if orgSocial.instagram %}"{{ orgSocial.instagram }}"{% if orgSocial.youtube %},{% endif %}{% endif %}
+          {% if orgSocial.youtube %}"{{ orgSocial.youtube }}"{% endif %}
+        ]
+      }
+    </script>
+  <link rel="preload" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270202" as="style" />
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270202" />
+  <link rel="preload" href="/css/app.css?v=20270202" as="style" />
+  <link rel="stylesheet" href="/css/app.css?v=20270202" />
+  </head>
+  <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="cf-icon-sprite" hidden aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24">
+        <path d="M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M3 13h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 9.5h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path d="M5 8h14l1 13H4zM9 11V7a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <path d="M12 15.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM10.7 12.3 20 3M15.5 7.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-2-1.5-5-2-9-2v15c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-print" viewBox="0 0 24 24">
+        <path d="M7 9V3h10v6M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 10v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="7" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m10 8 7 4-7 4z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M7 4h3l1.2 4.1-1.6 1.6a15 15 0 0 0 4.8 4.8l1.6-1.6L20 14v3a2 2 0 0 1-2.2 2A17 17 0 0 1 5 6.2 2 2 0 0 1 7 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="11" r="2" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.5-9-9.2C1.6 7.8 3.7 5 6.7 5c2.1 0 3.3 1.1 4.3 2.4C12 6.1 13.2 5 15.3 5c3 0 5.1 2.8 3.7 5.8C19 15.5 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <rect x="3" y="8" width="18" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 8v13M3 12h18M7.5 8S6 6.7 6 5.5C6 4.4 6.9 3.5 8 3.5c2 0 4 4.5 4 4.5M16.5 8S18 6.7 18 5.5c0-1.1-.9-2-2-2-2 0-4 4.5-4 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M15 5 8 12l7 7M9 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7M4 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <a class="visually-hidden-focusable cf-skip-link" href="#main">Skip to main content</a>
+
+    <header class="cf-site-header sticky-top">
+      <nav class="navbar navbar-expand-xl" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <img class="cf-logo" src="/img/cr=w_833,h_500.webp" alt="" width="44" height="44" />
+            <span class="cf-brand-text"><span class="cf-brand-name">Chosen Few</span> <span class="cf-brand-sub">Outreach Ministries</span></span>
+          </a>
+
+          <button class="cf-theme-toggle order-xl-last ms-auto ms-xl-3 me-2 me-xl-0" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Switch between light and dark theme" hidden>
+            <svg class="cf-icon cf-when-light" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="cf-icon cf-when-dark" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto me-xl-2">
+              <li class="nav-item"><a class="nav-link{% if currentPath == '/about' %} active{% endif %}" {% if currentPath == '/about' %}aria-current="page"{% endif %} href="/about">About</a></li>
+              <li class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle{% if currentPath and currentPath.indexOf('/ministries/') == 0 %} active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Ministries</button>
+                <ul class="dropdown-menu">
+                  {% for m in ministries %}
+                    <li><a class="dropdown-item{% if currentPath == '/ministries/' + m.slug %} active{% endif %}" {% if currentPath == '/ministries/' + m.slug %}aria-current="page"{% endif %} href="/ministries/{{ m.slug }}">{{ m.name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link{% if currentPath == '/events' %} active{% endif %}" {% if currentPath == '/events' %}aria-current="page"{% endif %} href="/events">Events &amp; Outings</a></li>
+              <li class="nav-item"><a class="nav-link{% if currentPath == '/gallery' %} active{% endif %}" {% if currentPath == '/gallery' %}aria-current="page"{% endif %} href="/gallery">Gallery</a></li>
+              {% if hasVideos %}<li class="nav-item"><a class="nav-link{% if currentPath == '/watch' %} active{% endif %}" {% if currentPath == '/watch' %}aria-current="page"{% endif %} href="/watch">Watch</a></li>{% endif %}
+              <li class="nav-item"><a class="nav-link{% if currentPath == '/contact' %} active{% endif %}" {% if currentPath == '/contact' %}aria-current="page"{% endif %} href="/contact">Contact</a></li>
+            </ul>
+            <div class="d-flex gap-2 cf-nav-actions">
+              <a class="btn btn-primary" href="/give"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg> Give</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="cf-site-footer">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <img class="cf-logo cf-logo-plate" src="/img/cr=w_833,h_500.webp" alt="" width="52" height="52" loading="lazy" />
+              <p class="h5 mb-0">Chosen Few Outreach Ministries</p>
+            </div>
+            <p class="mb-4 pe-lg-5">Restoring lives through biblical guidance, practical outreach, and compassionate support for individuals and families.</p>
+            {% set socialLabel = 'Follow Chosen Few Outreach Ministries' %}
+            {% include "partials/social-links.njk" %}
+          </div>
+          <nav class="col-6 col-lg-2" aria-label="Quick links">
+            <h2 class="h6">Quick Links</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="/about">About</a></li>
+              <li><a href="/events">Events &amp; Outings</a></li>
+              <li><a href="/gallery">Gallery</a></li>
+              {% if hasVideos %}<li><a href="/watch">Watch</a></li>{% endif %}
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/contact#prayer-request">Prayer Request</a></li>
+              <li><a href="/privacy">Privacy</a></li>
+            </ul>
+          </nav>
+          <nav class="col-6 col-lg-2" aria-label="Ministries">
+            <h2 class="h6">Ministries</h2>
+            <ul class="list-unstyled mb-0">
+              {% for m in ministries %}
+                <li><a href="/ministries/{{ m.slug }}">{{ m.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </nav>
+          <div class="col-lg-3">
+            <h2 class="h6">Get Connected</h2>
+            <ul class="list-unstyled mb-0 cf-icon-list">
+              <li><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg><span>5200 Atlantic Avenue, Long Beach, CA</span></li>
+              <li><svg class="cf-icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:+15626137901">562-613-7901</a></li>
+              <li><svg class="cf-icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:chosenfewoutreach@gmail.com">chosenfewoutreach@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="cf-footer-meta d-flex flex-column flex-md-row justify-content-between gap-2">
+          <p class="mb-0">© 2026 Chosen Few Outreach Ministries. All rights reserved.</p>
+          <p class="mb-0">A 501(c)(3) nonprofit organization</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <script src="/js/app.js?v=20270202" defer></script>
+  </body>
+</html>

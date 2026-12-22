@@ -1,0 +1,180 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<main id="main">
+  <section class="cf-hero">
+    <img class="cf-hero-bg" src="/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp" width="1542" height="2047" fetchpriority="high" alt="Members of the ministry laying hands on a man in prayer" />
+    <div class="container">
+      <div class="cf-hero-copy">
+        <span class="cf-chip cf-chip-dark">501(c)(3) nonprofit · Long Beach, CA</span>
+        <h1 class="display-3">Our Mission, Our Outreach, Our Community</h1>
+        <p class="lead mb-4 pb-2">Restoring hope through counseling, discipleship, and practical community support.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-light btn-lg" href="/give">Support Our Work</a>
+          <a class="btn btn-outline-light btn-lg" href="#ministries">Explore Our Ministries <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-trust" aria-labelledby="partners-heading">
+    <div class="container d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-5">
+      <h2 id="partners-heading" class="cf-trust-label">Working alongside</h2>
+      <ul>
+        <li>LAHSA</li>
+        <li>Set Free Church</li>
+        <li>Central Neighborhood Health</li>
+        <li>Calvary Light Christian Center</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cf-section" id="ministries">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-end cf-section-head mw-100">
+        <div class="col-lg-6">
+          <span class="cf-eyebrow">What we do</span>
+          <h2 class="display-6 mb-0">Serving people through faith, support, and practical outreach</h2>
+        </div>
+        <div class="col-lg-6">
+          <p class="cf-body-lg text-body-secondary mb-0">
+            Chosen Few Outreach Ministries was birthed in our spirits to give counseling assistance,
+            guidance, and support to current and former inmates, victimized women, homeless, and
+            low-income families. We fulfill this purpose by providing financial guidance, job
+            placement, one on one and group counseling, housing, food, and clothing supplies through
+            our various outreach services.
+          </p>
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 g-lg-4">
+        {% for m in ministries %}
+          <div class="col">
+            <a class="cf-card cf-card-link" href="/ministries/{{ m.slug }}">
+              <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-{{ m.icon }}"></use></svg></span>
+              <h3 class="h5">{{ m.name }}</h3>
+              <p class="mb-0">{{ m.description }}</p>
+              <span class="cf-arrow-link">Learn more <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% set impact = (site and site.impact) or [] %}
+  {% if impact.length %}
+    <section class="cf-section pt-0" aria-labelledby="impact-heading">
+      <div class="container">
+        <h2 id="impact-heading" class="display-6 mb-4">Our impact</h2>
+        <dl class="cf-stats">
+          {% for item in impact %}
+            <div>
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="cf-verse cf-alt" aria-label="Scripture">
+    <figure class="container mb-0">
+      <blockquote class="cf-scripture mb-0">For many are called (invited, summoned), but few are chosen.</blockquote>
+      <figcaption>Matthew 22:14</figcaption>
+    </figure>
+  </section>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="cf-split mb-4 mb-lg-5">
+        <div class="cf-section-head">
+          <span class="cf-eyebrow">Gallery</span>
+          <h2 class="display-6 mb-0">A Closer Look at Our Work</h2>
+          <p class="lead">Serving through outreach, discipleship, and practical support.</p>
+        </div>
+        <a class="btn btn-outline-primary flex-shrink-0 align-self-start align-self-md-end" href="/gallery">View the full gallery <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <ul class="cf-mosaic">
+        <li>
+          <a href="/gallery"><figure>
+            <img src="/img/IMG_20260512_072106.webp" width="2047" height="1404" alt="Five men standing together in conversation after a gathering" loading="lazy" decoding="async" />
+            <figcaption>Ministry Fellowship</figcaption>
+          </figure></a>
+        </li>
+        <li>
+          <a href="/gallery"><figure>
+            <img src="/img/IMG_20251223_121754.webp" width="1152" height="2047" alt="A man bowing his head over an open Bible" loading="lazy" decoding="async" />
+            <figcaption>Time in the Word</figcaption>
+          </figure></a>
+        </li>
+        <li>
+          <a href="/gallery"><figure>
+            <img src="/img/IMG_20260310_223500.webp" width="1152" height="2047" alt="Men seated in a circle during a group meeting" loading="lazy" decoding="async" />
+            <figcaption>Serving Together</figcaption>
+          </figure></a>
+        </li>
+        <li>
+          <a href="/gallery"><figure>
+            <img src="/img/IMG_20260620_232030.webp" width="1152" height="2047" alt="Two men smiling side by side, one in a shirt that reads Amen" loading="lazy" decoding="async" />
+            <figcaption>Outreach Impact</figcaption>
+          </figure></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cf-section pt-0">
+    <div class="container">
+      <div class="cf-panel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="cf-eyebrow">Our vision</span>
+            <h2 class="display-6 mb-0">Our Vision for Today, Tomorrow, and the Future</h2>
+          </div>
+          <div class="col-lg-6">
+            <p class="cf-body-lg mb-4">
+              We are committed to transforming lives through discipleship, outreach support, and
+              community restoration programs that create long-term impact.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/events"><svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg> See events &amp; outings</a>
+              <a class="btn btn-outline-primary" href="/about">About the ministry</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section pt-0">
+    <div class="container">
+      <div class="cf-cta">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="cf-eyebrow">Partner with us</span>
+            <h2 class="cf-scripture mb-3">“For where your treasure is, there your heart will be also.”</h2>
+            <p class="cf-cta-cite mb-0">Matthew 6:21</p>
+          </div>
+          <div class="col-lg-6">
+            <p>
+              God is generous, and so he calls us to be as well. The donations that you give to this
+              community outreach will help us continue to supply resources to our ex incarcerated,
+              low income families, homeless community, and victimized women.
+            </p>
+            <p class="mb-4">
+              Every donation you give is tax deductible, so let's partner up together to make a
+              difference in our communities. Thank you again for your generosity in giving to this
+              community outreach.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-light btn-lg" href="/give">Give to the ministry</a>
+              <a class="btn btn-outline-light btn-lg" href="/give#partnerships">Grants &amp; partnerships</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

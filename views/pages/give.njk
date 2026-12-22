@@ -1,0 +1,73 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<main id="main">
+  {% set giving = (site and site.giving) or {} %}
+  <header class="cf-page-head">
+    <div class="container">
+      <span class="cf-eyebrow">Support</span>
+      <h1 class="display-4 mb-0">Give</h1>
+      <p class="lead mt-3 mb-0">Your generosity helps us serve families, support outreach programs, and continue ministry work in the community.</p>
+    </div>
+  </header>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="card cf-form-card h-100">
+            <div class="card-body">
+              <span class="cf-icon-box mb-4"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+              {% if giving.pushpayUrl %}
+                <h2 class="h3">Give online</h2>
+                <p class="cf-body-lg mb-4">Give securely through Pushpay. If you would rather talk with someone first, we're glad to help.</p>
+              {% else %}
+                <h2 class="h3">Online giving is coming soon</h2>
+                <p class="cf-body-lg mb-4">Until then, email or call us and we'll help you make your gift.</p>
+              {% endif %}
+              <div class="d-flex flex-wrap gap-3 mb-4">
+                {% if giving.pushpayUrl %}
+                  <a class="btn btn-primary btn-lg" href="{{ giving.pushpayUrl }}" target="_blank" rel="noopener noreferrer">Give with Pushpay</a>
+                {% endif %}
+                <a class="btn {% if giving.pushpayUrl %}btn-outline-primary{% else %}btn-primary{% endif %} btn-lg" href="mailto:chosenfewoutreach@gmail.com?subject=Donation%20Inquiry"><svg class="cf-icon" aria-hidden="true"><use href="#i-mail"></use></svg> Give by Email</a>
+                <a class="btn btn-outline-primary btn-lg" href="/contact">Contact the Ministry</a>
+              </div>
+              <p class="text-body-secondary small mb-0">Chosen Few Outreach Ministries is a 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <figure class="cf-cta h-100 d-flex flex-column justify-content-center mb-0">
+            <blockquote class="cf-scripture mb-3">“For where your treasure is, there your heart will be also.”</blockquote>
+            <figcaption class="cf-cta-cite">Matthew 6:21</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="cf-panel mt-4 mt-lg-5" id="partnerships">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <div class="cf-feature">
+              <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+              <div>
+                <h2 class="h3">Grants, sponsorships and partnerships</h2>
+                <p class="mb-0">Foundations, businesses and community partners can reach our leadership directly to discuss funding, program partnerships or sponsoring an event.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-primary btn-lg" href="mailto:chosenfewoutreach@gmail.com?subject=Partnership%20Inquiry">Contact our leadership</a>
+          </div>
+        </div>
+      </div>
+
+      {% if giving.pushpayEmbedUrl %}
+        <h2 class="h3 mt-5">Secure Online Giving</h2>
+        <div class="ratio ratio-16x9">
+          <iframe title="Pushpay giving form" src="{{ giving.pushpayEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

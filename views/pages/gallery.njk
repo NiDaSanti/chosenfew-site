@@ -1,0 +1,101 @@
+{% extends "layout.njk" %}
+
+{% block description %}Photos from the outreach, mentorship, housing and community work of Chosen Few Outreach Ministries in Long Beach.{% endblock %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+          <span class="cf-eyebrow">Our work</span>
+          <h1 class="display-4 mb-0">Gallery</h1>
+          <p class="lead mt-3 mb-0">Moments from our outreach, mentorship and community work.</p>
+    </div>
+  </header>
+
+  <section class="cf-section cf-section-tight">
+    <div class="container">
+      {% if gallery.categories.length > 1 %}
+        <ul class="nav nav-pills cf-pills mb-4" aria-label="Filter photos by category">
+          <li class="nav-item"><a class="nav-link{% if not gallery.category %} active{% endif %}" {% if not gallery.category %}aria-current="page"{% endif %} href="/gallery">All</a></li>
+          {% for c in gallery.categories %}
+            <li class="nav-item"><a class="nav-link{% if gallery.category == c.slug %} active{% endif %}" {% if gallery.category == c.slug %}aria-current="page"{% endif %} href="/gallery?category={{ c.slug }}">{{ c.label }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if gallery.items.length %}
+        <ul class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 list-unstyled mb-0 cf-gallery-grid">
+          {% for photo in gallery.items %}
+            <li class="col">
+              <a class="cf-thumb ratio ratio-1x1" href="{{ photo.src }}" data-bs-toggle="modal" data-bs-target="#galleryViewer" data-index="{{ loop.index0 }}">
+                <img src="{{ photo.thumb or photo.src }}" alt="{{ photo.alt }}"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="{% if loop.index0 < 8 %}eager{% else %}lazy{% endif %}" decoding="async" />
+              </a>
+              {% if photo.caption %}<p class="cf-thumb-caption mb-0">{{ photo.caption }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if gallery.totalPages > 1 %}
+          {% set categoryQuery = ('category=' + gallery.category + '&') if gallery.category else '' %}
+          <nav class="mt-5" aria-label="Gallery pages">
+            <ul class="pagination cf-pagination">
+              <li class="page-item{% if gallery.page <= 1 %} disabled{% endif %}">
+                <a class="page-link" href="/gallery?{{ categoryQuery }}page={{ gallery.page - 1 }}"{% if gallery.page <= 1 %} aria-disabled="true" tabindex="-1"{% endif %}>Previous</a>
+              </li>
+              {% for n in range(1, gallery.totalPages + 1) %}
+                <li class="page-item{% if n == gallery.page %} active{% endif %}">
+                  <a class="page-link" href="/gallery?{{ categoryQuery }}page={{ n }}"{% if n == gallery.page %} aria-current="page"{% endif %}>{{ n }}</a>
+                </li>
+              {% endfor %}
+              <li class="page-item{% if gallery.page >= gallery.totalPages %} disabled{% endif %}">
+                <a class="page-link" href="/gallery?{{ categoryQuery }}page={{ gallery.page + 1 }}"{% if gallery.page >= gallery.totalPages %} aria-disabled="true" tabindex="-1"{% endif %}>Next</a>
+              </li>
+            </ul>
+          </nav>
+        {% endif %}
+
+        <div class="modal fade cf-viewer" id="galleryViewer" tabindex="-1" aria-labelledby="galleryViewerTitle" aria-hidden="true" data-bs-theme="dark">
+          <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+              <div class="modal-header border-0">
+                <h2 class="modal-title h6" id="galleryViewerTitle">Photo <span data-viewer-position>1</span> of {{ gallery.items.length }}</h2>
+                <button type="button" class="cf-viewer-close" data-bs-dismiss="modal" aria-label="Close photo viewer">
+                  <svg class="cf-icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+              <div class="modal-body p-0">
+                <div id="galleryCarousel" class="carousel slide h-100" data-bs-interval="false" data-bs-keyboard="true">
+                  <div class="carousel-inner h-100">
+                    {% for photo in gallery.items %}
+                      <figure class="carousel-item h-100 mb-0{% if loop.first %} active{% endif %}">
+                        <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async" />
+                        {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+                      </figure>
+                    {% endfor %}
+                  </div>
+                  {% if gallery.items.length > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                      <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                      <span class="visually-hidden">Previous photo</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                      <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                      <span class="visually-hidden">Next photo</span>
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="cf-empty">
+          <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+          <h2 class="h4">Photos are on their way</h2>
+          <p class="text-body-secondary mb-0">Check back soon for moments from our outreach and events.</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

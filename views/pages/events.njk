@@ -1,0 +1,34 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+      <span class="cf-eyebrow">Get involved</span>
+      <h1 class="display-4 mb-0">Events &amp; Outings</h1>
+      <p class="lead mt-3 mb-0">Monthly giveaways, community events and retreats across Long Beach and surrounding communities.</p>
+    </div>
+  </header>
+
+  <section class="cf-section cf-section-tight">
+    <div class="container">
+      {% set typeQuery = ('&type=' + type) if type else '' %}
+      <div class="cf-toolbar">
+        <ul class="cf-segment" aria-label="Choose upcoming or past">
+          <li><a class="{% if not showPast %}active{% endif %}" {% if not showPast %}aria-current="page"{% endif %} href="/events?past=0{{ typeQuery }}">Upcoming</a></li>
+          <li><a class="{% if showPast %}active{% endif %}" {% if showPast %}aria-current="page"{% endif %} href="/events?past=1{{ typeQuery }}">Past</a></li>
+        </ul>
+        <ul class="nav nav-pills cf-pills" aria-label="Filter by type">
+          <li class="nav-item"><a class="nav-link{% if not type %} active{% endif %}" {% if not type %}aria-current="page"{% endif %} href="/events{% if showPast %}?past=1{% endif %}">All</a></li>
+          {% for f in eventFilters %}
+            <li class="nav-item"><a class="nav-link{% if type == f.value %} active{% endif %}" {% if type == f.value %}aria-current="page"{% endif %} href="/events?type={{ f.value }}{% if showPast %}&past=1{% endif %}">{{ f.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div id="event-list">
+        {% include "partials/event-list.njk" %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

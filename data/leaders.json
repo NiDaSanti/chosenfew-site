@@ -1,0 +1,44 @@
+[
+	{
+		"name": "Pastor Henry Pollard Jr",
+		"title": "Director/CEO",
+		"image": "/img/leaders/henry-pollard.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	},
+	{
+		"name": "Minister Carrie Pollard",
+		"title": "Treasurer/CFO",
+		"image": "/img/leaders/carrie-pollard.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	},
+	{
+		"name": "Evageline Veal",
+		"title": "Assistant Director/COO",
+		"image": "/img/leaders/evageline-veal.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	},
+	{
+		"name": "Stephanie Acosta",
+		"title": "Executive Secretary",
+		"image": "/img/leaders/stephanie-acosta.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	},
+	{
+		"name": "Gabe Doby",
+		"title": "Board Member",
+		"image": "/img/leaders/gabe-doby.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	},
+	{
+		"name": "Evangelist Anthony Soza",
+		"title": "Field Fundraiser Coordinator",
+		"image": "/img/leaders/evangelist-anthony-soza.webp",
+		"bio": "Bio coming soon.",
+		"titleConfirmed": false
+	}
+]

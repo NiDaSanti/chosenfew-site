@@ -1,0 +1,78 @@
+[
+	{
+		"slug": "prison",
+		"name": "Prison Ministry",
+		"icon": "key",
+		"description": "Support for people returning home, including reentry support and work opportunities in detailing and hand car washing, janitorial work and landscaping.",
+		"image": "/img/IMG_20260310_223500.webp",
+		"imageAlt": "Men seated in a circle during a group meeting",
+		"programs": [
+			{
+				"name": "Reentry Support",
+				"description": "Guidance and support for people returning home from incarceration."
+			},
+			{
+				"name": "Work Programs",
+				"description": "Work opportunities in detailing and hand car washing, janitorial work and landscaping."
+			}
+		]
+	},
+	{
+		"slug": "housing",
+		"name": "Halfway Houses",
+		"icon": "home",
+		"description": "Housing for people returning home and rebuilding their lives.",
+		"image": "/img/IMG_20260620_232030.webp",
+		"imageAlt": "Two men smiling side by side",
+		"programs": [
+			{
+				"name": "Second Chance Housing",
+				"description": "Housing for people returning home from incarceration."
+			},
+			{
+				"name": "Halfway Housing Divisions",
+				"description": ""
+			}
+		]
+	},
+	{
+		"slug": "kingdom-men",
+		"name": "Kingdom Men Brotherhood",
+		"icon": "chat",
+		"description": "Mentorship and development for men, from young men to adults.",
+		"image": "/img/IMG_20260512_072106.webp",
+		"imageAlt": "Five men standing together in conversation after a gathering",
+		"programs": [
+			{
+				"name": "Adult Men Mentorship & Development Program",
+				"description": ""
+			},
+			{
+				"name": "Young Men Mentorship & Development",
+				"description": ""
+			}
+		]
+	},
+	{
+		"slug": "community-impact",
+		"name": "Community Impact Events",
+		"icon": "bag",
+		"description": "Monthly giveaways, food and clothing, and outreach that goes directly into our communities.",
+		"image": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp",
+		"imageAlt": "Members of the ministry laying hands on a man in prayer",
+		"programs": [
+			{
+				"name": "Monthly Giveaways",
+				"description": "Regular giveaways for families and neighbors in need."
+			},
+			{
+				"name": "Food & Clothing Center",
+				"description": "Food and clothing for women affected by violence, people experiencing homelessness and low-income families."
+			},
+			{
+				"name": "Direct Community Outreach",
+				"description": "We feed people experiencing homelessness in San Pedro, Wilmington and Lomita."
+			}
+		]
+	}
+]

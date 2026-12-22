@@ -1,0 +1,26 @@
+{% if events and events.length %}
+<ul class="cf-events">
+  {% for event in events %}
+    <li class="cf-card cf-event">
+      <div class="cf-event-date">
+        <span class="cf-icon-box cf-icon-box-sm"><svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+        <span>{{ event.date }}</span>
+      </div>
+      <div>
+        {% if event.type and eventTypeLabels[event.type] %}<span class="cf-event-type">{{ eventTypeLabels[event.type] }}</span>{% endif %}
+        <h2 class="h4">{{ event.title or '[Event title pending]' }}</h2>
+        {% if event.location %}<p class="cf-event-meta mb-2"><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> {{ event.location }}</p>{% endif %}
+        {% if event.description %}<p class="cf-measure cf-event-desc mb-2">{{ event.description }}</p>{% endif %}
+        {% if event.url %}<a class="cf-arrow-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">Event details<span class="visually-hidden">: {{ event.title }}</span> <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="cf-empty">
+  <span class="cf-icon-box"><svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+  <h2 class="h4">No events available right now.</h2>
+  <p class="text-body-secondary mb-4">Check back soon for upcoming giveaways, community events and retreats, or get in touch to hear what's coming up.</p>
+  <a class="btn btn-primary" href="/contact">Contact us</a>
+</div>
+{% endif %}
