@@ -134,3 +134,18 @@ test('link cards fall back to the request address without SITE_URL, and the mani
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', icon.src)), icon.src);
   }
 }));
+
+test('animations follow the device setting and every page has the on/off switch', async () => {
+  const theme = await request(app).get('/js/theme.js').expect(200);
+  assert.match(theme.text, /prefers-reduced-motion: reduce/);
+  assert.match(theme.text, /data-motion/);
+
+  for (const url of ['/', '/about', '/contact']) {
+    const res = await request(app).get(url).expect(200);
+    assert.match(res.text, /role="switch" data-motion-toggle aria-checked="true"/, url);
+  }
+
+  // Content may only start hidden while the script that reveals it is running.
+  const css = await request(app).get('/css/app.css').expect(200);
+  assert.match(css.text, /\[data-motion="full"\]\.cf-reveal-ready \.cf-reveal-target:not\(\.is-visible\)/);
+});

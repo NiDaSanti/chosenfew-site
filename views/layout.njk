@@ -13,7 +13,7 @@
     <meta name="description" content="{{ metaDescription }}" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
-    <script src="/js/theme.js?v=20270301"></script>
+    <script src="/js/theme.js?v=20270302"></script>
     {% if appEnv != 'production' %}<meta name="robots" content="noindex, nofollow" />{% endif %}
     {% if siteUrl %}<link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />{% endif %}
 
@@ -56,8 +56,8 @@
         ]
       }
     </script>
-  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270301" />
-  <link rel="stylesheet" href="/css/app.css?v=20270301" />
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270302" />
+  <link rel="stylesheet" href="/css/app.css?v=20270302" />
   </head>
   <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="cf-icon-sprite" hidden aria-hidden="true" focusable="false">
@@ -225,12 +225,19 @@
         </div>
         <div class="cf-footer-meta d-flex flex-column flex-md-row justify-content-between gap-2">
           <p class="mb-0">© 2026 Chosen Few Outreach Ministries. All rights reserved.</p>
-          <p class="mb-0">A 501(c)(3) nonprofit organization</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <p class="mb-0">A 501(c)(3) nonprofit organization</p>
+            <button class="cf-motion-toggle" type="button" role="switch" data-motion-toggle aria-checked="true" title="Turn page animations on or off" hidden>
+              <span class="cf-motion-switch" aria-hidden="true"></span>
+              <span>Animations</span>
+              <span class="cf-motion-state" aria-hidden="true" data-motion-state>On</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
 
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js?v=5.3.8" defer></script>
-    <script src="/js/app.js?v=20270301" defer></script>
+    <script src="/js/app.js?v=20270302" defer></script>
   </body>
 </html>
