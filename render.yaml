@@ -1,0 +1,67 @@
+# Render Blueprint: two copies of the site from one repository.
+#
+#   main     branch -> chosenfew-site      (production, your real domain)
+#   develop  branch -> chosenfew-site-dev  (development copy on onrender.com)
+#
+# Each service deploys only after the GitHub "Tests" check passes on its branch.
+# Values marked `sync: false` are entered in the Render dashboard (never in git).
+# Setup steps: docs/deployment.md
+
+services:
+  - type: web
+    name: chosenfew-site
+    runtime: node
+    region: oregon
+    plan: starter            # paid plan: stays awake, so the site never cold-starts for visitors
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SITE_URL          # e.g. https://www.yourdomain.org
+        sync: false
+      - key: MAIL_API_KEY
+        sync: false
+      - key: MAIL_FROM         # an address on a domain verified in Resend
+        sync: false
+      - key: PRAYER_TO_EMAIL
+        sync: false
+      - key: EVENTS_SOURCE
+        value: json
+      - key: EVENTS_TIMEZONE
+        value: America/Los_Angeles
+
+  - type: web
+    name: chosenfew-site-dev
+    runtime: node
+    region: oregon
+    plan: free               # sleeps when idle; fine for checking changes before they go live
+    branch: develop
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: staging         # shows the "Development site" banner and hides it from search engines
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAIL_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: PRAYER_TO_EMAIL   # use a test inbox, not the prayer team
+        sync: false
+      - key: EVENTS_SOURCE
+        value: json
+      - key: EVENTS_TIMEZONE
+        value: America/Los_Angeles

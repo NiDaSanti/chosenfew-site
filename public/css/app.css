@@ -650,3 +650,6 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 	.cf-team li:hover .cf-portrait { transform: translateY(-3px); box-shadow: 0 1.1rem 2rem -0.75rem rgba(91, 33, 182, 0.6); }
 }
 .cf-stack > .cf-card { height: auto; }
+
+/* Development copy only (APP_ENV=staging) */
+.cf-env-banner { padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.04em; text-align: center; color: #3b2600; background: #fbbf24; }

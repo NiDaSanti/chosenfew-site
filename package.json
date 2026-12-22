@@ -1,7 +1,7 @@
 {
   "name": "chosenfew-site",
   "version": "1.0.0",
-  "description": "",
+  "description": "Website for Chosen Few Outreach Ministries, Long Beach, CA",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -10,11 +10,11 @@
     "events:check": "node scripts/check-calendar.js"
   },
   "engines": {
-    "node": ">=20.x"
+    "node": "22.x"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
     "bootstrap": "^5.3.8",
@@ -29,5 +29,10 @@
   },
   "devDependencies": {
     "supertest": "^7.3.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NiDaSanti/chosenfew-site.git"
   }
 }

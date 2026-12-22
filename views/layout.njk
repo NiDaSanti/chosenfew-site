@@ -7,10 +7,16 @@
     <meta name="description" content="{% block description %}Chosen Few Outreach Ministries restores hope in Long Beach and surrounding communities through counseling, discipleship, and practical community support.{% endblock %}" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
-    <script src="/js/theme.js?v=20270202"></script>
+    <script src="/js/theme.js?v=20270301"></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chosen Few Outreach Ministries" />
     <meta property="og:title" content="{{ title or 'Chosen Few Outreach Ministries' }}" />
+    {% if appEnv != 'production' %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+    {% if siteUrl %}
+    <link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />
+    <meta property="og:url" content="{{ siteUrl }}{{ currentPath }}" />
+    <meta property="og:image" content="{{ siteUrl }}/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp" />
+    {% endif %}
     <link rel="icon" type="image/png" href="/img/ui/favicon.png" />
     <link rel="apple-touch-icon" href="/img/ui/apple-touch-icon.png" />
     {% set orgSite = site or {} %}
@@ -27,10 +33,10 @@
         ]
       }
     </script>
-  <link rel="preload" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270202" as="style" />
-  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270202" />
-  <link rel="preload" href="/css/app.css?v=20270202" as="style" />
-  <link rel="stylesheet" href="/css/app.css?v=20270202" />
+  <link rel="preload" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270301" as="style" />
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270301" />
+  <link rel="preload" href="/css/app.css?v=20270301" as="style" />
+  <link rel="stylesheet" href="/css/app.css?v=20270301" />
   </head>
   <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="cf-icon-sprite" hidden aria-hidden="true" focusable="false">
@@ -107,6 +113,10 @@
     </svg>
 
     <a class="visually-hidden-focusable cf-skip-link" href="#main">Skip to main content</a>
+
+    {% if appEnv == 'staging' %}
+      <div class="cf-env-banner" role="note">Development site · v{{ appVersion }} · Changes here are not live yet</div>
+    {% endif %}
 
     <header class="cf-site-header sticky-top">
       <nav class="navbar navbar-expand-xl" aria-label="Primary">
@@ -200,6 +210,6 @@
     </footer>
 
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <script src="/js/app.js?v=20270202" defer></script>
+    <script src="/js/app.js?v=20270301" defer></script>
   </body>
 </html>

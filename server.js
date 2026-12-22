@@ -10,7 +10,9 @@ const compression = require('compression');
 const pagesRouter = require('./routes/pages');
 const prayerRouter = require('./routes/prayer');
 const redirectsRouter = require('./routes/redirects');
-const { validateRuntimeConfig } = require('./lib/config');
+const seoRouter = require('./routes/seo');
+const { validateRuntimeConfig, getAppEnv, getSiteUrl } = require('./lib/config');
+const { version } = require('./package.json');
 const { getSite, getMinistries, hasPublishedVideos } = require('./lib/content');
 const publicDir = path.join(__dirname, 'public');
 
@@ -83,6 +85,12 @@ app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.json({ limit: '10kb' }));
 
 app.use((req, res, next) => {
+  const appEnv = getAppEnv();
+  res.locals.appEnv = appEnv;
+  res.locals.siteUrl = getSiteUrl();
+  res.locals.appVersion = version;
+  // Keep the development copy out of search results.
+  if (appEnv !== 'production') res.set('X-Robots-Tag', 'noindex, nofollow');
   res.locals.site = getSite();
   res.locals.currentPath = req.path;
   res.locals.ministries = getMinistries();
@@ -101,6 +109,7 @@ app.use(express.static(publicDir, {
 }));
 
 // mount route modules
+app.use(seoRouter);
 app.use(pagesRouter);
 app.use(prayerRouter);
 app.use(redirectsRouter);
