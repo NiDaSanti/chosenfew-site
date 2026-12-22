@@ -3,23 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ title or 'Chosen Few Outreach Ministries' }}</title>
-    <meta name="description" content="{% block description %}Chosen Few Outreach Ministries restores hope in Long Beach and surrounding communities through counseling, discipleship, and practical community support.{% endblock %}" />
+    {# Each page can set: title (from the route), description, shareImage, shareAlt. #}
+    {% set metaTitle = title or 'Chosen Few Outreach Ministries' %}
+    {% set metaDescription = description or 'Chosen Few Outreach Ministries restores hope in Long Beach and surrounding communities through counseling, discipleship, and practical community support.' %}
+    {% set metaImage = shareImage or '/img/share/home.jpg' %}
+    {% set metaImageAlt = shareAlt or 'Chosen Few Outreach Ministries: Our Mission, Our Outreach, Our Community' %}
+    {% set baseUrl = siteUrl or requestOrigin %}
+    <title>{{ metaTitle }}</title>
+    <meta name="description" content="{{ metaDescription }}" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
     <script src="/js/theme.js?v=20270301"></script>
+    {% if appEnv != 'production' %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+    {% if siteUrl %}<link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />{% endif %}
+
+    {# Link preview cards: iMessage, WhatsApp, Facebook, LinkedIn, Slack, email (Open Graph) and X (Twitter cards). #}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chosen Few Outreach Ministries" />
-    <meta property="og:title" content="{{ title or 'Chosen Few Outreach Ministries' }}" />
-    {% if appEnv != 'production' %}<meta name="robots" content="noindex, nofollow" />{% endif %}
-    {% if siteUrl %}
-    <link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />
-    <meta property="og:url" content="{{ siteUrl }}{{ currentPath }}" />
-    <meta property="og:image" content="{{ siteUrl }}/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp" />
-    {% endif %}
-    {% block head %}{% endblock %}
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="{{ metaTitle }}" />
+    <meta property="og:description" content="{{ metaDescription }}" />
+    <meta property="og:url" content="{{ baseUrl }}{{ currentPath }}" />
+    <meta property="og:image" content="{{ baseUrl }}{{ metaImage }}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ metaImageAlt }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ metaTitle }}" />
+    <meta name="twitter:description" content="{{ metaDescription }}" />
+    <meta name="twitter:image" content="{{ baseUrl }}{{ metaImage }}" />
+    <meta name="twitter:image:alt" content="{{ metaImageAlt }}" />
+
+    {# Phone and tablet home-screen icons ("Add to Home Screen"). #}
     <link rel="icon" type="image/png" href="/img/ui/favicon.png" />
     <link rel="apple-touch-icon" href="/img/ui/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Chosen Few" />
+    <meta name="application-name" content="Chosen Few" />
+    {% block head %}{% endblock %}
     {% set orgSite = site or {} %}
     {% set orgSocial = orgSite.social or {} %}
     <script type="application/ld+json">

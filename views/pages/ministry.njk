@@ -1,4 +1,7 @@
 {% extends "layout.njk" %}
+{% set description = ministry.description + ' A ministry of Chosen Few Outreach Ministries in Long Beach, CA.' %}
+{% set shareImage = '/img/share/ministry-' + ministry.slug + '.jpg' %}
+{% set shareAlt = ministry.name + ', a ministry of Chosen Few Outreach Ministries' %}
 
 {% block content %}
 <main id="main">

@@ -92,6 +92,8 @@ app.use((req, res, next) => {
   const appEnv = getAppEnv();
   res.locals.appEnv = appEnv;
   res.locals.siteUrl = getSiteUrl();
+  // Used for link-card images when SITE_URL is not set (e.g. the development copy).
+  res.locals.requestOrigin = `${req.protocol}://${req.get('host')}`;
   res.locals.appVersion = version;
   // Keep the development copy out of search results.
   if (appEnv !== 'production') res.set('X-Robots-Tag', 'noindex, nofollow');
