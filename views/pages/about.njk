@@ -1,4 +1,5 @@
 {% extends "layout.njk" %}
+{% set crumbs = [{ name: 'About', path: '/about' }] %}
 {% set description = 'Who we serve, how we help, and the leadership team of Chosen Few Outreach Ministries, a 501(c)(3) outreach ministry in Long Beach, CA.' %}
 {% set shareImage = '/img/share/about.jpg' %}
 {% set shareAlt = 'About Chosen Few Outreach Ministries: Enhancing and restoring individuals and families' %}
@@ -17,7 +18,7 @@
     <div class="container">
       <div class="row g-5 align-items-center">
         <div class="col-lg-6">
-          <img class="cf-feature-photo" src="{{ sized('/img/IMG_20260512_072106.webp', 1024) }}" srcset="{{ srcset('/img/IMG_20260512_072106.webp') }}" sizes="(min-width: 992px) 50vw, 100vw" width="2047" height="1404" loading="lazy" decoding="async" alt="Five men standing together in conversation after a gathering" />
+          <img class="cf-feature-photo" src="{{ sized('/img/38-family-food-tent.webp', 1024) }}" srcset="{{ srcset('/img/38-family-food-tent.webp') }}" sizes="(min-width: 992px) 50vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="A woman and a young girl sit in folding chairs beside a table of grocery bags under a canopy at an outreach event" />
         </div>
         <div class="col-lg-6">
           <div class="ps-lg-4">

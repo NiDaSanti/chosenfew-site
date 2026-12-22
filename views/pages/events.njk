@@ -1,4 +1,6 @@
 {% extends "layout.njk" %}
+{% set crumbs = [{ name: 'Events & Outings', path: '/events' }] %}
+{% set ldEvents = events if not showPast else [] %}
 {% set description = 'Monthly giveaways, community events and retreats from Chosen Few Outreach Ministries across Long Beach and surrounding communities.' %}
 {% set shareImage = '/img/share/events.jpg' %}
 {% set shareAlt = 'Events and outings from Chosen Few Outreach Ministries' %}

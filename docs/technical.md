@@ -340,9 +340,26 @@ variables at the top of its template:
 {% set description = 'One or two sentences for search results and link previews.' %}
 {% set shareImage = '/img/share/about.jpg' %}
 {% set shareAlt = 'Description of the card image' %}
+{% set crumbs = [{ name: 'About', path: '/about' }] %}   {# breadcrumb after Home #}
+{% set noindex = true %}                                  {# 404/500: keep out of search #}
 ```
 
-The layout also includes `Organization` JSON-LD.
+Live pages also get `robots: index, follow, max-image-preview:large` (large
+photo previews in Google). Set `GOOGLE_SITE_VERIFICATION` to the code from
+Google Search Console's "HTML tag" method to add its verification meta tag.
+
+**Structured data** (`lib/seo.js`, one JSON-LD `@graph` per page):
+
+- `NGO` on every page: name, logo, phone, email, address (5200 Atlantic
+  Avenue, Long Beach), `Nonprofit501c3`, communities served, and social
+  profiles from `data/site.json` once they're filled in.
+- `WebSite` on the home page.
+- `BreadcrumbList` on pages that set `crumbs`.
+- `Event` for each upcoming event on `/events` that has a date, title and
+  location (Google needs all three).
+
+Only facts the site already states go in it. `<` is escaped so calendar or
+data text can't break out of the script tag.
 
 ---
 

@@ -25,6 +25,7 @@ const views = nunjucks.configure('views', {
 });
 views.addGlobal('srcset', srcset);
 views.addGlobal('sized', sized);
+views.addGlobal('structuredData', require('./lib/seo').structuredData);
 
 app.set('view engine', 'njk');
 app.set('views', path.join(__dirname, 'views'));
@@ -100,6 +101,8 @@ app.use((req, res, next) => {
   const appEnv = getAppEnv();
   res.locals.appEnv = appEnv;
   res.locals.siteUrl = getSiteUrl();
+  // Optional Google Search Console verification code (the content="..." value only).
+  res.locals.googleSiteVerification = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
   // Used for link-card images when SITE_URL is not set (e.g. the development copy).
   res.locals.requestOrigin = `${req.protocol}://${req.get('host')}`;
   res.locals.appVersion = version;

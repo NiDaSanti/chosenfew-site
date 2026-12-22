@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {# Each page can set: title (from the route), description, shareImage, shareAlt. #}
+    {# Each page can set: title (from the route), description, shareImage, shareAlt,
+       crumbs (breadcrumbs for search results) and noindex (keep out of search). #}
     {% set metaTitle = title or 'Chosen Few Outreach Ministries' %}
     {% set metaDescription = description or 'Chosen Few Outreach Ministries restores hope in Long Beach and surrounding communities through counseling, discipleship, and practical community support.' %}
     {% set metaImage = shareImage or '/img/share/home.jpg' %}
@@ -14,8 +15,9 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
     <script src="/js/theme.js?v=20270303"></script>
-    {% if appEnv != 'production' %}<meta name="robots" content="noindex, nofollow" />{% endif %}
-    {% if siteUrl %}<link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />{% endif %}
+    {% if appEnv != 'production' or noindex %}<meta name="robots" content="noindex, nofollow" />{% else %}<meta name="robots" content="index, follow, max-image-preview:large" />{% endif %}
+    {% if googleSiteVerification %}<meta name="google-site-verification" content="{{ googleSiteVerification }}" />{% endif %}
+    {% if siteUrl and not noindex %}<link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />{% endif %}
 
     {# Link preview cards: iMessage, WhatsApp, Facebook, LinkedIn, Slack, email (Open Graph) and X (Twitter cards). #}
     <meta property="og:type" content="website" />
@@ -42,20 +44,8 @@
     <meta name="apple-mobile-web-app-title" content="Chosen Few" />
     <meta name="application-name" content="Chosen Few" />
     {% block head %}{% endblock %}
-    {% set orgSite = site or {} %}
-    {% set orgSocial = orgSite.social or {} %}
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "{{ orgSite.siteName or 'Chosen Few Outreach Ministries' }}",
-        "sameAs": [
-          {% if orgSocial.facebook %}"{{ orgSocial.facebook }}"{% if orgSocial.instagram or orgSocial.youtube %},{% endif %}{% endif %}
-          {% if orgSocial.instagram %}"{{ orgSocial.instagram }}"{% if orgSocial.youtube %},{% endif %}{% endif %}
-          {% if orgSocial.youtube %}"{{ orgSocial.youtube }}"{% endif %}
-        ]
-      }
-    </script>
+    {# Structured data for search engines (lib/seo.js). Pages can set crumbs and ldEvents. #}
+    <script type="application/ld+json">{{ structuredData({ site: site, baseUrl: baseUrl, currentPath: currentPath, crumbs: crumbs, events: ldEvents }) | safe }}</script>
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270303" />
   <link rel="stylesheet" href="/css/app.css?v=20270303" />
   </head>
