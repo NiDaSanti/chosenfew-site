@@ -82,6 +82,12 @@ function renderError(req, res, statusCode, message, redirectCode) {
 }
 
 function hasCrossSiteOrigin(req) {
+  // Modern browsers say directly whether the form was posted from this site.
+  const fetchSite = req.get('sec-fetch-site');
+  if (fetchSite) return fetchSite !== 'same-origin' && fetchSite !== 'none';
+
+  // Older browsers: compare the Origin header with this host. A "null" origin
+  // can't be checked, so it is refused.
   const origin = req.get('origin');
   if (!origin) return false;
 

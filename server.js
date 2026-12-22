@@ -53,6 +53,10 @@ if (process.env.NODE_ENV === 'production') {
 
 //helmet as the first app middleware
 app.use(helmet({
+  // Send only the bare origin to other sites, and the real origin on our own
+  // form posts ("no-referrer" made browsers send Origin: null, which the prayer
+  // form's same-site check had to reject).
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   // CSP aligned to brief: self scripts, youtube-nocookie frames, i.ytimg images.
   contentSecurityPolicy: {
     directives: {
@@ -67,8 +71,12 @@ app.use(helmet({
   baseUri: ["'self'"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
-      upgradeInsecureRequests: [],
-      blockAllMixedContent: []
+      // Force https only on the live server. On a local http://localhost copy
+      // some browsers (Safari) would also upgrade the prayer form post to https,
+      // which has nothing listening, so the request never reaches the server.
+      ...(process.env.NODE_ENV === 'production'
+        ? { upgradeInsecureRequests: [], blockAllMixedContent: [] }
+        : { upgradeInsecureRequests: null })
     }
   }
 }))

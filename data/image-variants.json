@@ -1,4 +1,356 @@
 {
+	"/img/25-mens-breakfast-group.webp": {
+		"width": 1600,
+		"height": 900,
+		"variants": [
+			{
+				"src": "/img/25-mens-breakfast-group-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/25-mens-breakfast-group-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/25-mens-breakfast-group-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/25-mens-breakfast-group.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/26-mens-breakfast-meeting.webp": {
+		"width": 1600,
+		"height": 753,
+		"variants": [
+			{
+				"src": "/img/26-mens-breakfast-meeting-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/26-mens-breakfast-meeting-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/26-mens-breakfast-meeting-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/26-mens-breakfast-meeting.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/27-donated-snacks.webp": {
+		"width": 1600,
+		"height": 1200,
+		"variants": [
+			{
+				"src": "/img/27-donated-snacks-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/27-donated-snacks-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/27-donated-snacks-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/27-donated-snacks.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/28-donated-food-supplies.webp": {
+		"width": 1600,
+		"height": 900,
+		"variants": [
+			{
+				"src": "/img/28-donated-food-supplies-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/28-donated-food-supplies-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/28-donated-food-supplies-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/28-donated-food-supplies.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/29-marine-riders-worship.webp": {
+		"width": 1600,
+		"height": 900,
+		"variants": [
+			{
+				"src": "/img/29-marine-riders-worship-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/29-marine-riders-worship-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/29-marine-riders-worship-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/29-marine-riders-worship.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/30-outdoor-speaker.webp": {
+		"width": 1280,
+		"height": 1600,
+		"variants": [
+			{
+				"src": "/img/30-outdoor-speaker-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/30-outdoor-speaker-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/30-outdoor-speaker-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/30-outdoor-speaker.webp",
+				"width": 1280
+			}
+		]
+	},
+	"/img/31-mens-group-night.webp": {
+		"width": 1600,
+		"height": 805,
+		"variants": [
+			{
+				"src": "/img/31-mens-group-night-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/31-mens-group-night-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/31-mens-group-night-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/31-mens-group-night.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/32-worship-service.webp": {
+		"width": 1600,
+		"height": 833,
+		"variants": [
+			{
+				"src": "/img/32-worship-service-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/32-worship-service-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/32-worship-service-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/32-worship-service.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/33-home-repair-help.webp": {
+		"width": 1280,
+		"height": 1600,
+		"variants": [
+			{
+				"src": "/img/33-home-repair-help-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/33-home-repair-help-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/33-home-repair-help-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/33-home-repair-help.webp",
+				"width": 1280
+			}
+		]
+	},
+	"/img/34-cookout-crew.webp": {
+		"width": 1600,
+		"height": 1200,
+		"variants": [
+			{
+				"src": "/img/34-cookout-crew-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/34-cookout-crew-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/34-cookout-crew-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/34-cookout-crew.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/35-minibike-lineup.webp": {
+		"width": 1600,
+		"height": 745,
+		"variants": [
+			{
+				"src": "/img/35-minibike-lineup-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/35-minibike-lineup-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/35-minibike-lineup-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/35-minibike-lineup.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/37-clothing-tables-wide.webp": {
+		"width": 1600,
+		"height": 1067,
+		"variants": [
+			{
+				"src": "/img/37-clothing-tables-wide-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/37-clothing-tables-wide-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/37-clothing-tables-wide-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/37-clothing-tables-wide.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/38-family-food-tent.webp": {
+		"width": 1600,
+		"height": 1200,
+		"variants": [
+			{
+				"src": "/img/38-family-food-tent-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/38-family-food-tent-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/38-family-food-tent-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/38-family-food-tent.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/39-young-helpers.webp": {
+		"width": 1280,
+		"height": 1600,
+		"variants": [
+			{
+				"src": "/img/39-young-helpers-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/39-young-helpers-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/39-young-helpers-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/39-young-helpers.webp",
+				"width": 1280
+			}
+		]
+	},
+	"/img/40-food-bags-ready.webp": {
+		"width": 1454,
+		"height": 1590,
+		"variants": [
+			{
+				"src": "/img/40-food-bags-ready-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/40-food-bags-ready-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/40-food-bags-ready-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/40-food-bags-ready.webp",
+				"width": 1454
+			}
+		]
+	},
+	"/img/41-group-prayer.webp": {
+		"width": 1600,
+		"height": 1112,
+		"variants": [
+			{
+				"src": "/img/41-group-prayer-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/41-group-prayer-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/41-group-prayer-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/41-group-prayer.webp",
+				"width": 1600
+			}
+		]
+	},
 	"/img/IMG_20251223_121754.webp": {
 		"width": 1152,
 		"height": 2047,
@@ -128,6 +480,202 @@
 			{
 				"src": "/img/cr=w_833,h_500.webp",
 				"width": 833
+			}
+		]
+	},
+	"/img/gallery/baptism.webp": {
+		"width": 1600,
+		"height": 900,
+		"variants": [
+			{
+				"src": "/img/gallery/baptism-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/baptism-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/baptism-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/baptism.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/gallery/clothing-giveaway.webp": {
+		"width": 2000,
+		"height": 1500,
+		"variants": [
+			{
+				"src": "/img/gallery/clothing-giveaway-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/clothing-giveaway-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/clothing-giveaway-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/clothing-giveaway-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/gallery/clothing-giveaway.webp",
+				"width": 2000
+			}
+		]
+	},
+	"/img/gallery/clothing-tables.webp": {
+		"width": 2000,
+		"height": 1500,
+		"variants": [
+			{
+				"src": "/img/gallery/clothing-tables-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/clothing-tables-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/clothing-tables-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/clothing-tables-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/gallery/clothing-tables.webp",
+				"width": 2000
+			}
+		]
+	},
+	"/img/gallery/community-event-aerial.webp": {
+		"width": 2000,
+		"height": 1500,
+		"variants": [
+			{
+				"src": "/img/gallery/community-event-aerial-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/community-event-aerial-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/community-event-aerial-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/community-event-aerial-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/gallery/community-event-aerial.webp",
+				"width": 2000
+			}
+		]
+	},
+	"/img/gallery/community-meal.webp": {
+		"width": 2000,
+		"height": 1500,
+		"variants": [
+			{
+				"src": "/img/gallery/community-meal-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/community-meal-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/community-meal-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/community-meal-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/gallery/community-meal.webp",
+				"width": 2000
+			}
+		]
+	},
+	"/img/gallery/food-distribution.webp": {
+		"width": 2000,
+		"height": 1500,
+		"variants": [
+			{
+				"src": "/img/gallery/food-distribution-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/food-distribution-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/food-distribution-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/food-distribution-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/gallery/food-distribution.webp",
+				"width": 2000
+			}
+		]
+	},
+	"/img/gallery/outreach-team.webp": {
+		"width": 1600,
+		"height": 2000,
+		"variants": [
+			{
+				"src": "/img/gallery/outreach-team-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/outreach-team-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/outreach-team-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/outreach-team.webp",
+				"width": 1600
+			}
+		]
+	},
+	"/img/gallery/prison-outreach-story.webp": {
+		"width": 1601,
+		"height": 2000,
+		"variants": [
+			{
+				"src": "/img/gallery/prison-outreach-story-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/gallery/prison-outreach-story-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/gallery/prison-outreach-story-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/gallery/prison-outreach-story.webp",
+				"width": 1601
 			}
 		]
 	},

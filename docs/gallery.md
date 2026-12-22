@@ -51,3 +51,14 @@ Photos appear in the order they are listed. Put the strongest first: the first p
 - Get consent from the people in it. Take extra care with minors, residents of the halfway houses
   and anyone in reentry programs.
 - Avoid house numbers, street signs or anything that reveals a housing location.
+
+## Show a photo on a ministry page or the Give page
+
+Photos must be in `data/gallery.json` first.
+
+- **Ministry page:** list up to four gallery `src` values under `"photos"` for that
+  ministry in `data/ministries.json`. They appear in an "In pictures" strip, and
+  "See all photos" opens the gallery filtered to the first photo's category.
+- **Give page:** edit the `GIVE_PHOTOS` list near the top of `routes/pages.js`.
+
+Restart the server after editing data files.

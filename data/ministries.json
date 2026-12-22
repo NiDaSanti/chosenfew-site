@@ -51,6 +51,12 @@
 				"name": "Young Men Mentorship & Development",
 				"description": ""
 			}
+		],
+		"photos": [
+			"/img/41-group-prayer.webp",
+			"/img/25-mens-breakfast-group.webp",
+			"/img/26-mens-breakfast-meeting.webp",
+			"/img/31-mens-group-night.webp"
 		]
 	},
 	{
@@ -58,8 +64,8 @@
 		"name": "Community Impact Events",
 		"icon": "bag",
 		"description": "Monthly giveaways, food and clothing, and outreach that goes directly into our communities.",
-		"image": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp",
-		"imageAlt": "Members of the ministry laying hands on a man in prayer",
+		"image": "/img/gallery/clothing-giveaway.webp",
+		"imageAlt": "Neighbors browse tables piled with free clothing at an outdoor giveaway",
 		"programs": [
 			{
 				"name": "Monthly Giveaways",
@@ -73,6 +79,12 @@
 				"name": "Direct Community Outreach",
 				"description": "We feed people experiencing homelessness in San Pedro, Wilmington and Lomita."
 			}
+		],
+		"photos": [
+			"/img/40-food-bags-ready.webp",
+			"/img/34-cookout-crew.webp",
+			"/img/37-clothing-tables-wide.webp",
+			"/img/39-young-helpers.webp"
 		]
 	}
 ]

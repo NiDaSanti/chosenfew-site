@@ -45,6 +45,18 @@
     </div>
   </section>
 
+  {% if ministryPhotos and ministryPhotos.length %}
+    <section class="cf-section pt-0">
+      <div class="container">
+        {% set photos = ministryPhotos %}
+        {% set stripEyebrow = 'In pictures' %}
+        {% set stripHeading = ministryName + ' in action' %}
+        {% set stripLink = '/gallery?category=' + ministryPhotos[0].categorySlug %}
+        {% include "partials/photo-strip.njk" %}
+      </div>
+    </section>
+  {% endif %}
+
   {% if ministries and ministries.length > 1 %}
     <section class="cf-section cf-alt">
       <div class="container">

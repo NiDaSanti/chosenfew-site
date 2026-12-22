@@ -283,8 +283,9 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5,
 .cf-page-head .lead { max-width: 44rem; }
 
 /* ---------- Home ---------- */
-/* Full-width photo hero. The crop keeps faces and hands, and the shade
-   behind the text fades the table clutter at the bottom of the photo. */
+/* Full-width photo hero (aerial photo of a community event). The crop keeps
+   the canopies, seated families and clothing tables and trims the sky; the
+   shade behind the text keeps it readable over the busy left side. */
 .cf-hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #120a24; }
 .cf-hero-bg {
 	position: absolute;
@@ -293,7 +294,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5,
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	object-position: 50% 14%;
+	object-position: 60% 62%;
 }
 .cf-hero::before {
 	content: "";
@@ -629,7 +630,7 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 }
 @media (max-width: 767.98px) {
 	.container { --bs-gutter-x: 2.5rem; }
-	.cf-hero-bg { height: 62%; object-position: 64% 18%; }
+	.cf-hero-bg { height: 62%; object-position: 58% 60%; }
 	.cf-hero::before { background: linear-gradient(0deg, rgba(16, 8, 34, 0.97) 0%, rgba(16, 8, 34, 0.9) 48%, rgba(16, 8, 34, 0.35) 78%, rgba(16, 8, 34, 0.15) 100%); }
 	.cf-hero-copy { min-height: 44rem; justify-content: flex-end; padding: 3rem 0 2.75rem; }
 	.row.g-5 { --bs-gutter-x: 1.5rem; }

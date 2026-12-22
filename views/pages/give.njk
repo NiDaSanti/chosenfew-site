@@ -64,6 +64,16 @@
         </div>
       </div>
 
+      {% if givePhotos and givePhotos.length %}
+        <div class="mt-5 pt-lg-4">
+          {% set photos = givePhotos %}
+          {% set stripEyebrow = 'Your support at work' %}
+          {% set stripHeading = 'Food, clothing and care for our neighbors' %}
+          {% set stripLink = '/gallery?category=community-outreach' %}
+          {% include "partials/photo-strip.njk" %}
+        </div>
+      {% endif %}
+
       {% if giving.pushpayEmbedUrl %}
         <h2 class="h3 mt-5">Secure Online Giving</h2>
         <div class="ratio ratio-16x9">

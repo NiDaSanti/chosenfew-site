@@ -1,0 +1,24 @@
+{# A row of up to four photos with a link to the gallery.
+   Set before including: photos (from getGalleryPhotos), stripEyebrow,
+   stripHeading, stripLink (gallery URL). #}
+{% if photos and photos.length %}
+  <div class="cf-section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <span class="cf-eyebrow">{{ stripEyebrow }}</span>
+      <h2 class="display-6 mb-0">{{ stripHeading }}</h2>
+    </div>
+    <a class="cf-arrow-link" href="{{ stripLink or '/gallery' }}">See all photos <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  </div>
+  <ul class="row row-cols-2 row-cols-lg-4 g-3 list-unstyled mb-0">
+    {% for photo in photos %}
+      <li class="col">
+        <figure class="mb-0">
+          <div class="cf-thumb ratio ratio-4x3">
+            <img src="{{ sized(photo.src, 640) }}" srcset="{{ srcset(photo.src) }}" sizes="(min-width: 992px) 25vw, 50vw" alt="{{ photo.alt }}"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="lazy" decoding="async" />
+          </div>
+          {% if photo.caption %}<figcaption class="cf-thumb-caption">{{ photo.caption }}</figcaption>{% endif %}
+        </figure>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

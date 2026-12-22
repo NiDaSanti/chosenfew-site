@@ -27,7 +27,7 @@ IMG_DIR = ROOT / "public" / "img"
 MANIFEST = ROOT / "data" / "image-variants.json"
 WIDTHS = [320, 640, 1024, 1600]
 QUALITY = 78
-SKIP_DIRS = {"ui"}
+SKIP_DIRS = {"ui", "share"}  # icons and link cards are used at one size
 VARIANT_RE = re.compile(r"-(\d+)$")
 
 
