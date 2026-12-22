@@ -75,3 +75,77 @@ test('development copy: banner, noindex and no sitemap', withEnv({ APP_ENV: 'sta
 
   await request(app).get('/sitemap.xml').expect(404);
 }));
+
+test('photos offer smaller copies and versioned files are cached for a year', async () => {
+  const { srcset, sized } = require('../lib/images');
+  const hero = '/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp';
+  assert.match(srcset(hero), /-320\.webp 320w, .*-640\.webp 640w, .* 1542w$/);
+  assert.equal(sized(hero, 600), '/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3-640.webp');
+  assert.equal(srcset('/img/not-processed.webp'), '');
+  assert.equal(sized('/img/not-processed.webp', 640), '/img/not-processed.webp');
+
+  const home = await request(app).get('/').expect(200);
+  assert.match(home.text, /<link rel="preload" as="image"[^>]+imagesrcset="[^"]+320w/);
+  assert.match(home.text, /class="cf-hero-bg" src="[^"]+-1024\.webp" srcset="[^"]+" sizes="\(max-width: 767px\) 66vw, 100vw"/);
+
+  const css = await request(app).get('/css/app.css?v=1').expect(200);
+  assert.equal(css.headers['cache-control'], 'public, max-age=31536000, immutable');
+  const photo = await request(app).get('/img/ui/favicon.png').expect(200);
+  assert.equal(photo.headers['cache-control'], 'public, max-age=604800');
+});
+
+test('every page has a link preview card whose image exists', withEnv({ APP_ENV: 'production', SITE_URL: 'https://www.example.org' }, async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { getMinistries } = require('../lib/content');
+  const pages = ['/', '/about', '/events', '/gallery', '/give', '/contact', '/privacy']
+    .concat(getMinistries().map((m) => `/ministries/${m.slug}`));
+
+  for (const page of pages) {
+    const res = await request(app).get(page).expect(200);
+    const meta = (key) => {
+      const match = res.text.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`));
+      return match ? match[1] : null;
+    };
+    const image = meta('og:image');
+    assert.ok(image && image.startsWith('https://www.example.org/img/share/'), `${page} og:image ${image}`);
+    const file = path.join(__dirname, '..', 'public', new URL(image).pathname);
+    assert.ok(fs.existsSync(file), `${page} card file missing: ${file}`);
+    assert.equal(meta('twitter:image'), image);
+    assert.equal(meta('twitter:card'), 'summary_large_image');
+    assert.ok(meta('og:description').length > 40, `${page} description`);
+    assert.equal(meta('og:url'), `https://www.example.org${page}`);
+    assert.ok(meta('og:image:alt'), `${page} image alt`);
+  }
+
+  const ministry = await request(app).get('/ministries/housing');
+  assert.match(ministry.text, /og:image" content="https:\/\/www\.example\.org\/img\/share\/ministry-housing\.jpg"/);
+}));
+
+test('link cards fall back to the request address without SITE_URL, and the manifest is served', withEnv({ APP_ENV: 'staging' }, async () => {
+  const res = await request(app).get('/about').set('Host', 'chosenfew-site-dev.onrender.com').expect(200);
+  assert.match(res.text, /og:image" content="http:\/\/chosenfew-site-dev\.onrender\.com\/img\/share\/about\.jpg"/);
+
+  const manifest = await request(app).get('/site.webmanifest').expect(200);
+  assert.match(manifest.headers['content-type'], /manifest\+json|json/);
+  const fs = require('node:fs');
+  const path = require('node:path');
+  for (const icon of JSON.parse(manifest.text).icons) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', icon.src)), icon.src);
+  }
+}));
+
+test('animations follow the device setting and every page has the on/off switch', async () => {
+  const theme = await request(app).get('/js/theme.js').expect(200);
+  assert.match(theme.text, /prefers-reduced-motion: reduce/);
+  assert.match(theme.text, /data-motion/);
+
+  for (const url of ['/', '/about', '/contact']) {
+    const res = await request(app).get(url).expect(200);
+    assert.match(res.text, /role="switch" data-motion-toggle aria-checked="true"/, url);
+  }
+
+  // Content may only start hidden while the script that reveals it is running.
+  const css = await request(app).get('/css/app.css').expect(200);
+  assert.match(css.text, /\[data-motion="full"\]\.cf-reveal-ready \.cf-reveal-target:not\(\.is-visible\)/);
+});

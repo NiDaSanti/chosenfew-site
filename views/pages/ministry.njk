@@ -1,4 +1,7 @@
 {% extends "layout.njk" %}
+{% set description = ministry.description + ' A ministry of Chosen Few Outreach Ministries in Long Beach, CA.' %}
+{% set shareImage = '/img/share/ministry-' + ministry.slug + '.jpg' %}
+{% set shareAlt = ministry.name + ', a ministry of Chosen Few Outreach Ministries' %}
 
 {% block content %}
 <main id="main">
@@ -14,7 +17,7 @@
     <div class="container">
       <div class="row g-5">
         <div class="col-md-5 col-lg-4">
-          <img class="cf-feature-photo cf-feature-tall" src="{{ ministry.image }}" alt="{{ ministry.imageAlt }}" />
+          <img class="cf-feature-photo cf-feature-tall" src="{{ sized(ministry.image, 1024) }}" srcset="{{ srcset(ministry.image) }}" sizes="(min-width: 768px) 760px, 640px" alt="{{ ministry.imageAlt }}" />
         </div>
         <div class="col-md-7 col-lg-7 offset-lg-1">
           {% if ministry.programs and ministry.programs.length %}

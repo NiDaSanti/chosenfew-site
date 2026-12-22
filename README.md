@@ -38,6 +38,7 @@ email setup: [docs/deployment.md](docs/deployment.md).
 
 ## Guides
 
+- [Technical documentation](docs/technical.md)
 - [Deployment and maintenance](docs/deployment.md)
 - [Events and Google Calendar](docs/events-source.md)
 - [Adding gallery photos](docs/gallery.md)

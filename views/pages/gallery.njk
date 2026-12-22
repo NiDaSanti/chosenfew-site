@@ -1,6 +1,8 @@
 {% extends "layout.njk" %}
+{% set description = 'Photos from the outreach, mentorship, housing and community work of Chosen Few Outreach Ministries in Long Beach.' %}
+{% set shareImage = '/img/share/gallery.jpg' %}
+{% set shareAlt = 'Photo gallery of Chosen Few Outreach Ministries' %}
 
-{% block description %}Photos from the outreach, mentorship, housing and community work of Chosen Few Outreach Ministries in Long Beach.{% endblock %}
 
 {% block content %}
 <main id="main">
@@ -28,7 +30,7 @@
           {% for photo in gallery.items %}
             <li class="col">
               <a class="cf-thumb ratio ratio-1x1" href="{{ photo.src }}" data-bs-toggle="modal" data-bs-target="#galleryViewer" data-index="{{ loop.index0 }}">
-                <img src="{{ photo.thumb or photo.src }}" alt="{{ photo.alt }}"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="{% if loop.index0 < 8 %}eager{% else %}lazy{% endif %}" decoding="async" />
+                <img src="{{ photo.thumb or sized(photo.src, 640) }}"{% if not photo.thumb %} srcset="{{ srcset(photo.src) }}" sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw"{% endif %} alt="{{ photo.alt }}"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="{% if loop.index0 < 8 %}eager{% else %}lazy{% endif %}" decoding="async" />
               </a>
               {% if photo.caption %}<p class="cf-thumb-caption mb-0">{{ photo.caption }}</p>{% endif %}
             </li>
@@ -68,7 +70,7 @@
                   <div class="carousel-inner h-100">
                     {% for photo in gallery.items %}
                       <figure class="carousel-item h-100 mb-0{% if loop.first %} active{% endif %}">
-                        <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async" />
+                        <img src="{{ sized(photo.src, 1600) }}" srcset="{{ srcset(photo.src) }}" sizes="100vw" alt="{{ photo.alt }}" loading="lazy" decoding="async" />
                         {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
                       </figure>
                     {% endfor %}

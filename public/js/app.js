@@ -30,6 +30,80 @@
 		if (!saved) applyTheme(event.matches ? 'dark' : 'light');
 	});
 
+	// Animations. They follow the device's "reduce motion" setting until the
+	// visitor picks on or off with the switch in the footer.
+	const motionToggle = document.querySelector('[data-motion-toggle]');
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	const applyMotion = (motion) => {
+		root.setAttribute('data-motion', motion);
+		if (motionToggle) {
+			const on = motion !== 'reduce';
+			motionToggle.setAttribute('aria-checked', String(on));
+			motionToggle.querySelector('[data-motion-state]').textContent = on ? 'On' : 'Off';
+		}
+		if (motion === 'reduce') revealAll();
+	};
+
+	// Sections ease in as they scroll into view. Content is only hidden once
+	// this script is running (the cf-reveal-ready class), so a failed script
+	// never leaves anything invisible.
+	const revealTargets = [
+		'.cf-section-head', '.cf-card', '.cf-feature', '.cf-feature-photo', '.cf-panel',
+		'.cf-form-card', '.cf-team > li', '.cf-thumb', '.cf-mosaic > *', '.cf-verse',
+		'.cf-cta .container', '.cf-stats > *', '.cf-events > *', '.cf-scripture',
+		'.cf-video', '.cf-empty', '.cf-trust ul',
+	].join(', ');
+	const pending = [...document.querySelectorAll(revealTargets)].filter(
+		(el) => !el.closest('.cf-hero, .cf-page-head') && !el.parentElement.closest(revealTargets),
+	);
+
+	function revealAll() {
+		pending.forEach((el) => el.classList.add('is-visible'));
+	}
+
+	if ('IntersectionObserver' in window && pending.length) {
+		pending.forEach((el) => {
+			el.classList.add('cf-reveal-target');
+			// Neighbours that appear together follow one another, a beat apart.
+			const siblings = [...el.parentElement.children].filter((child) => pending.includes(child));
+			const step = Math.min(siblings.indexOf(el), 4);
+			if (step > 0) el.style.setProperty('--cf-delay', `${step * 80}ms`);
+		});
+
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				entry.target.classList.add('is-visible');
+				observer.unobserve(entry.target);
+			});
+		}, { rootMargin: '0px 0px -8% 0px' });
+
+		pending.forEach((el) => observer.observe(el));
+		root.classList.add('cf-reveal-ready');
+	}
+
+	if (motionToggle) {
+		motionToggle.hidden = false;
+		applyMotion(root.getAttribute('data-motion') || 'full');
+
+		motionToggle.addEventListener('click', () => {
+			const next = root.getAttribute('data-motion') === 'reduce' ? 'full' : 'reduce';
+			applyMotion(next);
+			try {
+				localStorage.setItem('cf-motion', next);
+			} catch {}
+		});
+	}
+
+	reducedMotion.addEventListener('change', (event) => {
+		let saved = null;
+		try {
+			saved = localStorage.getItem('cf-motion');
+		} catch {}
+		if (!saved) applyMotion(event.matches ? 'reduce' : 'full');
+	});
+
 	// Gallery viewer: open the carousel on the photo that was clicked and keep
 	// the "Photo X of Y" heading in step. Without JavaScript, each thumbnail
 	// is a plain link to the full-size image.

@@ -1,4 +1,7 @@
 {% extends "layout.njk" %}
+{% set description = 'Who we serve, how we help, and the leadership team of Chosen Few Outreach Ministries, a 501(c)(3) outreach ministry in Long Beach, CA.' %}
+{% set shareImage = '/img/share/about.jpg' %}
+{% set shareAlt = 'About Chosen Few Outreach Ministries: Enhancing and restoring individuals and families' %}
 
 {% block content %}
 <main id="main">
@@ -14,7 +17,7 @@
     <div class="container">
       <div class="row g-5 align-items-center">
         <div class="col-lg-6">
-          <img class="cf-feature-photo" src="/img/IMG_20260512_072106.webp" width="2047" height="1404" alt="Five men standing together in conversation after a gathering" />
+          <img class="cf-feature-photo" src="{{ sized('/img/IMG_20260512_072106.webp', 1024) }}" srcset="{{ srcset('/img/IMG_20260512_072106.webp') }}" sizes="(min-width: 992px) 50vw, 100vw" width="2047" height="1404" loading="lazy" decoding="async" alt="Five men standing together in conversation after a gathering" />
         </div>
         <div class="col-lg-6">
           <div class="ps-lg-4">
@@ -104,7 +107,7 @@
           {% for leader in leaders %}
             <li>
               <span class="cf-portrait">
-                <img src="{{ leader.image or '/img/cr=w_833,h_500.webp' }}" alt="{% if leader.image %}{{ leader.name }}{% endif %}" width="480" height="480" loading="lazy" decoding="async" />
+                {% set portrait = leader.image or '/img/cr=w_833,h_500.webp' %}<img src="{{ sized(portrait, 320) }}" srcset="{{ srcset(portrait) }}" sizes="(min-width: 768px) 136px, 104px" alt="{% if leader.image %}{{ leader.name }}{% endif %}" width="480" height="480" loading="lazy" decoding="async" />
               </span>
               <h3 class="cf-team-name">{{ leader.name }}</h3>
               <p class="cf-team-role">{{ leader.title or 'Title pending confirmation' }}</p>

@@ -641,14 +641,55 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 	.cf-segment { align-self: flex-start; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.cf-card-link, .cf-thumb img, .cf-mosaic img, .cf-portrait,
+/* ---------- Motion ----------
+   Everything here runs only when <html data-motion="full">. theme.js sets
+   that from the device's "reduce motion" setting, and the footer switch lets
+   each visitor turn animations off or on. Without JavaScript nothing animates. */
+[data-motion="full"] :is(.cf-card-link, .cf-thumb img, .cf-mosaic img, .cf-portrait,
 	.cf-arrow-link .cf-icon, .btn, .cf-video a .cf-icon,
-	.cf-theme-toggle, .cf-site-header .nav-link { transition: transform 200ms ease, box-shadow 200ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
-	.cf-card-link:hover { transform: translateY(-3px); }
-	.cf-thumb:hover img, .cf-mosaic a:hover img { transform: scale(1.04); }
-	.cf-team li:hover .cf-portrait { transform: translateY(-3px); box-shadow: 0 1.1rem 2rem -0.75rem rgba(91, 33, 182, 0.6); }
+	.cf-theme-toggle, .cf-site-header .nav-link) { transition: transform 200ms ease, box-shadow 200ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+[data-motion="full"] .cf-card-link:hover { transform: translateY(-3px); }
+[data-motion="full"] :is(.cf-thumb:hover img, .cf-mosaic a:hover img) { transform: scale(1.04); }
+[data-motion="full"] .cf-team li:hover .cf-portrait { transform: translateY(-3px); box-shadow: 0 1.1rem 2rem -0.75rem rgba(91, 33, 182, 0.6); }
+
+@keyframes cf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes cf-settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes cf-turn { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } to { opacity: 1; transform: none; } }
+
+@media screen {
+	/* Opening of each page: the headline block rises in, a beat apart. */
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > * { animation: cf-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(2) { animation-delay: 90ms; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(3) { animation-delay: 180ms; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(n+4) { animation-delay: 270ms; }
+	[data-motion="full"] .cf-hero-bg { animation: cf-settle 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+	/* Sections ease in as they scroll into view (see app.js). */
+	[data-motion="full"].cf-reveal-ready .cf-reveal-target { transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--cf-delay, 0ms); }
+	[data-motion="full"].cf-reveal-ready .cf-reveal-target:not(.is-visible) { opacity: 0; transform: translateY(18px); }
+
+	[data-motion="full"] .cf-theme-toggle .cf-icon { animation: cf-turn 350ms ease both; }
 }
+
+/* Animations off: also calm Bootstrap's own slides and fades. */
+[data-motion="reduce"] { scroll-behavior: auto; }
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
+}
+
+/* Footer switch */
+.cf-motion-toggle { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0.75rem 0.3rem 0.4rem; font-size: 0.82rem; font-weight: 600; color: #d9d2e8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.cf-motion-toggle:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.cf-motion-toggle:focus-visible { outline: 2px solid #c9b8f5; outline-offset: 2px; }
+.cf-motion-switch { position: relative; width: 2rem; height: 1.15rem; background: var(--cf-btn); border-radius: 999px; }
+.cf-motion-switch::after { content: ""; position: absolute; top: 0.15rem; left: 1rem; width: 0.85rem; height: 0.85rem; background: #fff; border-radius: 50%; transition: left 180ms ease; }
+.cf-motion-state { min-width: 1.6rem; color: #9d93b5; }
+.cf-motion-toggle[aria-checked="false"] .cf-motion-switch { background: #4a4160; }
+.cf-motion-toggle[aria-checked="false"] .cf-motion-switch::after { left: 0.15rem; }
+
 .cf-stack > .cf-card { height: auto; }
 
 /* Development copy only (APP_ENV=staging) */

@@ -1,0 +1,218 @@
+{
+	"/img/IMG_20251223_121754.webp": {
+		"width": 1152,
+		"height": 2047,
+		"variants": [
+			{
+				"src": "/img/IMG_20251223_121754-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/IMG_20251223_121754-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/IMG_20251223_121754-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/IMG_20251223_121754.webp",
+				"width": 1152
+			}
+		]
+	},
+	"/img/IMG_20260310_223500.webp": {
+		"width": 1152,
+		"height": 2047,
+		"variants": [
+			{
+				"src": "/img/IMG_20260310_223500-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/IMG_20260310_223500-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/IMG_20260310_223500-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/IMG_20260310_223500.webp",
+				"width": 1152
+			}
+		]
+	},
+	"/img/IMG_20260512_072106.webp": {
+		"width": 2047,
+		"height": 1404,
+		"variants": [
+			{
+				"src": "/img/IMG_20260512_072106-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/IMG_20260512_072106-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/IMG_20260512_072106-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/IMG_20260512_072106-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/IMG_20260512_072106.webp",
+				"width": 2047
+			}
+		]
+	},
+	"/img/IMG_20260620_232030.webp": {
+		"width": 1152,
+		"height": 2047,
+		"variants": [
+			{
+				"src": "/img/IMG_20260620_232030-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/IMG_20260620_232030-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/IMG_20260620_232030-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/IMG_20260620_232030.webp",
+				"width": 1152
+			}
+		]
+	},
+	"/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp": {
+		"width": 1542,
+		"height": 2047,
+		"variants": [
+			{
+				"src": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp",
+				"width": 1542
+			}
+		]
+	},
+	"/img/cr=w_833,h_500.webp": {
+		"width": 833,
+		"height": 500,
+		"variants": [
+			{
+				"src": "/img/cr=w_833,h_500-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/cr=w_833,h_500-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/cr=w_833,h_500.webp",
+				"width": 833
+			}
+		]
+	},
+	"/img/leaders/carrie-pollard.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/carrie-pollard-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/carrie-pollard.webp",
+				"width": 480
+			}
+		]
+	},
+	"/img/leaders/evageline-veal.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/evageline-veal-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/evageline-veal.webp",
+				"width": 480
+			}
+		]
+	},
+	"/img/leaders/evangelist-anthony-soza.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/evangelist-anthony-soza-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/evangelist-anthony-soza.webp",
+				"width": 480
+			}
+		]
+	},
+	"/img/leaders/gabe-doby.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/gabe-doby-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/gabe-doby.webp",
+				"width": 480
+			}
+		]
+	},
+	"/img/leaders/henry-pollard.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/henry-pollard-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/henry-pollard.webp",
+				"width": 480
+			}
+		]
+	},
+	"/img/leaders/stephanie-acosta.webp": {
+		"width": 480,
+		"height": 480,
+		"variants": [
+			{
+				"src": "/img/leaders/stephanie-acosta-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/leaders/stephanie-acosta.webp",
+				"width": 480
+			}
+		]
+	}
+}
