@@ -71,3 +71,39 @@ test('getEvents reads the feed over HTTP and falls back to data/events.json when
   assert.equal(warn.mock.callCount(), 1);
   clearEventsCache();
 });
+
+test('an expired copy is served at once while one background refresh runs', async (t) => {
+  let requests = 0;
+  const server = http.createServer((req, res) => {
+    requests += 1;
+    setTimeout(() => {
+      res.writeHead(200, { 'Content-Type': 'text/calendar' });
+      res.end(ics);
+    }, 150);
+  });
+  await new Promise((resolve) => server.listen(0, resolve));
+  t.after(() => server.close());
+  const env = {
+    EVENTS_SOURCE: 'google-calendar',
+    GOOGLE_CALENDAR_ICS_URL: `http://127.0.0.1:${server.address().port}/basic.ics`,
+    EVENTS_LOOKBACK_DAYS: '3650',
+    EVENTS_LOOKAHEAD_DAYS: '3650'
+  };
+
+  clearEventsCache();
+  const first = await Promise.all([getEvents({ env }), getEvents({ env })]);
+  assert.equal(requests, 1, 'visitors arriving together share one download');
+  assert.equal(first[0].length, 4);
+
+  // Jump past the cache lifetime.
+  const realNow = Date.now;
+  t.mock.method(Date, 'now', () => realNow() + 60 * 60 * 1000);
+  const started = realNow();
+  const stale = await Promise.all([getEvents({ env }), getEvents({ env })]);
+  assert.ok(realNow() - started < 100, 'served without waiting for the calendar');
+  assert.equal(stale[0], first[0]);
+
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  assert.equal(requests, 2, 'exactly one background refresh');
+  clearEventsCache();
+});

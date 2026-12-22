@@ -20,7 +20,18 @@ The gallery at `/gallery` is built from `data/gallery.json`. Adding a photo need
 }
 ```
 
-4. Restart the server (data files are read once at startup).
+4. Make the smaller copies that keep the site fast:
+
+   ```sh
+   python3 scripts/optimize-images.py
+   ```
+
+   This writes `photo-320.webp`, `photo-640.webp` and so on next to each photo
+   the site uses, and updates `data/image-variants.json`. Phones and
+   thumbnails then download a small copy instead of the full photo. Commit the
+   new files along with the photo. (Needs Pillow: `pip3 install Pillow`.
+   Skipping this step still works; the photo just loads at full size.)
+5. Restart the server (data files are read once at startup).
 
 ## Fields
 

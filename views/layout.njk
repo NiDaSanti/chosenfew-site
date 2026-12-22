@@ -17,6 +17,7 @@
     <meta property="og:url" content="{{ siteUrl }}{{ currentPath }}" />
     <meta property="og:image" content="{{ siteUrl }}/img/Messenger_creation_AD00FF75-0F73-46BA-A970-A3.webp" />
     {% endif %}
+    {% block head %}{% endblock %}
     <link rel="icon" type="image/png" href="/img/ui/favicon.png" />
     <link rel="apple-touch-icon" href="/img/ui/apple-touch-icon.png" />
     {% set orgSite = site or {} %}
@@ -33,9 +34,7 @@
         ]
       }
     </script>
-  <link rel="preload" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270301" as="style" />
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270301" />
-  <link rel="preload" href="/css/app.css?v=20270301" as="style" />
   <link rel="stylesheet" href="/css/app.css?v=20270301" />
   </head>
   <body>
@@ -122,7 +121,7 @@
       <nav class="navbar navbar-expand-xl" aria-label="Primary">
         <div class="container">
           <a class="navbar-brand" href="/">
-            <img class="cf-logo" src="/img/cr=w_833,h_500.webp" alt="" width="44" height="44" />
+            <img class="cf-logo" src="{{ sized('/img/cr=w_833,h_500.webp', 320) }}" alt="" width="44" height="44" />
             <span class="cf-brand-text"><span class="cf-brand-name">Chosen Few</span> <span class="cf-brand-sub">Outreach Ministries</span></span>
           </a>
 
@@ -166,7 +165,7 @@
         <div class="row g-5">
           <div class="col-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
-              <img class="cf-logo cf-logo-plate" src="/img/cr=w_833,h_500.webp" alt="" width="52" height="52" loading="lazy" />
+              <img class="cf-logo cf-logo-plate" src="{{ sized('/img/cr=w_833,h_500.webp', 320) }}" alt="" width="52" height="52" loading="lazy" decoding="async" />
               <p class="h5 mb-0">Chosen Few Outreach Ministries</p>
             </div>
             <p class="mb-4 pe-lg-5">Restoring lives through biblical guidance, practical outreach, and compassionate support for individuals and families.</p>
@@ -209,7 +208,7 @@
       </div>
     </footer>
 
-    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js?v=5.3.8" defer></script>
     <script src="/js/app.js?v=20270301" defer></script>
   </body>
 </html>

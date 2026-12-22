@@ -14,13 +14,17 @@ const seoRouter = require('./routes/seo');
 const { validateRuntimeConfig, getAppEnv, getSiteUrl } = require('./lib/config');
 const { version } = require('./package.json');
 const { getSite, getMinistries, hasPublishedVideos } = require('./lib/content');
+const { srcset, sized } = require('./lib/images');
+const { getEvents } = require('./lib/events-source');
 const publicDir = path.join(__dirname, 'public');
 
-nunjucks.configure('views', {
+const views = nunjucks.configure('views', {
   autoescape: true,
   express: app,
   noCache: process.env.NODE_ENV !== 'production'
 });
+views.addGlobal('srcset', srcset);
+views.addGlobal('sized', sized);
 
 app.set('view engine', 'njk');
 app.set('views', path.join(__dirname, 'views'));
@@ -104,7 +108,10 @@ app.use(express.static(publicDir, {
   lastModified: true,
   maxAge: '7d',
   setHeaders: (res) => {
-    res.setHeader('Cache-Control', 'public, max-age=604800');
+    // Files linked with ?v=… (CSS, JS) change name when they change, so
+    // browsers can keep them for a year. Photos and icons keep a week.
+    const versioned = Boolean(res.req && res.req.query && res.req.query.v);
+    res.setHeader('Cache-Control', versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=604800');
   }
 }));
 
@@ -151,9 +158,17 @@ app.use((err, req, res, next) => {
 if (require.main === module) {
   validateRuntimeConfig();
 
-  app.listen(port, () =>  {
+  const server = app.listen(port, () =>  {
     console.log(`Server is running on port ${port}. May God bless this application!`)
   });
+  // Keep idle connections open longer than the load balancer in front of us,
+  // so it never reuses a connection Node has just closed (avoids random 502s).
+  server.keepAliveTimeout = 65 * 1000;
+  server.headersTimeout = 66 * 1000;
+
+  // Load Google Calendar events in the background so the first visitor
+  // to /events does not wait for the calendar download.
+  getEvents().catch(() => {});
 }
 
 module.exports = app;
