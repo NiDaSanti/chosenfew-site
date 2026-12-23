@@ -147,4 +147,40 @@
 			window.location.assign(link.href);
 		}
 	});
+
+	// Live events: while the Events page is open (and the tab is visible),
+	// re-check the list at the server's refresh interval and when the visitor
+	// comes back to the tab. The server sends the list only (HX-Request), already
+	// escaped. Without JavaScript the page simply shows the list as loaded.
+	const eventList = document.querySelector('#event-list[data-live-refresh]');
+	if (eventList) {
+		const interval = Math.max(Number.parseInt(eventList.dataset.liveRefresh, 10) || 60000, 15000);
+		let lastHtml = eventList.innerHTML.trim();
+		let busy = false;
+
+		const refreshEvents = async () => {
+			if (busy || document.visibilityState !== 'visible') return;
+			busy = true;
+			try {
+				const response = await fetch(window.location.href, {
+					headers: { 'HX-Request': 'true' },
+					cache: 'no-store',
+					credentials: 'same-origin'
+				});
+				if (!response.ok) return;
+				const html = (await response.text()).trim();
+				if (html && html !== lastHtml) {
+					eventList.innerHTML = html;
+					lastHtml = html;
+				}
+			} catch {
+				// Offline or the server is restarting: try again next time.
+			} finally {
+				busy = false;
+			}
+		};
+
+		window.setInterval(refreshEvents, interval);
+		document.addEventListener('visibilitychange', refreshEvents);
+	}
 })();

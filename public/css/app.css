@@ -10,7 +10,6 @@
 	--cf-ink: #100c1c;             /* headings */
 	--cf-text: #3c3949;            /* body copy */
 	--cf-muted: #625f72;           /* secondary copy */
-	--cf-bg: #ffffff;
 	--cf-bg-alt: #f6f5f9;          /* alternate sections */
 	--cf-surface: #ffffff;         /* cards */
 	--cf-line: #e7e4ee;
@@ -51,7 +50,6 @@
 	--cf-ink: #f6f4fb;
 	--cf-text: #cfcadb;
 	--cf-muted: #a19bb2;
-	--cf-bg: #0b0912;
 	--cf-bg-alt: #110e1a;
 	--cf-surface: #16121f;
 	--cf-line: #252032;
@@ -93,8 +91,8 @@ body { line-height: 1.65; -webkit-font-smoothing: antialiased; -moz-osx-font-smo
 
 /* ---------- Type ---------- */
 h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5,
-.display-3, .display-4, .display-5, .display-6 { text-wrap: balance; }
-.display-3, .display-4, .display-5, .display-6, .h2, .h3 { font-weight: 700; letter-spacing: -0.035em; }
+.display-3, .display-4, .display-6 { text-wrap: balance; }
+.display-3, .display-4, .display-6, .h2, .h3 { font-weight: 700; letter-spacing: -0.035em; }
 .h4, .h5, .h6 { font-weight: 650; letter-spacing: -0.015em; }
 .display-3 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1.03; }
 .display-4 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.06; }

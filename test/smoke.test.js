@@ -179,3 +179,16 @@ test('Contact page explains why a prayer request failed', async () => {
   assert.match(unknown.text, /can&#39;t be sent right now|can't be sent right now/);
   assert.doesNotMatch(unknown.text, /<b>/);
 });
+
+test('Events page always revalidates, and its list-only update is cached separately', async () => {
+  const page = await request(app).get('/events');
+  assert.equal(page.status, 200);
+  assert.equal(page.headers['cache-control'], 'no-cache');
+  assert.match(page.headers.vary || '', /HX-Request/i);
+  // Live updates are only switched on for the Calendar API source.
+  assert.doesNotMatch(page.text, /data-live-refresh/);
+
+  const list = await request(app).get('/events').set('HX-Request', 'true');
+  assert.equal(list.status, 200);
+  assert.doesNotMatch(list.text, /<html/i);
+});

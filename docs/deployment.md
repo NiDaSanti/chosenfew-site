@@ -161,7 +161,7 @@ locally: `.env`, see `.env.example`).
 | `APP_ENV` | `production` (live) or `staging` (development copy) |
 | `SITE_URL` | Public address for canonical links and `sitemap.xml` |
 | `MAIL_API_KEY`, `MAIL_FROM`, `PRAYER_TO_EMAIL` | Prayer request email via Resend |
-| `EVENTS_SOURCE`, `GOOGLE_CALENDAR_ICS_URL…` | Events from Google Calendar, see `docs/events-source.md` |
+| `EVENTS_SOURCE` (`google-api` in `render.yaml`), `GOOGLE_API_KEY`, `GOOGLE_CALENDAR_ID` | Events from Google Calendar, updated within a minute; enter the key and ID in the dashboard. See `docs/events-source.md`, Part 2 |
 | `TRUST_PROXY_HOPS` | Proxies in front of the app (default `1`, right for Render) |
 
 Health check: `GET /healthz` returns `ok`. Search engines: `GET /robots.txt`,

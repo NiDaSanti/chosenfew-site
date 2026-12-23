@@ -15,7 +15,7 @@ const { validateRuntimeConfig, getAppEnv, getSiteUrl } = require('./lib/config')
 const { version } = require('./package.json');
 const { getSite, getMinistries, hasPublishedVideos } = require('./lib/content');
 const { srcset, sized } = require('./lib/images');
-const { getEvents } = require('./lib/events-source');
+const { getEvents, startEventsAutoRefresh } = require('./lib/events-source');
 const publicDir = path.join(__dirname, 'public');
 
 const views = nunjucks.configure('views', {
@@ -182,6 +182,8 @@ if (require.main === module) {
   // Load Google Calendar events in the background so the first visitor
   // to /events does not wait for the calendar download.
   getEvents().catch(() => {});
+  // With the Calendar API source, keep re-reading Google every minute or so.
+  startEventsAutoRefresh();
 }
 
 module.exports = app;

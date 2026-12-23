@@ -23,7 +23,8 @@ The site supports two sources. The page looks the same with either one.
 | `EVENTS_SOURCE` | Where events come from |
 | --- | --- |
 | `json` (default) | `data/events.json`, edited by a developer |
-| `google-calendar` | One or more public Google Calendars |
+| `google-calendar` | One or more public Google Calendars, read from their public iCal address. Google can take minutes to hours to publish changes there |
+| `google-api` (recommended) | The same calendars, read through the Google Calendar API. Changes show within about a minute, and an open Events page updates itself |
 
 ## Part 1: Staff setup in Google Calendar
 
@@ -96,7 +97,59 @@ meant to be shared, and it can't be revoked without resetting it.
 > calendar. For private events, use a general location such as "Long Beach"
 > or leave the event off.
 
-## Part 2: Developer and hosting setup
+## Part 2: Real-time updates with the Calendar API (`google-api`)
+
+The public iCal address is refreshed by Google on its own schedule, so new,
+changed or deleted events can take hours to reach the site. The Calendar API
+has no such delay. With `EVENTS_SOURCE=google-api`:
+
+- the server re-reads the calendar every `EVENTS_API_REFRESH_SECONDS`
+  (default 60, minimum 15), even when nobody is visiting;
+- an open Events page re-checks at the same interval, and when the visitor
+  returns to the tab, and swaps in the new list without reloading;
+- a reload of `/events` always shows the server's latest copy (`no-cache`).
+
+So a change in Google Calendar reaches visitors within about a minute. The
+calendar still has to be public with "See all event details"; staff steps in
+Part 1 don't change. Free: once a minute is about 1,400 requests a day, far
+under Google's free quota.
+
+### One-time setup (Google Cloud, about 10 minutes)
+
+1. Go to <https://console.cloud.google.com/>, signed in with the account that
+   owns the calendar. Create a project (e.g. "Chosen Few Website").
+2. **APIs & Services → Library**: search for **Google Calendar API** and
+   click **Enable**.
+3. **APIs & Services → Credentials → Create credentials → API key**.
+4. Edit the key: under **API restrictions** choose **Restrict key** and tick
+   only **Google Calendar API**. Save. (Leave application restrictions as
+   "None": the key is used by the server, not by browsers.)
+5. Copy the **Calendar ID** from the calendar's **Settings and sharing →
+   Integrate calendar** (it looks like `abc123…@group.calendar.google.com`).
+
+The key only reads public calendars, but keep it out of git like any secret:
+it goes in `.env` and the host's environment only.
+
+### Settings
+
+| Variable | Purpose |
+| --- | --- |
+| `EVENTS_SOURCE=google-api` | Turns the Calendar API source on |
+| `GOOGLE_API_KEY` | The API key from step 3 |
+| `GOOGLE_CALENDAR_ID` | General calendar; type comes from the `Type:` line |
+| `GOOGLE_CALENDAR_ID_GIVEAWAY`, `_COMMUNITY`, `_RETREAT` | Optional per-type calendars |
+| `EVENTS_API_REFRESH_SECONDS` | How often to re-read Google (default 60) |
+
+Check it with `npm run events:check` (read-only). It says which method it
+used and warns if Google is only sharing "Busy" times. Private events and
+cancelled events are left out; repeating events and deleted single dates
+are handled by Google (`singleEvents=true`).
+
+If the API fails, the site keeps the last good copy and retries in a minute,
+exactly as with iCal feeds. To fall back, set `EVENTS_SOURCE=google-calendar`
+(with the iCal address) or `json`.
+
+## Part 3: Developer and hosting setup
 
 ### Check the address before going live
 

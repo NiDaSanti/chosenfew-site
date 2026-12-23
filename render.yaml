@@ -35,8 +35,17 @@ services:
         sync: false
       - key: PRAYER_TO_EMAIL
         sync: false
+      # Events from Google Calendar via the Calendar API: changes show within a minute.
+      # Enter the key and calendar ID in the dashboard (docs/events-source.md, Part 2).
+      # Until both are set, the site logs a warning and shows data/events.json.
       - key: EVENTS_SOURCE
-        value: json
+        value: google-api
+      - key: GOOGLE_API_KEY    # API key restricted to the Google Calendar API
+        sync: false
+      - key: GOOGLE_CALENDAR_ID  # ...@group.calendar.google.com
+        sync: false
+      - key: EVENTS_API_REFRESH_SECONDS
+        value: "60"
       - key: EVENTS_TIMEZONE
         value: America/Los_Angeles
 
@@ -63,7 +72,16 @@ services:
         sync: false
       - key: PRAYER_TO_EMAIL   # use a test inbox, not the prayer team
         sync: false
+      # Events from Google Calendar via the Calendar API: changes show within a minute.
+      # Enter the key and calendar ID in the dashboard (docs/events-source.md, Part 2).
+      # Until both are set, the site logs a warning and shows data/events.json.
       - key: EVENTS_SOURCE
-        value: json
+        value: google-api
+      - key: GOOGLE_API_KEY    # API key restricted to the Google Calendar API
+        sync: false
+      - key: GOOGLE_CALENDAR_ID  # ...@group.calendar.google.com
+        sync: false
+      - key: EVENTS_API_REFRESH_SECONDS
+        value: "60"
       - key: EVENTS_TIMEZONE
         value: America/Los_Angeles

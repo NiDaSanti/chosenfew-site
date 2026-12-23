@@ -50,7 +50,8 @@ test('live site: indexable, canonical links, robots and sitemap', withEnv({ APP_
   const page = await request(app).get('/about').expect(200);
   assert.equal(page.headers['x-robots-tag'], undefined);
   assert.match(page.text, /<link rel="canonical" href="https:\/\/www\.example\.org\/about" \/>/);
-  assert.doesNotMatch(page.text, /name="robots"/);
+  assert.doesNotMatch(page.text, /noindex/);
+  assert.match(page.text, /<meta name="robots" content="index, follow, max-image-preview:large" \/>/);
   assert.doesNotMatch(page.text, /cf-env-banner/);
 
   const robots = await request(app).get('/robots.txt').expect(200);
