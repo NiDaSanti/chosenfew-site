@@ -1,6 +1,8 @@
 {% extends "layout.njk" %}
 {% set crumbs = [{ name: ministry.name, path: '/ministries/' + ministry.slug }] %}
-{% set description = ministry.description + ' A ministry of Chosen Few Outreach Ministries in Long Beach, CA.' %}
+{# Search results show about 160 characters, so add the tagline only when it fits. #}
+{% set tagline = ' A ministry of Chosen Few Outreach Ministries in Long Beach, CA.' %}
+{% set description = (ministry.description + tagline) if (ministry.description + tagline).length <= 160 else ministry.description %}
 {% set shareImage = '/img/share/ministry-' + ministry.slug + '.jpg' %}
 {% set shareAlt = ministry.name + ', a ministry of Chosen Few Outreach Ministries' %}
 

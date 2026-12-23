@@ -68,6 +68,54 @@
           </div>
         {% endfor %}
       </div>
+
+      {% set chart = '/img/ministries-chart.png' %}
+      <figure class="cf-chart mt-5 mb-0">
+        <h3 class="h4 mb-3">How it all fits together</h3>
+        <a class="cf-chart-link" href="{{ chart }}" target="_blank" rel="noopener">
+          <img src="{{ sized(chart, 1600) }}" srcset="{{ srcset(chart) }}" sizes="(min-width: 1400px) 1296px, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Chart of Chosen Few Outreach Ministries: Reach Ministry, the Outreach Impact Center and Prison Ministry, with the programs under each. A text version follows." />
+        </a>
+        <figcaption class="cf-chart-caption">
+          <span>Tap or click the chart to open it full size.</span>
+          <details class="cf-chart-text">
+            <summary>Text version of the chart</summary>
+            <ul>
+              <li><strong>Reach Ministry</strong> (evangelism &amp; discipleship)
+                <ul>
+                  <li>Community Evangelism</li>
+                  <li>Bible Study
+                    <ul><li>Apologetics Bible Study</li></ul>
+                  </li>
+                  <li>War Room</li>
+                </ul>
+              </li>
+              <li><strong>Outreach Impact Center</strong> (food, clothing &amp; housing)
+                <ul>
+                  <li>Food &amp; Clothing Center</li>
+                  <li>Housing Ministry
+                    <ul>
+                      <li>Victimized Women’s Aid</li>
+                      <li>Homeless Aid</li>
+                      <li>Low Income Family Aid</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li><strong>Prison Ministry</strong> (reentry, housing &amp; work)
+                <ul>
+                  <li>2nd Chance Housing
+                    <ul>
+                      <li>Detail &amp; Hand Car Wash</li>
+                      <li>Janitorial</li>
+                      <li>Landscaping</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

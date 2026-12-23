@@ -426,6 +426,14 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5,
 
 .cf-feature-photo { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: var(--cf-shadow); }
 .cf-feature-tall { aspect-ratio: 4 / 5; object-fit: cover; }
+.cf-chart-link { display: block; overflow: hidden; border: 1px solid var(--cf-line); border-radius: 1.25rem; background: #fff; box-shadow: var(--cf-shadow); cursor: zoom-in; }
+.cf-chart-link img { display: block; width: 100%; height: auto; }
+.cf-chart-link:focus-visible { outline-offset: 4px; }
+.cf-chart-caption { margin-top: 0.9rem; font-size: 0.92rem; color: var(--cf-muted); }
+.cf-chart-text { margin-top: 0.6rem; }
+.cf-chart-text summary { width: fit-content; font-weight: 600; color: var(--cf-accent); cursor: pointer; }
+.cf-chart-text ul { margin: 0.6rem 0 0; padding-left: 1.25rem; color: var(--cf-text); }
+.cf-chart-text li { margin-top: 0.25rem; }
 .cf-empty {
 	padding: clamp(2.25rem, 5vw, 3.5rem);
 	text-align: center;
@@ -518,6 +526,8 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5,
 }
 .cf-event h2 { margin-bottom: 0.4rem; }
 .cf-event-meta { color: var(--cf-muted); }
+.cf-event-meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--cf-line); text-underline-offset: 3px; }
+.cf-event-meta a:hover { color: var(--cf-accent); text-decoration-color: currentColor; }
 .cf-event-desc { white-space: pre-line; color: var(--cf-text); }
 @media (max-width: 767.98px) { .cf-event { grid-template-columns: 1fr; } }
 

@@ -1,6 +1,8 @@
 {% extends "layout.njk" %}
 {% set description = 'Watch messages and videos from Chosen Few Outreach Ministries in Long Beach, CA.' %}
 {% set crumbs = [{ name: 'Watch', path: '/watch' }] %}
+{# Keep an empty Watch page out of search results until videos are published. #}
+{% if not hasVideos %}{% set noindex = true %}{% endif %}
 
 {% block content %}
 <main id="main">
