@@ -52,7 +52,7 @@
 		'.cf-section-head', '.cf-card', '.cf-feature', '.cf-feature-photo', '.cf-panel',
 		'.cf-form-card', '.cf-team > li', '.cf-thumb', '.cf-mosaic > *', '.cf-verse',
 		'.cf-cta .container', '.cf-stats > *', '.cf-events > *', '.cf-scripture',
-		'.cf-video', '.cf-empty', '.cf-trust ul',
+		'.cf-video', '.cf-empty', '.cf-trust ul', '.cf-chart',
 	].join(', ');
 	const pending = [...document.querySelectorAll(revealTargets)].filter(
 		(el) => !el.closest('.cf-hero, .cf-page-head') && !el.parentElement.closest(revealTargets),

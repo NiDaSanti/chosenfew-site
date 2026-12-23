@@ -118,7 +118,7 @@ function isValidYouTubeId(id) {
 router.get('/', (req, res) => {
   res.render('pages/home', {
     ministries: getMinistries(),
-    title: `${getSite().siteName || DEFAULT_SITE_NAME} | Community Outreach Nonprofit in Long Beach, CA`
+    title: `${getSite().siteName || DEFAULT_SITE_NAME} | Long Beach Nonprofit Outreach`
   })
 })
 

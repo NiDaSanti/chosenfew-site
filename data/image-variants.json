@@ -762,5 +762,31 @@
 				"width": 480
 			}
 		]
+	},
+	"/img/ministries-chart.png": {
+		"width": 1920,
+		"height": 1080,
+		"variants": [
+			{
+				"src": "/img/ministries-chart-320.webp",
+				"width": 320
+			},
+			{
+				"src": "/img/ministries-chart-640.webp",
+				"width": 640
+			},
+			{
+				"src": "/img/ministries-chart-1024.webp",
+				"width": 1024
+			},
+			{
+				"src": "/img/ministries-chart-1600.webp",
+				"width": 1600
+			},
+			{
+				"src": "/img/ministries-chart.png",
+				"width": 1920
+			}
+		]
 	}
 }

@@ -9,7 +9,7 @@
       <div>
         {% if event.type and eventTypeLabels[event.type] %}<span class="cf-event-type">{{ eventTypeLabels[event.type] }}</span>{% endif %}
         <h2 class="h4">{{ event.title or '[Event title pending]' }}</h2>
-        {% if event.location %}<p class="cf-event-meta mb-2"><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> {{ event.location }}</p>{% endif %}
+        {% if event.location %}<p class="cf-event-meta mb-2"><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ event.location | urlencode }}" target="_blank" rel="noopener noreferrer">{{ event.location }}<span class="visually-hidden"> (opens map)</span></a></p>{% endif %}
         {% if event.description %}<p class="cf-measure cf-event-desc mb-2">{{ event.description }}</p>{% endif %}
         {% if event.url %}<a class="cf-arrow-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">Event details<span class="visually-hidden">: {{ event.title }}</span> <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endif %}
       </div>
