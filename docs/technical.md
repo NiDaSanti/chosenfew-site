@@ -385,11 +385,18 @@ from rendering, with an error naming the file.
 fields empty (for example `impact`, giving links, social links) until real
 values are provided; the templates hide empty sections.
 
-**Events** have two sources, chosen by `EVENTS_SOURCE`:
+**Events** have three sources, chosen by `EVENTS_SOURCE`:
 
 - `json`, the default.
 - `google-calendar`: one general feed and/or one feed per type
-  (`GOOGLE_CALENDAR_ICS_URL[_GIVEAWAY|_COMMUNITY|_RETREAT]`).
+  (`GOOGLE_CALENDAR_ICS_URL[_GIVEAWAY|_COMMUNITY|_RETREAT]`). Google can lag
+  minutes to hours publishing changes to these addresses.
+- `google-api`: the same calendars through the Google Calendar API
+  (`GOOGLE_API_KEY` + `GOOGLE_CALENDAR_ID[_GIVEAWAY|_COMMUNITY|_RETREAT]`),
+  re-read on a server timer every `EVENTS_API_REFRESH_SECONDS` (60). The
+  Events page then carries `data-live-refresh`, and `app.js` re-fetches the
+  list (`HX-Request: true`, list partial only) at that interval and on tab
+  focus. `/events` is served `no-cache` with `Vary: HX-Request`.
 
 Recurring events are expanded within `EVENTS_LOOKBACK_DAYS` and
 `EVENTS_LOOKAHEAD_DAYS`. An event's type comes from its calendar or from a
@@ -486,8 +493,10 @@ Environment variables (see `.env.example`):
 | `APP_ENV` | Set by Blueprint | Which copy this is |
 | `SITE_URL` | Production | Canonical address |
 | `MAIL_API_KEY`, `MAIL_FROM`, `PRAYER_TO_EMAIL` | For the prayer form | Resend credentials, sender, recipient |
-| `EVENTS_SOURCE` | No (`json`) | `json` or `google-calendar` |
+| `EVENTS_SOURCE` | No (`json`) | `json`, `google-calendar` or `google-api` |
 | `GOOGLE_CALENDAR_ICS_URL…` | With `google-calendar` | iCal feed(s) |
+| `GOOGLE_API_KEY`, `GOOGLE_CALENDAR_ID…` | With `google-api` | Calendar API key (restricted to the Calendar API) and calendar ID(s) |
+| `EVENTS_API_REFRESH_SECONDS` | No (60) | How often `google-api` re-reads Google (min 15) |
 | `EVENTS_TIMEZONE`, `EVENTS_CACHE_TTL_MINUTES`, `EVENTS_LOOKAHEAD_DAYS`, `EVENTS_LOOKBACK_DAYS`, `EVENTS_FETCH_TIMEOUT_MS` | No | Event tuning (defaults: `America/Los_Angeles`, 15, 365, 30, 8000) |
 | `NODE_ENV`, `TRUST_PROXY_HOPS`, `PORT` | Set by host | Runtime |
 

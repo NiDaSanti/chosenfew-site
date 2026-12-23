@@ -86,7 +86,7 @@ const GIVE_PHOTOS = [
   '/img/37-clothing-tables-wide.webp'
 ];
 const { renderPageOrPartial } = require('../lib/render');
-const { EVENT_TYPES } = require('../lib/events-source');
+const { EVENT_TYPES, resolveEventSource, getApiRefreshMs } = require('../lib/events-source');
 
 const EVENT_FILTERS = [
   { value: 'giveaway', label: 'Monthly Giveaways' },
@@ -159,6 +159,11 @@ router.get('/events', async (req, res, next) => {
     const type = Object.hasOwn(EVENT_TYPES, req.query.type) ? req.query.type : '';
     const events = await getEventsByPastFlag(showPast, type);
 
+    // Always check with the server, so a reload shows calendar changes at once.
+    // The page and the list-only update share this URL, hence Vary.
+    res.set('Cache-Control', 'no-cache');
+    res.vary('HX-Request');
+
     return renderPageOrPartial(req, res, {
       pageTemplate: 'pages/events',
       partialTemplate: 'partials/event-list',
@@ -168,7 +173,9 @@ router.get('/events', async (req, res, next) => {
         showPast,
         type,
         eventFilters: EVENT_FILTERS,
-        eventTypeLabels: EVENT_TYPES
+        eventTypeLabels: EVENT_TYPES,
+        // With the Calendar API source the open page re-checks for changes.
+        liveRefreshMs: resolveEventSource() === 'google-api' ? getApiRefreshMs() : 0
       }
     });
   } catch (error) {

@@ -1,7 +1,7 @@
 {
 	"siteName": "Chosen Few Outreach Ministries",
 	"giving": {
-		"pushpayUrl": "",
+		"pushpayUrl": "https://pushpay.com/g/chosenfewoutreach",
 		"pushpayEmbedUrl": ""
 	},
 	"social": {

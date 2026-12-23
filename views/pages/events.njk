@@ -30,7 +30,7 @@
           {% endfor %}
         </ul>
       </div>
-      <div id="event-list">
+      <div id="event-list"{% if liveRefreshMs %} data-live-refresh="{{ liveRefreshMs }}"{% endif %}>
         {% include "partials/event-list.njk" %}
       </div>
     </div>
