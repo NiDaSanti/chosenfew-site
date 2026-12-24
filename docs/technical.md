@@ -45,7 +45,7 @@ and animation switches, the gallery viewer and inline video players.
 
 ```sh
 npm ci
-cp .env.example .env     # then fill in what you need; everything is optional locally
+touch .env               # then add what you need (section 14); everything is optional locally
 npm run dev              # http://localhost:3000, restarts on file changes
 npm test                 # node:test + supertest
 ```
@@ -527,7 +527,7 @@ Full steps: [deployment.md](deployment.md).
 | Build / start | `npm ci --omit=dev` / `npm start` | same |
 | Health check | `/healthz` | same |
 
-Environment variables (see `.env.example`):
+Environment variables (put them in `.env` locally, or in the Render dashboard):
 
 | Variable | Required | Purpose |
 | --- | --- | --- |

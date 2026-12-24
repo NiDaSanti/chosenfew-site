@@ -7,7 +7,7 @@ Node.js 22, Express 5, Nunjucks templates and Bootstrap 5.3.
 
 ```sh
 npm install
-cp .env.example .env      # optional: fill in settings
+touch .env                # optional: settings, see docs/technical.md section 14
 npm run dev               # http://localhost:3000, restarts on code changes
 npm test
 ```
