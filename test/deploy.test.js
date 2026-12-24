@@ -63,10 +63,9 @@ test('live site: indexable, canonical links, robots and sitemap', withEnv({ APP_
   assert.match(sitemap.text, /<loc>https:\/\/www\.example\.org\/<\/loc>/);
   assert.match(sitemap.text, /<loc>https:\/\/www\.example\.org\/ministries\/prison<\/loc>/);
   assert.match(sitemap.text, /<loc>https:\/\/www\.example\.org\/prayer-space<\/loc>/);
-  assert.doesNotMatch(sitemap.text, /\/prayer<|\/prayer-space\/review/);
-  // The form endpoint and the team's review page stay out of search; the Prayer Space doesn't.
+  assert.doesNotMatch(sitemap.text, /\/prayer</);
+  // The private form endpoint stays out of search; the Prayer Space doesn't.
   assert.match(robots.text, /Disallow: \/prayer\$\n/);
-  assert.match(robots.text, /Disallow: \/prayer-space\/review/);
 }));
 
 test('development copy: banner, noindex and no sitemap', withEnv({ APP_ENV: 'staging', NODE_ENV: 'test' }, async () => {

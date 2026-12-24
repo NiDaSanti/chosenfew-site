@@ -24,7 +24,7 @@ router.get('/robots.txt', (req, res) => {
 		return res.send('User-agent: *\nDisallow: /\n');
 	}
 
-	const lines = ['User-agent: *', 'Disallow: /prayer$', 'Disallow: /prayer-space/review', 'Disallow: /videos/', 'Allow: /'];
+	const lines = ['User-agent: *', 'Disallow: /prayer$', 'Disallow: /videos/', 'Allow: /'];
 	if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
 	return res.send(`${lines.join('\n')}\n`);
 });
