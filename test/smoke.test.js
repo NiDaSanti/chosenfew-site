@@ -192,3 +192,14 @@ test('Events page always revalidates, and its list-only update is cached separat
   assert.equal(list.status, 200);
   assert.doesNotMatch(list.text, /<html/i);
 });
+
+test('no retired phone or fax numbers anywhere; email is the way to reach us', async () => {
+  for (const path of ['/', '/contact', '/give', '/about']) {
+    const res = await request(app).get(path).expect(200);
+    assert.doesNotMatch(res.text, /562-613-7901|562-309-8929|tel:/, path);
+  }
+  const contact = await request(app).get('/contact');
+  assert.match(contact.text, /mailto:chosenfewoutreach@gmail\.com\?subject=Request%20for%20help/);
+  const limited = await request(app).get('/contact?error=rate-limit');
+  assert.match(limited.text, /email us at chosenfewoutreach@gmail\.com/);
+});

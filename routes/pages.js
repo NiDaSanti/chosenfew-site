@@ -97,12 +97,12 @@ const EVENT_FILTERS = [
 const DEFAULT_SITE_NAME = 'Chosen Few Outreach Ministries';
 
 // What the contact page says after a prayer request fails (?error=<code>),
-// so visitors know whether to fix the form, wait, or call instead.
+// so visitors know whether to fix the form, wait, or email instead.
 const PRAYER_ERRORS = {
   validation: 'Please fill in your name, a valid email address and your prayer request, then try again.',
-  'rate-limit': 'You have sent several requests in a short time. Please wait about 15 minutes and try again, or call us at 562-613-7901.',
+  'rate-limit': 'You have sent several requests in a short time. Please wait about 15 minutes and try again, or email us at chosenfewoutreach@gmail.com.',
   security: "We couldn't verify your request. Please reload this page and try again.",
-  service: "Prayer requests can't be sent right now. Please try again later, or call us at 562-613-7901."
+  service: "Prayer requests can't be sent right now. Please try again later, or email us at chosenfewoutreach@gmail.com."
 };
 
 function pageTitle(label) {
