@@ -62,7 +62,7 @@ router.get('/prayer-space', async (req, res) => {
 	// Always check with the server, so a new prayer shows on the next load.
 	res.set('Cache-Control', 'no-cache');
 	return res.render('pages/prayer-space', {
-		title: pageTitle('Prayer Space'),
+		title: pageTitle('Prayer Space: Free Online Prayer Wall'),
 		prayers,
 		unavailable,
 		shared: req.query.shared === '1',

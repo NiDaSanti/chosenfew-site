@@ -66,6 +66,18 @@ test('live site: indexable, canonical links, robots and sitemap', withEnv({ APP_
   assert.doesNotMatch(sitemap.text, /\/prayer</);
   // The private form endpoint stays out of search; the Prayer Space doesn't.
   assert.match(robots.text, /Disallow: \/prayer\$\n/);
+
+  // Once a prayer is posted, the Prayer Space entry carries its date.
+  const { getPrayerStore } = require('../lib/prayer-store');
+  await getPrayerStore().add({ text: 'Please pray for my family.', displayName: '' });
+  const fresh = await request(app).get('/sitemap.xml').expect(200);
+  assert.match(fresh.text, /<loc>https:\/\/www\.example\.org\/prayer-space<\/loc><lastmod>\d{4}-\d{2}-\d{2}T[\d:.]+Z<\/lastmod>/);
+
+  // The Prayer Space page itself: search-friendly title, its own link-card image, the verse.
+  const space = await request(app).get('/prayer-space').expect(200);
+  assert.match(space.text, /<title>Prayer Space: Free Online Prayer Wall \|/);
+  assert.match(space.text, /og:image" content="https:\/\/www\.example\.org\/img\/share\/prayer-space\.jpg"/);
+  assert.match(space.text, /Romans 10:13/);
 }));
 
 test('development copy: banner, noindex and no sitemap', withEnv({ APP_ENV: 'staging', NODE_ENV: 'test' }, async () => {

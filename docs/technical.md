@@ -146,7 +146,8 @@ supertest.
 | GET | `/` | pages | Home |
 | GET | `/about` | pages | Includes the leadership team (`data/leaders.json`) |
 | GET | `/ministries/:slug` | pages | Any slug in `data/ministries.json`; unknown slugs fall through to 404 |
-| GET | `/events` | pages | `?past=1`, `?type=giveaway\|community\|retreat`; partial for `HX-Request` |
+| GET | `/events` | pages | `?past=1`, `?type=giveaway\|community\|retreat`; partial for `HX-Request`. Cards built by `lib/event-view.js` (date tile, time line) |
+| GET | `/events/:key.ics` | pages | One event as a calendar file ("Add to calendar"); 404 for unknown keys |
 | GET | `/gallery` | pages | `?category=<slug>`, `?page=n` (36 per page) |
 | GET | `/watch` | pages | `?series`, `?speaker`, `?page` (12 per page); nav link hidden until a published video exists |
 | GET | `/videos/:id/player` | pages | Returns the YouTube iframe partial; the ID is validated and must be in `data/videos.json` |

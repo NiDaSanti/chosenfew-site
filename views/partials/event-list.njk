@@ -1,17 +1,55 @@
 {% if events and events.length %}
-<ul class="cf-events">
+<ul class="cf-events{% if events.length == 1 %} cf-events-single{% endif %}">
   {% for event in events %}
     <li class="cf-card cf-event">
-      <div class="cf-event-date">
-        <span class="cf-icon-box cf-icon-box-sm"><svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
-        <span>{{ event.date }}</span>
+      <div class="cf-event-head">
+        {% if event.tile %}
+          <div class="cf-event-tile" aria-hidden="true">
+            <span class="cf-event-tile-month">{{ event.tile.month }}{% if event.tile.year %} {{ event.tile.year }}{% endif %}</span>
+            <span class="cf-event-tile-day">{{ event.tile.day }}</span>
+            <span class="cf-event-tile-weekday">{{ event.tile.weekday }}</span>
+          </div>
+        {% endif %}
+        <div class="cf-event-summary">
+          {% if event.type and eventTypeLabels[event.type] %}<span class="cf-event-type">{{ eventTypeLabels[event.type] }}</span>{% endif %}
+          <h2 class="h4">{{ event.title or '[Event title pending]' }}</h2>
+          <ul class="cf-event-facts list-unstyled mb-0">
+            <li>
+              <svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+              <span class="visually-hidden">{{ event.date }}</span>
+              <span aria-hidden="true">{{ event.timeText or event.date }}</span>
+            </li>
+            {% if event.location %}
+              <li>
+                <svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg>
+                <span>{{ event.location }}</span>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
       </div>
-      <div>
-        {% if event.type and eventTypeLabels[event.type] %}<span class="cf-event-type">{{ eventTypeLabels[event.type] }}</span>{% endif %}
-        <h2 class="h4">{{ event.title or '[Event title pending]' }}</h2>
-        {% if event.location %}<p class="cf-event-meta mb-2"><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ event.location | urlencode }}" target="_blank" rel="noopener noreferrer">{{ event.location }}<span class="visually-hidden"> (opens map)</span></a></p>{% endif %}
-        {% if event.description %}<p class="cf-measure cf-event-desc mb-2">{{ event.description }}</p>{% endif %}
-        {% if event.url %}<a class="cf-arrow-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">Event details<span class="visually-hidden">: {{ event.title }}</span> <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endif %}
+
+      {% if event.description %}
+        <div class="cf-event-body">
+          <p class="cf-event-desc mb-0" id="event-desc-{{ event.key }}" data-event-desc>{{ event.description }}</p>
+          <button type="button" class="cf-event-more" data-event-more aria-controls="event-desc-{{ event.key }}" aria-expanded="false" hidden>Read more</button>
+        </div>
+      {% endif %}
+
+      <div class="cf-event-actions">
+        {% if not showPast %}
+          <a class="btn btn-primary btn-sm" href="/events/{{ event.key }}.ics" rel="nofollow" download>
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-calendar"></use></svg> Add to calendar<span class="visually-hidden">: {{ event.title }}</span>
+          </a>
+        {% endif %}
+        {% if event.location %}
+          <a class="btn btn-outline-primary btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query={{ event.location | urlencode }}" target="_blank" rel="noopener noreferrer">
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> Directions<span class="visually-hidden"> to {{ event.title }} (opens map)</span>
+          </a>
+        {% endif %}
+        {% if event.url %}
+          <a class="cf-arrow-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">Event details<span class="visually-hidden">: {{ event.title }}</span> <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        {% endif %}
       </div>
     </li>
   {% endfor %}
