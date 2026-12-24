@@ -119,6 +119,9 @@
 	let stretch = 1;
 	// On narrow screens the open card covers the lower sky, so the view slides up.
 	let offsetY = 0;
+	// The title sits top left, so the middle of the sky sits a little right and down.
+	let centerX = 0;
+	let centerY = 0;
 	let dpr = 1;
 	let selected = null;
 	let dirty = true;
@@ -137,6 +140,8 @@
 		focal = Math.min(width, height * 1.25) * 0.95;
 		// On wide screens the sky spreads sideways instead of bunching in the middle.
 		stretch = Math.max(1, Math.min(1.9, width / (height * 1.15)));
+		centerX = width / 2 + (width >= 992 ? width * 0.06 : 0);
+		centerY = height / 2 + height * (width < 768 ? 0.14 : 0.07);
 		dirty = true;
 	};
 
@@ -146,7 +151,7 @@
 		const y2 = p.y * cosP - z1 * sinP;
 		const z2 = p.y * sinP + z1 * cosP + CAMERA_DISTANCE;
 		const scale = focal / z2;
-		return { x: width / 2 + x1 * scale * stretch, y: height / 2 + offsetY + y2 * scale, z: z2, scale: CAMERA_DISTANCE / z2 };
+		return { x: centerX + x1 * scale * stretch, y: centerY + offsetY + y2 * scale, z: z2, scale: CAMERA_DISTANCE / z2 };
 	};
 
 	const draw = (time) => {
@@ -369,6 +374,7 @@
 		hideTip();
 		renderCard(star);
 		card.hidden = false;
+		space.classList.add('has-card');
 		stars.forEach((s) => s.item.classList.toggle('is-current', s === star));
 		// Bring the star round to the middle of the sky.
 		const rho = Math.hypot(star.x, star.z);
@@ -382,6 +388,7 @@
 	const closeCard = () => {
 		if (card.hidden) return;
 		card.hidden = true;
+		space.classList.remove('has-card');
 		selected?.item.classList.remove('is-current');
 		selected = null;
 		dirty = true;
