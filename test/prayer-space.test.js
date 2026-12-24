@@ -57,7 +57,7 @@ test('a posted prayer is shown right away, with no email and no contact details'
 		displayName: 'Jo'
 	});
 	assert.equal(res.status, 303);
-	assert.match(res.headers.location, /^\/prayer-space\?shared=1#prayer-[0-9a-f-]{36}$/);
+	assert.match(res.headers.location, /^\/prayer-space\?shared=1&new=[0-9a-f-]{36}#prayer-sky$/);
 	assert.equal(sent.length, 0);
 
 	const page = await request(app).get('/prayer-space?shared=1');

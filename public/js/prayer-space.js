@@ -20,6 +20,10 @@
 	const prayLabel = card.querySelector('[data-card-pray-label]');
 	const randomButton = space.querySelector('[data-space-random]');
 	const nextButton = card.querySelector('[data-card-next]');
+	const cardTitle = card.querySelector('#space-card-title');
+	const tip = space.querySelector('[data-space-tip]');
+	const params = new URLSearchParams(window.location.search);
+	const DAY_MS = 24 * 60 * 60 * 1000;
 
 	space.querySelector('[data-space-hint]')?.removeAttribute('hidden');
 	space.querySelector('[data-space-actions]')?.removeAttribute('hidden');
@@ -59,6 +63,7 @@
 	const stars = items.map((item) => {
 		const rand = seeded(hashString(item.dataset.prayerId));
 		const prayed = Number.parseInt(item.dataset.prayed, 10) || 0;
+		const posted = Date.parse(item.querySelector('[data-prayer-date]')?.getAttribute('datetime') || '');
 		return {
 			...pointInShell(rand, 0.35, 1, 0.8),
 			id: item.dataset.prayerId,
@@ -67,6 +72,9 @@
 			name: item.querySelector('[data-prayer-name]')?.textContent.trim() || 'Anonymous',
 			date: item.querySelector('[data-prayer-date]')?.textContent.trim() || '',
 			prayed,
+			// Prayers from the last day glow a little brighter.
+			fresh: Number.isFinite(posted) && Date.now() - posted < DAY_MS,
+			bornAt: null,
 			color: STAR_COLORS[Math.floor(rand() * STAR_COLORS.length)],
 			size: 1.7 + rand() * 1.1 + Math.min(Math.log2(prayed + 1) * 0.35, 1.6),
 			phase: rand() * Math.PI * 2,
@@ -109,6 +117,8 @@
 	let height = 0;
 	let focal = 1;
 	let stretch = 1;
+	// On narrow screens the open card covers the lower sky, so the view slides up.
+	let offsetY = 0;
 	let dpr = 1;
 	let selected = null;
 	let dirty = true;
@@ -136,7 +146,7 @@
 		const y2 = p.y * cosP - z1 * sinP;
 		const z2 = p.y * sinP + z1 * cosP + CAMERA_DISTANCE;
 		const scale = focal / z2;
-		return { x: width / 2 + x1 * scale * stretch, y: height / 2 + y2 * scale, z: z2, scale: CAMERA_DISTANCE / z2 };
+		return { x: width / 2 + x1 * scale * stretch, y: height / 2 + offsetY + y2 * scale, z: z2, scale: CAMERA_DISTANCE / z2 };
 	};
 
 	const draw = (time) => {
@@ -160,12 +170,14 @@
 			ctx.fillRect(p.x, p.y, d.size, d.size);
 		}
 
+		drawShootingStar(time);
+
 		for (const star of stars) {
 			const p = project(star, cosY, sinY, cosP, sinP);
 			star.sx = p.x;
 			star.sy = p.y;
 			star.depth = p.z;
-			star.radius = star.size * (0.55 + p.scale * 0.75);
+			star.radius = star.size * (0.55 + p.scale * 0.75) * (star.fresh ? 1.25 : 1) * birthScale(star, time);
 		}
 
 		// Far stars first, so near ones glow on top.
@@ -174,9 +186,23 @@
 			if (star.depth <= 0.2) continue;
 			const near = Math.max(0, Math.min(1, (CAMERA_DISTANCE + 1 - star.depth) / 2));
 			const flicker = twinkle ? 0.8 + 0.2 * Math.sin(time * 0.001 * star.speed + star.phase) : 1;
+			if (star.radius <= 0.05) continue;
 			const glow = star.radius * 7;
 			ctx.globalAlpha = (0.45 + near * 0.55) * flicker;
 			ctx.drawImage(sprites.get(star.color), star.sx - glow / 2, star.sy - glow / 2, glow, glow);
+		}
+
+		// A just-posted star arrives with a ring of light.
+		for (const star of stars) {
+			if (star.bornAt === null || star.depth <= 0.2) continue;
+			const age = (time - star.bornAt) / 1800;
+			if (age >= 1 || !twinkle) continue;
+			ctx.globalAlpha = 0.8 * (1 - age);
+			ctx.strokeStyle = '#fff6e0';
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(star.sx, star.sy, 8 + age * 70, 0, Math.PI * 2);
+			ctx.stroke();
 		}
 
 		if (selected && selected.depth > 0.2) {
@@ -192,6 +218,57 @@
 		ctx.globalAlpha = 1;
 	};
 
+	// New star: grows in over a moment (instantly with animations off).
+	const birthScale = (star, time) => {
+		if (star.bornAt === null || !motionOn()) return 1;
+		if (star.bornAt < 0) star.bornAt = time;
+		const t = Math.min(1, (time - star.bornAt) / 900);
+		const back = 1.7;
+		return 1 + (back + 1) * Math.pow(t - 1, 3) + back * Math.pow(t - 1, 2);
+	};
+
+	// Now and then a shooting star crosses the far sky (animations on only).
+	let shooting = null;
+	let nextShootingAt = 4000 + Math.random() * 6000;
+	const drawShootingStar = (time) => {
+		if (!motionOn()) {
+			shooting = null;
+			return;
+		}
+		if (!shooting && time > nextShootingAt) {
+			const fromLeft = Math.random() < 0.5;
+			shooting = {
+				start: time,
+				x: width * (fromLeft ? 0.1 + Math.random() * 0.3 : 0.6 + Math.random() * 0.3),
+				y: height * (0.08 + Math.random() * 0.3),
+				dx: (fromLeft ? 1 : -1) * width * (0.25 + Math.random() * 0.15),
+				dy: height * (0.12 + Math.random() * 0.12)
+			};
+		}
+		if (!shooting) return;
+		const t = (time - shooting.start) / 1100;
+		if (t >= 1) {
+			shooting = null;
+			nextShootingAt = time + 7000 + Math.random() * 9000;
+			return;
+		}
+		const ease = 1 - Math.pow(1 - t, 2);
+		const headX = shooting.x + shooting.dx * ease;
+		const headY = shooting.y + shooting.dy * ease;
+		const tailX = headX - shooting.dx * 0.22;
+		const tailY = headY - shooting.dy * 0.22;
+		const gradient = ctx.createLinearGradient(tailX, tailY, headX, headY);
+		gradient.addColorStop(0, 'rgba(255,255,255,0)');
+		gradient.addColorStop(1, 'rgba(255,248,230,0.85)');
+		ctx.globalAlpha = Math.sin(Math.PI * t);
+		ctx.strokeStyle = gradient;
+		ctx.lineWidth = 1.4;
+		ctx.beginPath();
+		ctx.moveTo(tailX, tailY);
+		ctx.lineTo(headX, headY);
+		ctx.stroke();
+	};
+
 	// ---- Motion loop -------------------------------------------------------
 
 	let running = false;
@@ -203,6 +280,14 @@
 		const dt = Math.min(64, time - (last || time));
 		last = time;
 		const animate = motionOn();
+
+		const targetOffset = selected && width < 768 ? -Math.min(card.offsetHeight / 2, height * 0.3) : 0;
+		if (Math.abs(targetOffset - offsetY) > 0.5) {
+			offsetY += (targetOffset - offsetY) * (animate ? Math.min(1, dt * 0.006) : 1);
+			dirty = true;
+		} else {
+			offsetY = targetOffset;
+		}
 
 		if (view.targetYaw !== null) {
 			// Glide to the chosen star (or jump there with animations off).
@@ -268,6 +353,7 @@
 	};
 
 	const renderCard = (star) => {
+		cardTitle.textContent = star.bornAt !== null ? 'Your prayer' : 'A prayer';
 		cardText.textContent = star.text;
 		cardMeta.textContent = [star.name, star.date].filter(Boolean).join(' · ');
 		cardCount.textContent = describeCount(star.prayed);
@@ -280,6 +366,7 @@
 
 	const openStar = (star, { focus = false } = {}) => {
 		selected = star;
+		hideTip();
 		renderCard(star);
 		card.hidden = false;
 		stars.forEach((s) => s.item.classList.toggle('is-current', s === star));
@@ -337,6 +424,8 @@
 			if (!response.ok) throw new Error('not saved');
 			const { count } = await response.json();
 			star.prayed = Number(count) || star.prayed + 1;
+			const listCount = star.item.querySelector('[data-prayer-count]');
+			if (listCount) listCount.textContent = star.prayed === 1 ? '· 1 person prayed' : `· ${star.prayed} people prayed`;
 			prayedIds.add(star.id);
 			try {
 				localStorage.setItem('cf-prayed', JSON.stringify([...prayedIds].slice(-500)));
@@ -352,6 +441,25 @@
 			}
 		}
 	});
+
+	// ---- Hover preview (mouse only) ----------------------------------------
+
+	let tipStar = null;
+	function showTip(star) {
+		if (!tip) return;
+		if (tipStar !== star) {
+			tipStar = star;
+			tip.textContent = star.text.length > 90 ? `${star.text.slice(0, 89).trimEnd()}…` : star.text;
+		}
+		tip.style.setProperty('--tip-x', `${Math.min(Math.max(star.sx, 130), width - 130)}px`);
+		tip.style.setProperty('--tip-y', `${Math.max(star.sy, 70)}px`);
+		tip.hidden = false;
+	}
+	function hideTip() {
+		if (!tip || tip.hidden) return;
+		tip.hidden = true;
+		tipStar = null;
+	}
 
 	// ---- Dragging ----------------------------------------------------------
 
@@ -375,9 +483,13 @@
 	canvas.addEventListener('pointermove', (event) => {
 		const point = localPoint(event);
 		if (!pointerStart) {
-			space.classList.toggle('is-over-star', Boolean(starAt(point.x, point.y)));
+			const star = starAt(point.x, point.y);
+			space.classList.toggle('is-over-star', Boolean(star));
+			if (event.pointerType === 'mouse' && star && star !== selected) showTip(star);
+			else hideTip();
 			return;
 		}
+		hideTip();
 		if (!dragging && Math.hypot(point.x - pointerStart.x, point.y - pointerStart.y) > 5) {
 			dragging = true;
 			space.classList.add('is-dragging');
@@ -414,7 +526,10 @@
 	};
 	canvas.addEventListener('pointerup', endPointer);
 	canvas.addEventListener('pointercancel', endPointer);
-	canvas.addEventListener('pointerleave', () => space.classList.remove('is-over-star'));
+	canvas.addEventListener('pointerleave', () => {
+		space.classList.remove('is-over-star');
+		hideTip();
+	});
 
 	// ---- Start -------------------------------------------------------------
 
@@ -431,9 +546,66 @@
 	document.addEventListener('visibilitychange', updateRunning);
 	new MutationObserver(() => { dirty = true; }).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
 
-	// A link from the review email (#prayer-<id>) opens that star.
-	const linked = stars.find((s) => `#prayer-${s.id}` === window.location.hash);
+	// Just posted (?new=<id>): the new star is born and opens. A #prayer-<id>
+	// link opens that star too.
+	const newId = params.get('new');
+	const born = newId && stars.find((s) => s.id === newId);
+	const linked = born || stars.find((s) => `#prayer-${s.id}` === window.location.hash);
+	if (born) born.bornAt = -1;
 	if (linked) openStar(linked);
+	if (born) cardCount.textContent = 'Your star is in the sky. Thank you for sharing.';
 
 	updateRunning();
+})();
+
+// The rest of the page: a shorter list, the character counter, and the
+// "Add your prayer" links. Everything here works without it too.
+(() => {
+	// Show the newest prayers first, the rest on request.
+	const list = document.querySelector('[data-prayer-list]');
+	const SHOWN = 12;
+	const items = list ? [...list.children] : [];
+	if (items.length > SHOWN) {
+		const target = window.location.hash.startsWith('#prayer-') ? document.getElementById(window.location.hash.slice(1)) : null;
+		const hidden = items.slice(SHOWN).filter((item) => item !== target);
+		hidden.forEach((item) => item.classList.add('is-collapsed'));
+		if (hidden.length) {
+			const more = document.createElement('button');
+			more.type = 'button';
+			more.className = 'btn btn-outline-primary cf-prayer-more';
+			more.textContent = `Show ${hidden.length} more ${hidden.length === 1 ? 'prayer' : 'prayers'}`;
+			more.addEventListener('click', () => {
+				hidden.forEach((item) => item.classList.remove('is-collapsed'));
+				hidden[0].setAttribute('tabindex', '-1');
+				hidden[0].focus();
+				more.remove();
+			});
+			list.after(more);
+		}
+	}
+
+	// Characters left, shown once the prayer gets long.
+	const field = document.querySelector('[data-char-count]');
+	const counter = field && document.getElementById(field.dataset.charCount);
+	if (field && counter) {
+		const max = Number(field.getAttribute('maxlength')) || 1000;
+		const update = () => {
+			const left = max - field.value.length;
+			counter.hidden = field.value.length < max * 0.6;
+			counter.textContent = `${left} ${left === 1 ? 'character' : 'characters'} left`;
+			counter.classList.toggle('is-near', left <= 100);
+		};
+		field.addEventListener('input', update);
+		update();
+	}
+
+	// "Add your prayer" jumps to the form and puts the cursor in it.
+	document.querySelectorAll('[data-share-link]').forEach((link) => {
+		link.addEventListener('click', (event) => {
+			if (!field) return;
+			event.preventDefault();
+			document.getElementById('share-prayer')?.scrollIntoView({ block: 'start' });
+			field.focus({ preventScroll: true });
+		});
+	});
 })();
