@@ -103,7 +103,7 @@ router.post('/prayer-space', postLimiter, async (req, res) => {
 
 	try {
 		const id = await getPrayerStore().add({ text, displayName: toDisplayName(rawName) });
-		return res.redirect(303, `/prayer-space?shared=1#prayer-${id}`);
+		return res.redirect(303, `/prayer-space?shared=1&new=${id}#prayer-sky`);
 	} catch (error) {
 		console.error(`Prayer Space save failed (${error?.code || 'UNKNOWN'}).`);
 		return backToForm(res, 'service');

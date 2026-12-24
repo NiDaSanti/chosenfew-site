@@ -209,8 +209,8 @@ nothing from the private form is stored here.
 - **Posting** (`POST /prayer-space`): prayer text (required, 1,000
   characters) and an optional name to show (40). Rate limit 5 per IP per 15
   minutes, same-origin check, honeypot. The prayer is saved and shown at
-  once; the visitor is sent back to `/prayer-space?shared=1#prayer-<id>`,
-  which opens their new star. Errors come back as `?error=validation|rate-limit|security|service`.
+  once; the visitor is sent back to `/prayer-space?shared=1&new=<id>#prayer-sky`,
+  where their new star appears with a short glow and opens. Errors come back as `?error=validation|rate-limit|security|service`.
 - **Redaction** (`lib/prayer-space.js`): emails, links, web addresses,
   `@handles` and numbers with 7+ digits are replaced with `[removed]`. A post
   that is only contact details is refused. A name that looks like contact

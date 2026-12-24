@@ -4,7 +4,7 @@
 
 {% block content %}
 <main id="main">
-  <header class="cf-page-head">
+  <header class="cf-page-head cf-page-head-compact">
     <div class="container">
       <span class="cf-eyebrow">Prayer Space</span>
       <h1 class="display-4 mb-0">Every Star Is a Prayer</h1>
@@ -12,11 +12,13 @@
     </div>
   </header>
 
-  <section class="cf-section cf-section-tight" aria-labelledby="space-heading">
+  <section id="prayer-sky" class="cf-section cf-section-tight" aria-labelledby="space-heading">
     <div class="container">
       <h2 id="space-heading" class="visually-hidden">The prayer sky</h2>
+      {% if shared %}<div class="alert alert-success cf-space-alert" role="status">Thank you. Your prayer is now a star in the sky.</div>{% endif %}
       <div class="cf-space" data-prayer-space>
         <canvas class="cf-space-canvas" data-space-canvas aria-hidden="true"></canvas>
+        <p class="cf-space-tip" data-space-tip aria-hidden="true" hidden></p>
 
         <div class="cf-space-hud">
           <p class="cf-space-count mb-0">
@@ -30,7 +32,7 @@
           <div class="cf-space-empty">
             <p class="h4 mb-2">{% if unavailable %}The sky is resting for a moment.{% else %}The first stars are on their way.{% endif %}</p>
             <p class="mb-3">{% if unavailable %}Please check back soon.{% else %}Be the first to light up the sky.{% endif %}</p>
-            {% if not unavailable %}<a class="btn btn-light" href="#share-prayer">Add your prayer</a>{% endif %}
+            {% if not unavailable %}<a class="btn btn-light" href="#share-prayer" data-share-link>Add your prayer</a>{% endif %}
           </div>
         {% endif %}
 
@@ -38,7 +40,7 @@
           <button type="button" class="btn btn-light btn-sm" data-space-random{% if not prayers.length %} hidden{% endif %}>
             <svg class="cf-icon" aria-hidden="true"><use href="#i-star"></use></svg> Show me a prayer
           </button>
-          <a class="btn btn-outline-light btn-sm" href="#share-prayer">Add your prayer</a>
+          <a class="btn btn-outline-light btn-sm" href="#share-prayer" data-share-link>Add your prayer</a>
         </div>
 
         <aside class="cf-space-card" data-space-card role="dialog" aria-modal="false" aria-labelledby="space-card-title" tabindex="-1" hidden>
@@ -68,15 +70,14 @@
             <div class="card-body">
               <span class="cf-eyebrow">Public</span>
               <h2 class="h4">Add your prayer</h2>
-              {% if shared %}
-                <div class="alert alert-success" role="status">Thank you. Your prayer is now a star in the sky.</div>
-              {% elif postError %}
+              {% if postError %}
                 <div class="alert alert-danger" role="alert">{{ postError }}</div>
               {% endif %}
               <form method="post" action="/prayer-space">
                 <div class="mb-3">
                   <label class="form-label" for="space-prayer">Your prayer</label>
-                  <textarea id="space-prayer" name="prayer" class="form-control" rows="5" maxlength="{{ textMax }}" required aria-describedby="space-public-note"></textarea>
+                  <textarea id="space-prayer" name="prayer" class="form-control" rows="5" maxlength="{{ textMax }}" required aria-describedby="space-public-note" data-char-count="space-prayer-count"></textarea>
+                  <p id="space-prayer-count" class="cf-char-count form-text mb-0" hidden></p>
                 </div>
                 <div class="mb-3">
                   <label class="form-label" for="space-name">Name to show <span class="text-body-secondary fw-normal">(optional)</span></label>
@@ -102,7 +103,7 @@
                   <p class="cf-prayer-meta mb-0">
                     <span data-prayer-name>{{ prayer.displayName or 'Anonymous' }}</span>
                     · <time datetime="{{ prayer.isoDate }}" data-prayer-date>{{ prayer.date }}</time>
-                    {% if prayer.prayedCount %}· <span>{% if prayer.prayedCount == 1 %}1 person prayed{% else %}{{ prayer.prayedCount }} people prayed{% endif %}</span>{% endif %}
+                    <span data-prayer-count>{% if prayer.prayedCount == 1 %}· 1 person prayed{% elif prayer.prayedCount %}· {{ prayer.prayedCount }} people prayed{% endif %}</span>
                   </p>
                 </li>
               {% endfor %}
@@ -120,5 +121,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/js/prayer-space.js?v=20270309" defer></script>
+<script src="/js/prayer-space.js?v=20270310" defer></script>
 {% endblock %}
