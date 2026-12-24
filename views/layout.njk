@@ -14,7 +14,7 @@
     <meta name="description" content="{{ metaDescription }}" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0912" media="(prefers-color-scheme: dark)" />
-    <script src="/js/theme.js?v=20270307"></script>
+    <script src="/js/theme.js?v=20270308"></script>
     {% if appEnv != 'production' or noindex %}<meta name="robots" content="noindex, nofollow" />{% else %}<meta name="robots" content="index, follow, max-image-preview:large" />{% endif %}
     {% if googleSiteVerification %}<meta name="google-site-verification" content="{{ googleSiteVerification }}" />{% endif %}
     {% if siteUrl and not noindex %}<link rel="canonical" href="{{ siteUrl }}{{ currentPath }}" />{% endif %}
@@ -46,8 +46,8 @@
     {% block head %}{% endblock %}
     {# Structured data for search engines (lib/seo.js). Pages can set crumbs and ldEvents. #}
     <script type="application/ld+json">{{ structuredData({ site: site, baseUrl: baseUrl, currentPath: currentPath, crumbs: crumbs, events: ldEvents }) | safe }}</script>
-  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270307" />
-  <link rel="stylesheet" href="/css/app.css?v=20270307" />
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=20270308" />
+  <link rel="stylesheet" href="/css/app.css?v=20270308" />
   </head>
   <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="cf-icon-sprite" hidden aria-hidden="true" focusable="false">
@@ -109,6 +109,9 @@
         <rect x="3" y="8" width="18" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M12 8v13M3 12h18M7.5 8S6 6.7 6 5.5C6 4.4 6.9 3.5 8 3.5c2 0 4 4.5 4 4.5M16.5 8S18 6.7 18 5.5c0-1.1-.9-2-2-2-2 0-4 4.5-4 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
       <symbol id="i-arrow-left" viewBox="0 0 24 24">
         <path d="M15 5 8 12l7 7M9 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
@@ -154,6 +157,7 @@
               <li class="nav-item"><a class="nav-link{% if currentPath == '/events' %} active{% endif %}" {% if currentPath == '/events' %}aria-current="page"{% endif %} href="/events">Events &amp; Outings</a></li>
               <li class="nav-item"><a class="nav-link{% if currentPath == '/gallery' %} active{% endif %}" {% if currentPath == '/gallery' %}aria-current="page"{% endif %} href="/gallery">Gallery</a></li>
               {% if hasVideos %}<li class="nav-item"><a class="nav-link{% if currentPath == '/watch' %} active{% endif %}" {% if currentPath == '/watch' %}aria-current="page"{% endif %} href="/watch">Watch</a></li>{% endif %}
+              <li class="nav-item"><a class="nav-link{% if currentPath == '/prayer-space' %} active{% endif %}" {% if currentPath == '/prayer-space' %}aria-current="page"{% endif %} href="/prayer-space">Prayer Space</a></li>
               <li class="nav-item"><a class="nav-link{% if currentPath == '/contact' %} active{% endif %}" {% if currentPath == '/contact' %}aria-current="page"{% endif %} href="/contact">Contact</a></li>
             </ul>
             <div class="d-flex gap-2 cf-nav-actions">
@@ -187,6 +191,7 @@
               {% if hasVideos %}<li><a href="/watch">Watch</a></li>{% endif %}
               <li><a href="/contact">Contact</a></li>
               <li><a href="/contact#prayer-request">Prayer Request</a></li>
+              <li><a href="/prayer-space">Prayer Space</a></li>
               <li><a href="/privacy">Privacy</a></li>
             </ul>
           </nav>
@@ -221,6 +226,7 @@
     </footer>
 
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js?v=5.3.8" defer></script>
-    <script src="/js/app.js?v=20270307" defer></script>
+    <script src="/js/app.js?v=20270308" defer></script>
+    {% block scripts %}{% endblock %}
   </body>
 </html>

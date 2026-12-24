@@ -701,5 +701,72 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 
 .cf-stack > .cf-card { height: auto; }
 
+/* ---------- Prayer Space ----------
+   A dark night sky in both themes; the stars are drawn by prayer-space.js.
+   Without JavaScript the sky is a calm gradient and the list below holds
+   every prayer. */
+.cf-space {
+	--cf-space-ink: #f4f1ff;
+	--cf-space-muted: #b9b1d6;
+	position: relative;
+	height: clamp(26rem, 68vh, 42rem);
+	overflow: hidden;
+	color: var(--cf-space-ink);
+	background:
+		radial-gradient(60% 50% at 70% 20%, rgba(124, 58, 237, 0.32), transparent 70%),
+		radial-gradient(50% 45% at 15% 85%, rgba(56, 89, 214, 0.22), transparent 70%),
+		linear-gradient(180deg, #0b0a1f 0%, #07061a 55%, #04030d 100%);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: calc(var(--cf-radius) * 1.25);
+	box-shadow: var(--cf-shadow-lg);
+	isolation: isolate;
+}
+.cf-space-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.cf-space.is-dragging .cf-space-canvas { cursor: grabbing; }
+.cf-space.is-over-star .cf-space-canvas { cursor: pointer; }
+.cf-space-hud { position: absolute; top: 1.1rem; left: 1.25rem; right: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; pointer-events: none; }
+.cf-space-count { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 650; letter-spacing: 0.01em; }
+.cf-space-count .cf-icon { color: #e9d98f; }
+.cf-space-hint { font-size: 0.85rem; color: var(--cf-space-muted); }
+.cf-space-actions { position: absolute; left: 1.25rem; bottom: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cf-space-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; pointer-events: none; }
+.cf-space-empty > * { pointer-events: auto; }
+.cf-space-empty .h4 { color: var(--cf-space-ink); }
+.cf-space-empty p { color: var(--cf-space-muted); }
+.cf-space-card {
+	position: absolute;
+	right: 1.25rem;
+	bottom: 1.1rem;
+	width: min(24rem, calc(100% - 2.5rem));
+	max-height: calc(100% - 4.5rem);
+	overflow-y: auto;
+	padding: 1.35rem 1.4rem 1.25rem;
+	color: var(--cf-space-ink);
+	background: rgba(17, 13, 38, 0.82);
+	border: 1px solid rgba(196, 181, 253, 0.28);
+	border-radius: var(--cf-radius);
+	box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+	backdrop-filter: blur(10px);
+}
+.cf-space-card:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+.cf-space-card .cf-eyebrow { color: #c4b5fd; }
+.cf-space-text { margin-bottom: 0.75rem; font-size: 1.05rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.cf-space-meta, .cf-space-prayed { font-size: 0.85rem; color: var(--cf-space-muted); }
+.cf-space-close { position: absolute; top: 0.6rem; right: 0.6rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; color: var(--cf-space-muted); background: transparent; border: 0; border-radius: 50%; }
+.cf-space-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.cf-space-close:focus-visible { outline: 2px solid #c4b5fd; }
+.cf-space .btn-outline-light { --bs-btn-border-color: rgba(255, 255, 255, 0.4); }
+@media (max-width: 575.98px) {
+	.cf-space-card { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; width: auto; }
+	.cf-space-actions { left: 0.75rem; bottom: 0.75rem; }
+}
+
+.cf-prayer-list { display: grid; gap: 0.75rem; }
+@media (min-width: 992px) { .cf-prayer-aside { position: sticky; top: 6.5rem; } }
+.cf-prayer-item { padding: 1.15rem 1.3rem; background: var(--cf-surface); border: 1px solid var(--cf-line); border-radius: var(--cf-radius); scroll-margin-top: 6rem; }
+.cf-prayer-item:target, .cf-prayer-item.is-current { border-color: var(--cf-accent); box-shadow: 0 0 0 3px var(--cf-accent-soft); }
+.cf-prayer-text { color: var(--cf-ink); white-space: pre-line; overflow-wrap: anywhere; }
+.cf-prayer-meta { font-size: 0.85rem; color: var(--cf-muted); }
+
 /* Development copy only (APP_ENV=staging) */
 .cf-env-banner { padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.04em; text-align: center; color: #3b2600; background: #fbbf24; }
