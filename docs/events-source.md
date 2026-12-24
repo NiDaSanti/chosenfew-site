@@ -6,9 +6,9 @@ add, change or cancel an event in Google and the website updates by itself
 
 ## When you have the credentials
 
-1. **On your computer:** copy `.env.example` to `.env`. Set
-   `EVENTS_SOURCE=google-calendar` and paste the calendar address(es) into the
-   `GOOGLE_CALENDAR_ICS_URL…` lines.
+1. **On your computer:** create a `.env` file in the project folder. Set
+   `EVENTS_SOURCE=google-calendar` and add the calendar address(es) as
+   `GOOGLE_CALENDAR_ICS_URL=…` lines.
 2. Run `npm run events:check` to confirm the events and their types are read.
 3. Restart the site (`npm run dev`) and open `/events`.
 4. **On the host:** add the same names and values in its environment
@@ -164,7 +164,7 @@ environment.
 
 ### Environment variables
 
-Set these on the host (see `.env.example`):
+Set these on the host:
 
 | Variable | Purpose |
 | --- | --- |

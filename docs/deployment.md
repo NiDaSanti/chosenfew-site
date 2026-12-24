@@ -161,7 +161,7 @@ click **Rollback**. Then fix the problem on `develop` as usual.
 ## 3. Settings reference
 
 All settings are environment variables (Render: service → **Environment**;
-locally: `.env`, see `.env.example`).
+locally: a `.env` file; the full list is in `docs/technical.md`, section 14).
 
 | Variable | Purpose |
 | --- | --- |
