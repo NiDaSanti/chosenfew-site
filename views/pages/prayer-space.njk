@@ -8,7 +8,7 @@
     <div class="container">
       <span class="cf-eyebrow">Prayer Space</span>
       <h1 class="display-4 mb-0">Every Star Is a Prayer</h1>
-      <p class="lead mt-3 mb-0">Each light below is a prayer someone shared with us. Turn the sky, choose a star, and pray along. Prayers are shared without names, emails or phone numbers.</p>
+      <p class="lead mt-3 mb-0">Each light below is a prayer someone shared. Turn the sky, choose a star, and pray along. Then add your own: it becomes a star right away.</p>
     </div>
   </header>
 
@@ -29,8 +29,8 @@
         {% if not prayers.length %}
           <div class="cf-space-empty">
             <p class="h4 mb-2">{% if unavailable %}The sky is resting for a moment.{% else %}The first stars are on their way.{% endif %}</p>
-            <p class="mb-3">{% if unavailable %}Please check back soon.{% else %}Shared prayers appear here after our team reads them.{% endif %}</p>
-            <a class="btn btn-light" href="/contact#prayer-request">Share a prayer</a>
+            <p class="mb-3">{% if unavailable %}Please check back soon.{% else %}Be the first to light up the sky.{% endif %}</p>
+            {% if not unavailable %}<a class="btn btn-light" href="#share-prayer">Add your prayer</a>{% endif %}
           </div>
         {% endif %}
 
@@ -38,7 +38,7 @@
           <button type="button" class="btn btn-light btn-sm" data-space-random{% if not prayers.length %} hidden{% endif %}>
             <svg class="cf-icon" aria-hidden="true"><use href="#i-star"></use></svg> Show me a prayer
           </button>
-          <a class="btn btn-outline-light btn-sm" href="/contact#prayer-request">Add your prayer</a>
+          <a class="btn btn-outline-light btn-sm" href="#share-prayer">Add your prayer</a>
         </div>
 
         <aside class="cf-space-card" data-space-card role="dialog" aria-modal="false" aria-labelledby="space-card-title" tabindex="-1" hidden>
@@ -64,14 +64,36 @@
     <div class="container">
       <div class="row g-4 g-lg-5">
         <div class="col-lg-4">
-          <div class="cf-section-head cf-prayer-aside">
-            <span class="cf-eyebrow">Read and pray</span>
-            <h2 id="prayer-list-heading" class="h3">Prayers in the sky</h2>
-            <p class="text-body-secondary">The same prayers as a list, newest first. Our team reads every prayer before it is shared.</p>
-            <a class="btn btn-primary mt-2" href="/contact#prayer-request"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg> Share a prayer</a>
-          </div>
+          <article id="share-prayer" class="card cf-form-card cf-share-card">
+            <div class="card-body">
+              <span class="cf-eyebrow">Public</span>
+              <h2 class="h4">Add your prayer</h2>
+              {% if shared %}
+                <div class="alert alert-success" role="status">Thank you. Your prayer is now a star in the sky.</div>
+              {% elif postError %}
+                <div class="alert alert-danger" role="alert">{{ postError }}</div>
+              {% endif %}
+              <form method="post" action="/prayer-space">
+                <div class="mb-3">
+                  <label class="form-label" for="space-prayer">Your prayer</label>
+                  <textarea id="space-prayer" name="prayer" class="form-control" rows="5" maxlength="{{ textMax }}" required aria-describedby="space-public-note"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="space-name">Name to show <span class="text-body-secondary fw-normal">(optional)</span></label>
+                  <input id="space-name" name="displayName" type="text" class="form-control" maxlength="{{ nameMax }}" autocomplete="off" placeholder="Anonymous" />
+                </div>
+                <div class="d-none" aria-hidden="true">
+                  <label for="space-website">Website</label>
+                  <input id="space-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+                <p id="space-public-note" class="form-text">Everyone can read what you post here. Leave the name blank to stay anonymous. Emails, phone numbers and links are removed. For a private request, use our <a href="/contact#prayer-request">prayer request form</a> instead.</p>
+                <button type="submit" class="btn btn-primary"><svg class="cf-icon" aria-hidden="true"><use href="#i-star"></use></svg> Add my star</button>
+              </form>
+            </div>
+          </article>
         </div>
         <div class="col-lg-8">
+          <h2 id="prayer-list-heading" class="h4 mb-3">Prayers in the sky <span class="text-body-secondary fw-normal fs-6">· newest first</span></h2>
           {% if prayers.length %}
             <ol class="cf-prayer-list list-unstyled mb-0" data-prayer-list>
               {% for prayer in prayers %}
@@ -98,5 +120,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/js/prayer-space.js?v=20270308" defer></script>
+<script src="/js/prayer-space.js?v=20270309" defer></script>
 {% endblock %}

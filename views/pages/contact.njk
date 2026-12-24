@@ -12,7 +12,7 @@
       <h1 class="display-4 mb-0">Connect With Us</h1>
       <p class="lead mt-3 mb-0">Whether you need help, want prayer, or want to serve alongside us, we'd love to hear from you.</p>
       {% if prayerStatus %}
-        <div class="alert alert-success mt-4 mb-0 cf-measure" role="status">Thank you. Your request has been received, and we're praying with you. Once our team has read it, your prayer will join the stars in our <a href="/prayer-space">Prayer Space</a>.</div>
+        <div class="alert alert-success mt-4 mb-0 cf-measure" role="status">Thank you. Your request has been received, and we're praying with you.</div>
       {% elif prayerError %}
         <div class="alert alert-danger mt-4 mb-0 cf-measure" role="alert">{{ prayerError }}</div>
       {% endif %}
@@ -25,9 +25,9 @@
         <div class="col-lg-7">
           <article id="prayer-request" class="card cf-form-card">
             <div class="card-body">
-            <span class="cf-eyebrow">Your details stay private</span>
+            <span class="cf-eyebrow">Private and confidential</span>
             <h2 class="h3">Prayer Request</h2>
-            <p class="text-body-secondary mb-4">Share what's on your heart. Your request goes to our prayer team. After they read it, the prayer itself appears as a star in our <a href="/prayer-space">Prayer Space</a>, without your name, email or phone number.</p>
+            <p class="text-body-secondary mb-4">Share what's on your heart. Your request is sent privately to our prayer team and is never shared or stored on this website. Want others to pray with you? Post it in our <a href="/prayer-space">Prayer Space</a> instead.</p>
 			<form
 				class="cf-prayer-form"
 				method="post"
@@ -55,12 +55,6 @@
 					<div class="col-12">
 						<label class="form-label" for="prayer-message">Your prayer request</label>
 						<textarea id="prayer-message" name="message" class="form-control form-control-lg" rows="6" required></textarea>
-					</div>
-
-					<div class="col-12">
-						<label class="form-label" for="prayer-display-name">Name to show with your prayer <span class="text-body-secondary fw-normal">(optional)</span></label>
-						<input id="prayer-display-name" name="displayName" type="text" class="form-control form-control-lg" maxlength="40" autocomplete="off" aria-describedby="prayer-display-name-help" />
-						<p id="prayer-display-name-help" class="form-text mb-0">Leave this blank to stay anonymous. Anything you type here will be shown publicly with your prayer in the Prayer Space, so use a first name only. Emails, phone numbers and links in your prayer are removed before it is shown.</p>
 					</div>
 
 					<div class="col-12">

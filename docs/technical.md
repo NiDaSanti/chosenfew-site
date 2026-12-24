@@ -77,14 +77,14 @@ lib/
   images.js             srcset()/sized() template helpers for responsive images
   mailer.js             Sends prayer-request email through Resend
   prayer-store.js       Prayer Space storage: Postgres (DATABASE_URL) or in memory
-  prayer-space.js       Redaction, display names, signed approve/hide links
+  prayer-space.js       Redaction and display names for public prayers
   same-origin.js        Cross-site request check shared by the form routes
   render.js             Full page vs. partial (HX-Request) rendering
   load-env.js           Loads .env locally
 routes/
   pages.js              All page GET routes
   prayer.js             POST /prayer
-  prayer-space.js       /prayer-space page, "I prayed" count, team review page
+  prayer-space.js       /prayer-space page, posting, "I prayed" count
   seo.js                /robots.txt, /sitemap.xml
   redirects.js          301s from old site URLs
   mailer.js             Unused leftover (see section 12)
@@ -152,9 +152,9 @@ supertest.
 | GET | `/videos/:id/player` | pages | Returns the YouTube iframe partial; the ID is validated and must be in `data/videos.json` |
 | GET | `/give`, `/contact`, `/privacy` | pages | `/contact` reads `?sent=1` / `?error=<code>` to show form results |
 | POST | `/prayer` | prayer | See section 6 |
-| GET | `/prayer-space` | prayer-space | Approved prayers as stars + list (latest 300) |
+| GET | `/prayer-space` | prayer-space | Prayers as stars + list (latest 300) + the posting form; `?shared=1` / `?error=<code>` |
+| POST | `/prayer-space` | prayer-space | Post a public prayer, shown at once (5 per IP per 15 min) |
 | POST | `/prayer-space/:id/prayed` | prayer-space | "I prayed for this" (+1, JSON; 30 per IP per 15 min; same-origin only) |
-| GET, POST | `/prayer-space/review` | prayer-space | Team approve/hide page from the email links (signed; `noindex`, `no-store`) |
 | GET | `/robots.txt`, `/sitemap.xml` | seo | See section 10 |
 | GET | `/healthz` | server.js | Health check |
 | GET | old URLs | redirects | `/calendar`, `/giving`, `/leadership`, `/privacy-policy`, `/terms-and-conditions`, and the retired ministries (`/empowerment`, `/reach`, `/community-outreach` and their `/ministries/…` forms) all redirect with a 301 |
@@ -185,56 +185,52 @@ added later without route changes.
    be used to inject email headers.
 4. **Honeypot**: if the hidden `website` field is filled in, the route
    reports success but sends nothing.
-5. **Save for the Prayer Space**: the prayer text is saved as `pending`
-   (see section 6a). If the database fails, the email still goes out.
-6. **Send**: plain-text email to `PRAYER_TO_EMAIL` from `MAIL_FROM`. Resend
+5. **Send**: plain-text email to `PRAYER_TO_EMAIL` from `MAIL_FROM`. Resend
    reports some failures in its response instead of throwing; both kinds
-   are treated as failures (`MAILER_PROVIDER_ERROR`). If sending fails, the
-   saved prayer is deleted, so a retry leaves no duplicate.
-7. **Response**: a `303` redirect to `/contact?sent=1` or
+   are treated as failures (`MAILER_PROVIDER_ERROR`).
+6. **Response**: a `303` redirect to `/contact?sent=1` or
    `/contact?error=validation|rate-limit|security|service`. HX requests get
    the `prayer-result` partial instead.
 
-**Privacy rule:** name, email and phone are never stored or logged; they only
-travel in the team email. Only the redacted prayer text (and an optional
-display name the visitor typed) is stored, for the Prayer Space. Logs contain
-only an error code. Keep it that way.
+**Privacy rule:** private prayer requests are never stored or logged; they
+only travel in the team email. Logs contain only an error code. Keep it that
+way. (Public Prayer Space posts are a separate feature, below.)
 
 If any mail variable is missing, `getMailerConfig()` throws
 `MAILER_CONFIG_ERROR`. The visitor sees a "temporarily unavailable" message
 and the server keeps running.
 
-### 6a. Prayer Space
+### 6a. Prayer Space (public, separate from prayer requests)
 
-Every prayer sent through the form becomes a star on `/prayer-space` once the
-team approves it.
+`/prayer-space` is a public wall of prayers, drawn as stars. It has nothing
+to do with the private form above: nothing posted here is emailed, and
+nothing from the private form is stored here.
 
-- **What is stored** (`prayers` table, created on first use): `id` (UUID),
-  `text`, `display_name` (nullable), `status` (`pending` / `approved` /
-  `hidden`), `created_at`, `approved_at`, `prayed_count`.
+- **Posting** (`POST /prayer-space`): prayer text (required, 1,000
+  characters) and an optional name to show (40). Rate limit 5 per IP per 15
+  minutes, same-origin check, honeypot. The prayer is saved and shown at
+  once; the visitor is sent back to `/prayer-space?shared=1#prayer-<id>`,
+  which opens their new star. Errors come back as `?error=validation|rate-limit|security|service`.
 - **Redaction** (`lib/prayer-space.js`): emails, links, web addresses,
-  `@handles` and numbers with 7+ digits are replaced with `[removed]`; text is
-  capped at 1,000 characters. The optional "Name to show" field (40
-  characters) is dropped if it looks like contact details.
-- **Approval**: the team email shows exactly what will be public, with
-  Approve and Hide links signed by HMAC-SHA256 with `PRAYER_ADMIN_SECRET`
-  (one token per prayer and action). Opening a link only shows a
-  confirmation page; the change happens on its POST button, so email link
-  scanners can't approve anything. The live site builds the links from
-  `SITE_URL` only (never the request's Host header). Without the secret
-  there are no links and nothing is ever shown.
+  `@handles` and numbers with 7+ digits are replaced with `[removed]`. A post
+  that is only contact details is refused. A name that looks like contact
+  details is dropped (shown as "Anonymous").
+- **What is stored** (`prayers` table, created on first use): `id` (UUID),
+  `text`, `display_name` (nullable), `status` (`approved` = shown,
+  `hidden` = taken down), `created_at`, `approved_at`, `prayed_count`.
 - **Storage**: `DATABASE_URL` set → Postgres (`pg`); unset → in memory,
   cleared on restart (local, tests, the development copy).
-- **Page**: the server renders the approved prayers as a list (escaped by
+- **Page**: served with `Cache-Control: no-cache` so new prayers show on the
+  next load. The server renders the latest 300 prayers as a list (escaped by
   Nunjucks). `public/js/prayer-space.js` reads that list and draws each
   prayer as a star on a `<canvas>` (no library, no inline code): drag to
   turn, click a star or "Show me a prayer" to open it, "I prayed for this"
   posts to the count endpoint (remembered in `localStorage`). With
   animations off the sky only moves when dragged. Without JavaScript the
-  list is the page.
-- **Removing a prayer**: use the Hide link from its email, or
-  `UPDATE prayers SET status = 'hidden' WHERE id = '…'` in the Render
-  database shell.
+  list and the form still work.
+- **Taking a prayer down**: in the Render dashboard open the database's
+  **Shell** (or connect with `psql`) and run
+  `UPDATE prayers SET status = 'hidden' WHERE text ILIKE '%some words%';`.
 
 ---
 
@@ -371,8 +367,7 @@ link cards fall back to the request's own address, so previews still work on
 the development copy.
 
 **`/robots.txt`** (production): allows `/` (including `/prayer-space`),
-disallows `/prayer` (the form endpoint), `/prayer-space/review` and
-`/videos/`, and lists the sitemap when `SITE_URL` is set.
+disallows `/prayer` (the private form endpoint) and `/videos/`, and lists the sitemap when `SITE_URL` is set.
 
 **`/sitemap.xml`** (production with `SITE_URL` only): the static pages, plus
 `/watch` when published videos exist, plus every ministry.
@@ -539,8 +534,7 @@ Environment variables (see `.env.example`):
 | `APP_ENV` | Set by Blueprint | Which copy this is |
 | `SITE_URL` | Production | Canonical address |
 | `MAIL_API_KEY`, `MAIL_FROM`, `PRAYER_TO_EMAIL` | For the prayer form | Resend credentials, sender, recipient |
-| `DATABASE_URL` | Production (Blueprint) | Postgres for Prayer Space prayers; in memory when unset |
-| `PRAYER_ADMIN_SECRET` | For the Prayer Space (Blueprint generates it) | Signs the Approve / Hide links (16+ characters) |
+| `DATABASE_URL` | Production (Blueprint) | Postgres for public Prayer Space prayers; in memory when unset |
 | `EVENTS_SOURCE` | No (`json`) | `json`, `google-calendar` or `google-api` |
 | `GOOGLE_CALENDAR_ICS_URL…` | With `google-calendar` | iCal feed(s) |
 | `GOOGLE_API_KEY`, `GOOGLE_CALENDAR_ID…` | With `google-api` | Calendar API key (restricted to the Calendar API) and calendar ID(s) |
