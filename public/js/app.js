@@ -148,14 +148,48 @@
 		}
 	});
 
+	// Long event descriptions show four lines with a "Read more" button.
+	// Without JavaScript the whole description simply shows.
+	const setupEventDescriptions = (scope) => {
+		scope.querySelectorAll('[data-event-desc]').forEach((desc) => {
+			desc.classList.add('is-clamped');
+			const button = desc.parentElement.querySelector('[data-event-more]');
+			if (!button) return;
+			if (desc.scrollHeight > desc.clientHeight + 1) {
+				button.hidden = false;
+			} else {
+				desc.classList.remove('is-clamped');
+				button.hidden = true;
+			}
+		});
+	};
+	document.addEventListener('click', (event) => {
+		const button = event.target.closest('[data-event-more]');
+		if (!button) return;
+		const desc = document.getElementById(button.getAttribute('aria-controls'));
+		if (!desc) return;
+		const open = desc.classList.toggle('is-clamped') === false;
+		button.setAttribute('aria-expanded', String(open));
+		button.textContent = open ? 'Show less' : 'Read more';
+	});
+	const eventsOnPage = document.querySelector('.cf-events');
+	if (eventsOnPage) setupEventDescriptions(eventsOnPage);
+
 	// Live events: while the Events page is open (and the tab is visible),
 	// re-check the list at the server's refresh interval and when the visitor
 	// comes back to the tab. The server sends the list only (HX-Request), already
 	// escaped. Without JavaScript the page simply shows the list as loaded.
+	// Lists are compared by their text, because this script adds classes to the
+	// page's copy (reveal animation, "Read more"): only real changes swap it in.
 	const eventList = document.querySelector('#event-list[data-live-refresh]');
 	if (eventList) {
 		const interval = Math.max(Number.parseInt(eventList.dataset.liveRefresh, 10) || 60000, 15000);
-		let lastHtml = eventList.innerHTML.trim();
+		const signature = (node) => {
+			const copy = node.cloneNode(true);
+			copy.querySelectorAll('[data-event-more]').forEach((el) => el.remove());
+			return copy.textContent.replace(/\s+/g, ' ').trim();
+		};
+		let lastSignature = signature(eventList);
 		let busy = false;
 
 		const refreshEvents = async () => {
@@ -169,9 +203,14 @@
 				});
 				if (!response.ok) return;
 				const html = (await response.text()).trim();
-				if (html && html !== lastHtml) {
+				if (!html) return;
+				const incoming = document.createElement('template');
+				incoming.innerHTML = html;
+				const next = signature(incoming.content);
+				if (next !== lastSignature) {
 					eventList.innerHTML = html;
-					lastHtml = html;
+					lastSignature = next;
+					setupEventDescriptions(eventList);
 				}
 			} catch {
 				// Offline or the server is restarting: try again next time.

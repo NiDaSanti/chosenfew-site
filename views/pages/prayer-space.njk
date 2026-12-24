@@ -1,6 +1,8 @@
 {% extends "layout.njk" %}
 {% set crumbs = [{ name: 'Prayer Space', path: '/prayer-space' }] %}
-{% set description = 'Every star is a prayer shared with Chosen Few Outreach Ministries in Long Beach. Explore them, pray along, and add your own.' %}
+{% set description = 'Need prayer? Share a prayer request on our free online prayer wall, and pray for others calling on the name of the Lord. Post anonymously, no sign-up needed.' %}
+{% set shareImage = '/img/share/prayer-space.jpg' %}
+{% set shareAlt = 'A night sky of stars, each one a prayer: Every Star Is a Prayer' %}
 
 {% block content %}
 <main id="main">
@@ -11,7 +13,7 @@
 
         <div class="container cf-space-layer">
         <div class="cf-space-intro">
-          <span class="cf-eyebrow">Prayer Space</span>
+          <span class="cf-eyebrow">Prayer Space · Online prayer wall</span>
           <h1 id="space-heading" class="display-4 mb-0">Every Star Is a Prayer</h1>
           <p class="lead mt-3 mb-0">Each light is a prayer someone shared. Turn the sky, choose a star, and pray along. Then add your own: it becomes a star right away.</p>
           <p class="cf-space-count mb-0">
@@ -112,9 +114,40 @@
       </div>
     </div>
   </section>
+
+  <section class="cf-section cf-alt" aria-labelledby="prayer-wall-heading">
+    <div class="container">
+      <div class="cf-section-head mb-4">
+        <span class="cf-eyebrow">How it works</span>
+        <h2 id="prayer-wall-heading">A free online prayer wall</h2>
+        <p class="lead mb-0">Anyone, anywhere, can share a prayer request here and have others pray with them. There is no account and no sign-up.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5">Share a prayer request</h3>
+          <p class="mb-0">Write what is on your heart and add your star. Leave the name blank to stay anonymous. Emails, phone numbers and links are removed before it is shown.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5">Pray for someone</h3>
+          <p class="mb-0">Choose a star in the sky, or read the list of prayers, and lift that person up. Tap “I prayed for this” so they know they are not alone.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5">Need it kept private?</h3>
+          <p class="mb-0">Send a <a href="/contact#prayer-request">private prayer request</a> instead. It goes only to our prayer team and is never posted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-verse" aria-label="Scripture">
+    <figure class="container mb-0">
+      <blockquote class="cf-scripture mb-0">For whoever calls on the name of the Lord shall be saved.</blockquote>
+      <figcaption>Romans 10:13</figcaption>
+    </figure>
+  </section>
 </main>
 {% endblock %}
 
 {% block scripts %}
-<script src="/js/prayer-space.js?v=20270313" defer></script>
+<script src="/js/prayer-space.js?v=20270316" defer></script>
 {% endblock %}

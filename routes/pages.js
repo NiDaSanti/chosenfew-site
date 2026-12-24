@@ -70,6 +70,7 @@ const {
   getMinistryBySlug,
   getMinistries,
   getLeaders,
+  getEvents,
   getEventsByPastFlag,
   getVideoById,
   getWatchResults,
@@ -87,6 +88,7 @@ const GIVE_PHOTOS = [
 ];
 const { renderPageOrPartial } = require('../lib/render');
 const { EVENT_TYPES, resolveEventSource, getApiRefreshMs } = require('../lib/events-source');
+const { toEventCard, buildIcs, eventKey } = require('../lib/event-view');
 
 const EVENT_FILTERS = [
   { value: 'giveaway', label: 'Monthly Giveaways' },
@@ -157,7 +159,8 @@ router.get('/events', async (req, res, next) => {
   try {
     const showPast = req.query.past === '1';
     const type = Object.hasOwn(EVENT_TYPES, req.query.type) ? req.query.type : '';
-    const events = await getEventsByPastFlag(showPast, type);
+    const now = new Date();
+    const events = (await getEventsByPastFlag(showPast, type)).map((event) => toEventCard(event, { now }));
 
     // Always check with the server, so a reload shows calendar changes at once.
     // The page and the list-only update share this URL, hence Vary.
@@ -182,6 +185,25 @@ router.get('/events', async (req, res, next) => {
     return next(error);
   }
 })
+
+// One event as an .ics file, so visitors can add it to any calendar app.
+router.get('/events/:key.ics', async (req, res, next) => {
+  try {
+    const { key } = req.params;
+    if (!/^[0-9a-f]{16}$/.test(key)) return next();
+
+    const event = (await getEvents()).find((item) => eventKey(item) === key);
+    if (!event) return next();
+
+    res.set('Content-Type', 'text/calendar; charset=utf-8');
+    res.set('Content-Disposition', 'attachment; filename="chosen-few-event.ics"');
+    res.set('Cache-Control', 'no-cache');
+    res.set('X-Robots-Tag', 'noindex');
+    return res.send(buildIcs(event, { host: req.hostname }));
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.get('/watch', (req, res) => {
   const series = typeof req.query.series === 'string' ? req.query.series : '';

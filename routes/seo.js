@@ -2,6 +2,7 @@
 // search engines; the development copy on Render asks them to stay away.
 const express = require('express');
 const { getMinistries, hasPublishedVideos } = require('../lib/content');
+const { getPrayerStore } = require('../lib/prayer-store');
 
 const router = express.Router();
 
@@ -29,12 +30,29 @@ router.get('/robots.txt', (req, res) => {
 	return res.send(`${lines.join('\n')}\n`);
 });
 
-router.get('/sitemap.xml', (req, res, next) => {
+// The Prayer Space changes whenever someone posts, so its entry carries the
+// newest prayer's date; search engines use it to decide when to come back.
+async function getPrayerSpaceLastmod() {
+	try {
+		const [newest] = await getPrayerStore().listApproved(1);
+		return newest && newest.createdAt instanceof Date && !Number.isNaN(newest.createdAt.getTime())
+			? newest.createdAt.toISOString()
+			: '';
+	} catch {
+		return '';
+	}
+}
+
+router.get('/sitemap.xml', async (req, res, next) => {
 	const { appEnv, siteUrl } = res.locals;
 	if (appEnv !== 'production' || !siteUrl) return next();
 
+	const prayerLastmod = await getPrayerSpaceLastmod();
 	const urls = getStaticPaths()
-		.map((path) => `  <url><loc>${escapeXml(siteUrl + path)}</loc></url>`)
+		.map((path) => {
+			const lastmod = path === '/prayer-space' && prayerLastmod ? `<lastmod>${prayerLastmod}</lastmod>` : '';
+			return `  <url><loc>${escapeXml(siteUrl + path)}</loc>${lastmod}</url>`;
+		})
 		.join('\n');
 
 	res.type('application/xml').set('Cache-Control', 'public, max-age=3600');
