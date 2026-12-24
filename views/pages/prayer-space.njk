@@ -1,0 +1,102 @@
+{% extends "layout.njk" %}
+{% set crumbs = [{ name: 'Prayer Space', path: '/prayer-space' }] %}
+{% set description = 'Every star is a prayer shared with Chosen Few Outreach Ministries in Long Beach. Explore them, pray along, and add your own.' %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+      <span class="cf-eyebrow">Prayer Space</span>
+      <h1 class="display-4 mb-0">Every Star Is a Prayer</h1>
+      <p class="lead mt-3 mb-0">Each light below is a prayer someone shared with us. Turn the sky, choose a star, and pray along. Prayers are shared without names, emails or phone numbers.</p>
+    </div>
+  </header>
+
+  <section class="cf-section cf-section-tight" aria-labelledby="space-heading">
+    <div class="container">
+      <h2 id="space-heading" class="visually-hidden">The prayer sky</h2>
+      <div class="cf-space" data-prayer-space>
+        <canvas class="cf-space-canvas" data-space-canvas aria-hidden="true"></canvas>
+
+        <div class="cf-space-hud">
+          <p class="cf-space-count mb-0">
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            {% if prayers.length == 1 %}1 prayer{% else %}{{ prayers.length }} prayers{% endif %} in the sky
+          </p>
+          <p class="cf-space-hint mb-0" data-space-hint hidden>Drag to turn the sky · choose a star to read its prayer</p>
+        </div>
+
+        {% if not prayers.length %}
+          <div class="cf-space-empty">
+            <p class="h4 mb-2">{% if unavailable %}The sky is resting for a moment.{% else %}The first stars are on their way.{% endif %}</p>
+            <p class="mb-3">{% if unavailable %}Please check back soon.{% else %}Shared prayers appear here after our team reads them.{% endif %}</p>
+            <a class="btn btn-light" href="/contact#prayer-request">Share a prayer</a>
+          </div>
+        {% endif %}
+
+        <div class="cf-space-actions" data-space-actions hidden>
+          <button type="button" class="btn btn-light btn-sm" data-space-random{% if not prayers.length %} hidden{% endif %}>
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-star"></use></svg> Show me a prayer
+          </button>
+          <a class="btn btn-outline-light btn-sm" href="/contact#prayer-request">Add your prayer</a>
+        </div>
+
+        <aside class="cf-space-card" data-space-card role="dialog" aria-modal="false" aria-labelledby="space-card-title" tabindex="-1" hidden>
+          <button type="button" class="cf-space-close" data-space-close aria-label="Close prayer">
+            <svg class="cf-icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+          <p class="cf-eyebrow mb-2" id="space-card-title">A prayer</p>
+          <p class="cf-space-text" data-card-text></p>
+          <p class="cf-space-meta mb-3" data-card-meta></p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary btn-sm" data-card-pray>
+              <svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg> <span data-card-pray-label>I prayed for this</span>
+            </button>
+            <button type="button" class="btn btn-outline-light btn-sm" data-card-next hidden>Next prayer <svg class="cf-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+          <p class="cf-space-prayed mb-0 mt-2" data-card-count aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section pt-0" aria-labelledby="prayer-list-heading">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <div class="cf-section-head cf-prayer-aside">
+            <span class="cf-eyebrow">Read and pray</span>
+            <h2 id="prayer-list-heading" class="h3">Prayers in the sky</h2>
+            <p class="text-body-secondary">The same prayers as a list, newest first. Our team reads every prayer before it is shared.</p>
+            <a class="btn btn-primary mt-2" href="/contact#prayer-request"><svg class="cf-icon" aria-hidden="true"><use href="#i-heart"></use></svg> Share a prayer</a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          {% if prayers.length %}
+            <ol class="cf-prayer-list list-unstyled mb-0" data-prayer-list>
+              {% for prayer in prayers %}
+                <li class="cf-prayer-item" id="prayer-{{ prayer.id }}" data-prayer-id="{{ prayer.id }}" data-prayed="{{ prayer.prayedCount }}">
+                  <p class="cf-prayer-text mb-2" data-prayer-text>{{ prayer.text }}</p>
+                  <p class="cf-prayer-meta mb-0">
+                    <span data-prayer-name>{{ prayer.displayName or 'Anonymous' }}</span>
+                    · <time datetime="{{ prayer.isoDate }}" data-prayer-date>{{ prayer.date }}</time>
+                    {% if prayer.prayedCount %}· <span>{% if prayer.prayedCount == 1 %}1 person prayed{% else %}{{ prayer.prayedCount }} people prayed{% endif %}</span>{% endif %}
+                  </p>
+                </li>
+              {% endfor %}
+            </ol>
+          {% else %}
+            <div class="cf-empty">
+              <p class="mb-0">No prayers have been shared yet. Yours could be the first star.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/prayer-space.js?v=20270308" defer></script>
+{% endblock %}

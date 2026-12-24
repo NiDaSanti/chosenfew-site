@@ -6,7 +6,7 @@ const { getMinistries, hasPublishedVideos } = require('../lib/content');
 const router = express.Router();
 
 function getStaticPaths() {
-	const paths = ['/', '/about', '/events', '/gallery', '/give', '/contact', '/privacy'];
+	const paths = ['/', '/about', '/events', '/gallery', '/prayer-space', '/give', '/contact', '/privacy'];
 	if (hasPublishedVideos()) paths.splice(4, 0, '/watch');
 	for (const ministry of getMinistries()) paths.push(`/ministries/${ministry.slug}`);
 	return paths;
@@ -24,7 +24,7 @@ router.get('/robots.txt', (req, res) => {
 		return res.send('User-agent: *\nDisallow: /\n');
 	}
 
-	const lines = ['User-agent: *', 'Disallow: /prayer', 'Disallow: /videos/', 'Allow: /'];
+	const lines = ['User-agent: *', 'Disallow: /prayer$', 'Disallow: /prayer-space/review', 'Disallow: /videos/', 'Allow: /'];
 	if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
 	return res.send(`${lines.join('\n')}\n`);
 });

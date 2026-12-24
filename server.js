@@ -9,6 +9,7 @@ const helmet = require('helmet');
 const compression = require('compression');
 const pagesRouter = require('./routes/pages');
 const prayerRouter = require('./routes/prayer');
+const prayerSpaceRouter = require('./routes/prayer-space');
 const redirectsRouter = require('./routes/redirects');
 const seoRouter = require('./routes/seo');
 const { validateRuntimeConfig, getAppEnv, getSiteUrl } = require('./lib/config');
@@ -132,6 +133,7 @@ app.use(express.static(publicDir, {
 app.use(seoRouter);
 app.use(pagesRouter);
 app.use(prayerRouter);
+app.use(prayerSpaceRouter);
 app.use(redirectsRouter);
 
 app.use((req, res) => {

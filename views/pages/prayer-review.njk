@@ -1,0 +1,51 @@
+{% extends "layout.njk" %}
+{% set noindex = true %}
+
+{% block content %}
+<main id="main">
+  <header class="cf-page-head">
+    <div class="container">
+      <span class="cf-eyebrow">Prayer Space · Team only</span>
+      <h1 class="display-5 mb-0">
+        {% if state == 'confirm' %}{% if review.action == 'approve' %}Show this prayer?{% else %}Hide this prayer?{% endif %}
+        {% elif state == 'done' %}{% if status == 'approved' %}It's in the Prayer Space{% else %}The prayer is hidden{% endif %}
+        {% elif state == 'unavailable' %}Please try again soon
+        {% else %}This link doesn't work{% endif %}
+      </h1>
+    </div>
+  </header>
+
+  <section class="cf-section">
+    <div class="container">
+      <div class="cf-measure">
+        {% if state == 'confirm' or state == 'done' %}
+          <div class="cf-card mb-4">
+            <p class="cf-prayer-text mb-2">{{ prayer.text }}</p>
+            <p class="cf-prayer-meta mb-0">Shown as: {{ prayer.displayName or 'Anonymous' }} · {{ prayer.date }} · Now: {% if status == 'approved' %}shown{% elif status == 'hidden' %}hidden{% else %}waiting for review{% endif %}</p>
+          </div>
+        {% endif %}
+
+        {% if state == 'confirm' %}
+          <p>{% if review.action == 'approve' %}It will appear as a star and in the list, exactly as above. You can hide it later with the Hide link in the same email.{% else %}It will not be shown in the Prayer Space. You can show it later with the Approve link in the same email.{% endif %}</p>
+          <form method="post" action="/prayer-space/review">
+            <input type="hidden" name="id" value="{{ review.id }}" />
+            <input type="hidden" name="action" value="{{ review.action }}" />
+            <input type="hidden" name="t" value="{{ review.token }}" />
+            <button type="submit" class="btn btn-{% if review.action == 'approve' %}primary{% else %}outline-primary{% endif %} btn-lg">
+              {% if review.action == 'approve' %}Yes, show it{% else %}Yes, hide it{% endif %}
+            </button>
+          </form>
+        {% elif state == 'done' %}
+          {% if status == 'approved' %}<a class="btn btn-primary" href="/prayer-space#prayer-{{ prayer.id }}">Open the Prayer Space</a>{% else %}<p class="mb-0">Done. Nothing about this prayer is shown on the website.</p>{% endif %}
+        {% elif state == 'missing' %}
+          <p class="mb-0">This prayer is no longer saved.</p>
+        {% elif state == 'unavailable' %}
+          <p class="mb-0">The prayer database could not be reached. Open the link from the email again in a few minutes.</p>
+        {% else %}
+          <p class="mb-0">The link is incomplete or was changed. Open it again from the prayer email.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

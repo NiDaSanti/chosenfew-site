@@ -17,7 +17,10 @@
  *    - redirect or full-page fallback for non-JS form submissions
  *
  * Security/privacy constraints:
- * - Never store prayer request content in DB/files.
+ * - Name, email and phone go to the prayer team by email only; they are never stored.
+ * - The prayer text is stored for the Prayer Space as "pending" (emails, phone
+ *   numbers and links removed), with an optional first name the visitor chose
+ *   to show. It only appears publicly after the team approves it.
  * - Never log prayer message body.
  * - Keep generic error messaging to users.
  *
@@ -38,8 +41,14 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const { sendPrayerEmail } = require('../lib/mailer');
+const { hasCrossSiteOrigin } = require('../lib/same-origin');
+const { getAppEnv, getSiteUrl } = require('../lib/config');
+const { getPrayerStore } = require('../lib/prayer-store');
+const { toPublicPrayerText, toDisplayName, buildReviewLinks, DISPLAY_NAME_MAX } = require('../lib/prayer-space');
 
 const router = express.Router();
+
+const SUCCESS_MESSAGE = "Thank you. Your request has been received, and we're praying with you. Once our team has read it, your prayer will join the stars in our Prayer Space.";
 
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
@@ -81,21 +90,25 @@ function renderError(req, res, statusCode, message, redirectCode) {
   return res.redirect(303, `/contact?error=${redirectCode}`);
 }
 
-function hasCrossSiteOrigin(req) {
-  // Modern browsers say directly whether the form was posted from this site.
-  const fetchSite = req.get('sec-fetch-site');
-  if (fetchSite) return fetchSite !== 'same-origin' && fetchSite !== 'none';
+// Address used in the approve/hide links. The live site always uses SITE_URL,
+// so a forged Host header can never point the links somewhere else.
+function reviewBaseUrl(req) {
+  const siteUrl = getSiteUrl();
+  if (siteUrl) return siteUrl;
+  return getAppEnv() === 'production' ? '' : `${req.protocol}://${req.get('host')}`;
+}
 
-  // Older browsers: compare the Origin header with this host. A "null" origin
-  // can't be checked, so it is refused.
-  const origin = req.get('origin');
-  if (!origin) return false;
-
+// Save the prayer for the Prayer Space (pending review). If the database is
+// unavailable the request still goes to the team by email.
+async function savePendingPrayer(req, message, rawDisplayName) {
+  const publicText = toPublicPrayerText(message);
+  const displayName = toDisplayName(rawDisplayName);
   try {
-    const originHost = new URL(origin).host;
-    return originHost !== req.get('host');
-  } catch {
-    return true;
+    const id = await getPrayerStore().add({ text: publicText, displayName });
+    return { id, publicText, displayName, links: buildReviewLinks(id, reviewBaseUrl(req)) };
+  } catch (error) {
+    console.error(`Prayer Space save failed (${error?.code || 'UNKNOWN'}).`);
+    return null;
   }
 }
 
@@ -127,6 +140,7 @@ router.post('/prayer', prayerLimiter, async (req, res) => {
   const message = normalizeText(req.body?.message);
   const contactOk = req.body?.contactOk === 'yes';
   const website = normalizeText(req.body?.website);
+  const displayName = sanitizeSingleLine(req.body?.displayName);
 
   if (!name || !email || !message) {
     return renderError(req, res, 400, 'Please complete all required fields.', 'validation');
@@ -136,6 +150,7 @@ router.post('/prayer', prayerLimiter, async (req, res) => {
     name.length > MAX_NAME_LENGTH ||
     email.length > MAX_EMAIL_LENGTH ||
     phone.length > MAX_PHONE_LENGTH ||
+    displayName.length > DISPLAY_NAME_MAX ||
     message.length > MAX_MESSAGE_LENGTH
   ) {
     return renderError(req, res, 400, 'Please shorten your submission and try again.', 'validation');
@@ -146,14 +161,20 @@ router.post('/prayer', prayerLimiter, async (req, res) => {
   }
 
   if (website) {
-    return renderSuccess(req, res, "Thank you. Your request has been received, and we're praying with you.");
+    return renderSuccess(req, res, SUCCESS_MESSAGE);
   }
 
-  try {
-    await sendPrayerEmail({ name, email, phone, message, contactOk });
+  const prayerSpace = await savePendingPrayer(req, message, displayName);
 
-    return renderSuccess(req, res, "Thank you. Your request has been received, and we're praying with you.");
+  try {
+    await sendPrayerEmail({ name, email, phone, message, contactOk, prayerSpace });
+
+    return renderSuccess(req, res, SUCCESS_MESSAGE);
   } catch (error) {
+    // The team never saw it, so it can't be reviewed: remove it, and the
+    // visitor can send it again without leaving a duplicate behind.
+    if (prayerSpace) await getPrayerStore().remove(prayerSpace.id).catch(() => {});
+
     const errorCode = error?.code || 'UNKNOWN_PRAYER_ERROR';
     console.error(`Prayer submission failed (${errorCode}).`);
 
