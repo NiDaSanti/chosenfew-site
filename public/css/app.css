@@ -667,10 +667,10 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 
 @media screen {
 	/* Opening of each page: the headline block rises in, a beat apart. */
-	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > * { animation: cf-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(2) { animation-delay: 90ms; }
-	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(3) { animation-delay: 180ms; }
-	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container) > :nth-child(n+4) { animation-delay: 270ms; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container, .cf-space-intro) > * { animation: cf-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container, .cf-space-intro) > :nth-child(2) { animation-delay: 90ms; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container, .cf-space-intro) > :nth-child(3) { animation-delay: 180ms; }
+	[data-motion="full"] :is(.cf-hero-copy, .cf-page-head .container, .cf-space-intro) > :nth-child(n+4) { animation-delay: 270ms; }
 	[data-motion="full"] .cf-hero-bg { animation: cf-settle 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 	/* Sections ease in as they scroll into view (see app.js). */
@@ -705,40 +705,59 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
    A dark night sky in both themes; the stars are drawn by prayer-space.js.
    Without JavaScript the sky is a calm gradient and the list below holds
    every prayer. */
+/* The sky is the page's opening: full width, filling the screen under the
+   menu, with the title floating in it. */
 .cf-space {
 	--cf-space-ink: #f4f1ff;
 	--cf-space-muted: #b9b1d6;
+	--cf-space-edge: 1.75rem;
 	position: relative;
-	height: clamp(26rem, calc(100vh - 13rem), 44rem);
-	height: clamp(26rem, calc(100svh - 13rem), 44rem);
+	height: clamp(34rem, calc(100vh - 4.75rem), 58rem);
+	height: clamp(34rem, calc(100svh - 4.75rem), 58rem);
 	overflow: hidden;
 	color: var(--cf-space-ink);
 	background:
-		radial-gradient(60% 50% at 70% 20%, rgba(124, 58, 237, 0.32), transparent 70%),
-		radial-gradient(50% 45% at 15% 85%, rgba(56, 89, 214, 0.22), transparent 70%),
+		radial-gradient(55% 55% at 78% 30%, rgba(124, 58, 237, 0.34), transparent 70%),
+		radial-gradient(50% 45% at 12% 90%, rgba(56, 89, 214, 0.24), transparent 70%),
 		linear-gradient(180deg, #0b0a1f 0%, #07061a 55%, #04030d 100%);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: calc(var(--cf-radius) * 1.25);
-	box-shadow: var(--cf-shadow-lg);
 	isolation: isolate;
 }
-.cf-space-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+/* A soft shade behind the title so it reads over the stars, and a gentle
+   fade at the bottom edge. */
+.cf-space::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background:
+		radial-gradient(70% 55% at 8% 12%, rgba(5, 4, 16, 0.78), rgba(5, 4, 16, 0.35) 55%, transparent 80%),
+		linear-gradient(0deg, rgba(4, 3, 13, 0.55), transparent 22%);
+}
+.cf-space-canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .cf-space.is-dragging .cf-space-canvas { cursor: grabbing; }
 .cf-space.is-over-star .cf-space-canvas { cursor: pointer; }
-.cf-space-hud { position: absolute; top: 1.1rem; left: 1.25rem; right: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; pointer-events: none; }
-.cf-space-count { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 650; letter-spacing: 0.01em; }
+.cf-space-layer { position: absolute; inset: 0; z-index: 2; margin-inline: auto; pointer-events: none; }
+.cf-space-layer :is(a, button, aside, .cf-space-empty > *) { pointer-events: auto; }
+.cf-space-intro { max-width: 40rem; padding-top: clamp(2.5rem, 7vh, 5rem); transition: opacity 250ms ease; }
+.cf-space-intro .cf-eyebrow { color: #c4b5fd; }
+.cf-space-intro h1 { color: #fff; text-shadow: 0 2px 24px rgba(4, 3, 13, 0.6); }
+.cf-space-intro .lead { color: #d6d0ee; text-shadow: 0 1px 12px rgba(4, 3, 13, 0.8); }
+.cf-space-count { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.25rem; padding: 0.4rem 0.85rem; font-size: 0.9rem; font-weight: 650; letter-spacing: 0.01em; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; backdrop-filter: blur(6px); }
 .cf-space-count .cf-icon { color: #e9d98f; }
-.cf-space-hint { font-size: 0.85rem; color: var(--cf-space-muted); }
-.cf-space-actions { position: absolute; left: 1.25rem; bottom: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.cf-space-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; pointer-events: none; }
+.cf-space-alert { display: table; margin-top: 0.75rem; padding: 0.4rem 0.85rem; font-size: 0.9rem; color: #d1fae5; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 999px; }
+.cf-space-hint { position: absolute; right: calc(var(--bs-gutter-x) * 0.5); bottom: var(--cf-space-edge); margin: 0; font-size: 0.85rem; color: var(--cf-space-muted); transition: opacity 250ms ease; }
+.cf-space.has-card .cf-space-hint { opacity: 0; }
+.cf-space-actions { position: absolute; left: calc(var(--bs-gutter-x) * 0.5); bottom: var(--cf-space-edge); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cf-space-empty { position: absolute; inset: 35% 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; pointer-events: none; }
 .cf-space-empty > * { pointer-events: auto; }
 .cf-space-empty .h4 { color: var(--cf-space-ink); }
 .cf-space-empty p { color: var(--cf-space-muted); }
 .cf-space-card {
 	position: absolute;
-	right: 1.25rem;
-	bottom: 1.1rem;
-	width: min(27rem, calc(100% - 2.5rem));
+	right: calc(var(--bs-gutter-x) * 0.5);
+	bottom: var(--cf-space-edge);
+	width: min(27rem, calc(100% - var(--bs-gutter-x)));
 	max-height: calc(100% - 4.5rem);
 	overflow-y: auto;
 	padding: 1.35rem 1.4rem 1.25rem;
@@ -757,18 +776,26 @@ main .cf-social-link:hover { color: #fff; background: var(--cf-btn); border-colo
 .cf-space-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 .cf-space-close:focus-visible { outline: 2px solid #c4b5fd; }
 .cf-space .btn-outline-light { --bs-btn-border-color: rgba(255, 255, 255, 0.4); }
+/* Phones and small tablets: the hint is dropped (the buttons say enough), and
+   the title steps aside while a prayer is open so the card has room. */
+@media (max-width: 767.98px) {
+	.cf-space { --cf-space-edge: 1rem; }
+	.cf-space-hint { display: none; }
+	.cf-space.has-card .cf-space-intro { opacity: 0; }
+	.cf-space.has-card .cf-space-actions { visibility: hidden; }
+}
 @media (max-width: 575.98px) {
-	.cf-space-card { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; width: auto; }
-	.cf-space-actions { left: 0.75rem; bottom: 0.75rem; }
+	.cf-space-intro .lead { font-size: 1.05rem; }
+	.cf-space-card { left: calc(var(--bs-gutter-x) * 0.5); width: auto; }
+	.cf-space-actions { right: calc(var(--bs-gutter-x) * 0.5); flex-wrap: nowrap; }
+	.cf-space-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.6rem; font-size: 0.9rem; white-space: nowrap; }
 }
 
-.cf-page-head-compact { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem); }
-.cf-space-alert { margin-bottom: 1rem; }
 .cf-space-tip {
 	position: absolute;
 	left: var(--tip-x, 0);
 	top: var(--tip-y, 0);
-	z-index: 1;
+	z-index: 3;
 	max-width: 16rem;
 	margin: 0;
 	padding: 0.45rem 0.7rem;
