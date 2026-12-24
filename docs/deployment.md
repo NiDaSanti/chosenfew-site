@@ -35,7 +35,7 @@ pass (`autoDeployTrigger: checksPass`), so a broken change never goes live.
    | `PRAYER_TO_EMAIL` | the prayer team's inbox | **a test inbox**, so test requests don't reach the team |
 
    If the email details aren't ready yet, you can leave them blank: the site
-   still runs, and the prayer form tells visitors to call instead. Add them
+   still runs, and the prayer form tells visitors to email chosenfewoutreach@gmail.com instead. Add them
    later under the service's **Environment** tab, then redeploy.
 4. Click **Apply**. The first deploy takes a few minutes. Check
    `https://chosenfew-site.onrender.com/healthz` shows `ok`.

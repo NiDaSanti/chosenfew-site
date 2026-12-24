@@ -350,7 +350,7 @@ Google Search Console's "HTML tag" method to add its verification meta tag.
 
 **Structured data** (`lib/seo.js`, one JSON-LD `@graph` per page):
 
-- `NGO` on every page: name, logo, phone, email, address (5200 Atlantic
+- `NGO` on every page: name, logo, email, address (5200 Atlantic
   Avenue, Long Beach), `Nonprofit501c3`, communities served, and social
   profiles from `data/site.json` once they're filled in.
 - `WebSite` on the home page.
