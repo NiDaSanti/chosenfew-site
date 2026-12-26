@@ -136,10 +136,19 @@
               <p>Hour of Empowerment &amp; Reach Bible Study messages post on Facebook, Instagram and YouTube on Sundays at 3 PM PT.</p>
               <a class="btn btn-outline-primary" href="/watch"><svg class="cf-icon" aria-hidden="true"><use href="#i-play"></use></svg> See the latest messages</a>
               {% endif %}
+              {% if not hasVideos and site.social and (site.social.facebook or site.social.instagram) %}
+                <h2 class="h3">Stay connected</h2>
+                <p>Follow the ministry for news, events and photos.</p>
+                <div class="d-flex flex-wrap gap-2">
+                  {% if site.social.facebook %}<a class="btn btn-outline-primary" href="{{ site.social.facebook }}" target="_blank" rel="noopener noreferrer"><svg class="cf-icon" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+                  {% if site.social.instagram %}<a class="btn btn-outline-primary" href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer"><svg class="cf-icon" aria-hidden="true"><use href="#i-instagram"></use></svg> Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+                </div>
+              {% else %}
               <div class="mt-4">
                 {% set socialLabel = 'Follow Chosen Few Outreach Ministries' %}
                 {% include "partials/social-links.njk" %}
               </div>
+              {% endif %}
             {% else %}
               <a class="btn btn-primary btn-lg" href="https://maps.google.com/?q=5200+Atlantic+Avenue,+Long+Beach,+CA" target="_blank" rel="noopener noreferrer"><svg class="cf-icon" aria-hidden="true"><use href="#i-map"></use></svg> Get directions</a>
             {% endif %}
